@@ -95,7 +95,7 @@
         fill("M2 0C-4 -7 -3 -20 7 -25C8 -31 14 -33.5 19 -31.5C24 -30 27.5 -26.5 27.5 -23.5C27 -21 23 -20 20 -20C22 -14 22 -7 20 -3L25 -1.5V0Z") + '<circle cx="10.5" cy="-31" r="2.6" fill="' + P + '"/><circle cx="10.5" cy="-31" r="1" fill="' + B + '"/><circle cx="19" cy="-27.3" r="1.15" fill="' + B + '"/>' + stem("M22.5 -22.6L27 -23.6", .9, B) + stem("M13 -13C17 -16.5 22 -16 28.5 -17", 5, B) + stem("M22.5 -22.6L27 -23.6", .9, B) + stem("M13 -13C17 -16.5 22 -16 28.5 -17", 2.8) + stem("M6 -2C4 -9 10 -12 14 -8", 1, B) +
         fill("M36 -1L41 -3L42 -1L37 1ZM24 2L28 4L27 5.5L23 3.5ZM35 4L39 3L39.5 4.8L35.5 5.8Z")); }
 
-    function vladar(x, y, k, plain) { return at(x, y, k, stem("M0 0C36 -4 60 -17 78 -36C86 -46 91 -56 103 -60C121 -65 140 -60 160 -62S200 -61 216 -58C228 -55 232 -46 244 -39C262 -29 268 -27 283 -17C298 -8 314 -3 330 0" + (plain ? "" : "M108 -48C103 -42 99 -36 93 -31M218 -46C224 -39 229 -34 236 -29M156 -50C153 -45 152 -41 147 -37"), n1(1.4 / k), MID)); }
+    function vladar(x, y, k) { return at(x, y, k, stem("M0 0C36 -4 60 -17 78 -36C86 -46 91 -56 103 -60C121 -65 140 -60 160 -62S200 -61 216 -58C228 -55 232 -46 244 -39C262 -29 268 -27 283 -17C298 -8 314 -3 330 0M108 -48C103 -42 99 -36 93 -31M218 -46C224 -39 229 -34 236 -29M156 -50C153 -45 152 -41 147 -37", n1(1.4 / k), MID)); }
 
     // ---- between the groups: twigs of linden with fruit, flowers
     function leafy(x, y, a, k) { return '<g transform="translate(' + x + " " + y + ") rotate(" + a + ") scale(" + k + ')">' + fill("M0 -3C-4 4 -14 6 -21 -1C-30 -11 -26 -25 -17 -35C-10 -43 -3 -46 1 -58C4 -46 11 -42 18 -33C26 -23 29 -10 21 -1C14 5 4 4 0 -3Z") + fill("M3 -4C9 1 17 0 20 -6C24 -14 20 -24 13 -31C13 -20 9 -11 3 -4Z", MID) + stem("M0 8V-44M0 -8L-17 -14M0 -8L16 -12M0 -19L-17 -27M0 -19L17 -25M0 -30L-11 -37M0 -30L11 -36", 1.7, B) + stem("M0 10V-3", 1.7) + "</g>"; }
@@ -122,8 +122,8 @@
     o += M.ground(938, 88, g + 3) + M.beaver(966, g, 1.04);
     // flowers in the middle
     o += '<g transform="translate(-10 0)">' + M.stem("M1060 126C1094 68 1132 76 1162 112S1218 154 1248 112") + M.leafy(1096, 90, -24, .78) + M.leafy(1204, 134, 168, .74) + M.flower(1148, 80, 17) + M.flower(1236, 82, 12) + M.flower(1084, 150, 12) + M.limes(1176, 122, 0, .9) + M.curl(1238, 121, .8) + M.curl(1108, 116, 1) + M.flower(1194, 56, 9) + "</g>";
-    // the farms at the pond, a table mountain behind them
-    o += M.vladar(1284, 122, .85, 1) + M.linden(1284, g, 60) + M.barn(1382, g, 52, 1.22) + M.yard(1379, g, 62, 1.22, 18, 44) + M.a(1339, g, 1.24) + M.b(1490, g, 1.24) + M.willow(1550, g, 58) + M.pond(1308, g + 6, 236, [1339, 1490]) + M.reeds(1284, g + 16, .7) + M.reeds(1548, g + 17, .55, 1);
+    // the farms at the pond
+    o += M.linden(1284, g, 60) + M.barn(1382, g, 52, 1.22) + M.yard(1379, g, 62, 1.22, 18, 44) + M.a(1339, g, 1.24) + M.b(1490, g, 1.24) + M.willow(1550, g, 58) + M.pond(1308, g + 6, 236, [1339, 1490]) + M.reeds(1284, g + 16, .7) + M.reeds(1548, g + 17, .55, 1);
     return svg(L, 214, o); }
 
   // ---- the hem by day, for the horizon: the same groups in blue on the sky. Every group stands on y = 0
