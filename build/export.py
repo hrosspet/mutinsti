@@ -7,9 +7,26 @@ PLACES = json.load(open(os.path.join(HERE, "places.json"), encoding="utf-8"))
 
 # people the graph keeps only as rejected or duplicate alternatives
 SKIP = {"AA-ANASTAZIE-DOUBRAVOVA", "FS976947578"}
-CHLUM = [(("SB_", "FS_", "FB_"), "Chlum u Svatého Jana"), (("HT_", "HU_", "PF_", "FJ_"), "Chlum u Štědré")]      # three villages called Chlum; the plain name is the one near Rakovník
+CHLUM = [(("SB_", "FS_", "FB_", "SC_", "SY_"), "Chlum u Svatého Jana"), (("HT_", "HU_", "PF_", "FJ_"), "Chlum u Štědré")]      # three villages called Chlum; the plain name is the one near Rakovník
 UNPROVEN = {"MH232", "RB_HAVEL", "MU_MATEJ_1611", "MU_SALOMENA"}      # links that rest on trees or inference only
-OVER = {"MH17": dict(birth_surname="Krajícová"), "MH232": dict(est=1750, nobirth=True)}
+OVER = {"MH17": dict(birth_surname="Krajícová"), "MH232": dict(est=1750, nobirth=True),
+        # maiden names that stand in the registers, but not yet in the graph (F114, F130, F131, F139)
+        "HT_LUDMILA_HAJKOVA": dict(birth_surname="Petrboková"), "FN_ANNA_REHOUTOVA": dict(birth_surname="Řehoutová"), "FS_ANNA_MASOPUSTOVA": dict(birth_surname="Masopustová"), "FG_KATERINA_GILKOVA": dict(birth_surname="Vichrová"),
+        "FW_KATERINA_WALNA": dict(birth_surname="Seberová"), "SB_KATERINA_MACHOVA": dict(birth_surname="Janová"), "SB_MARIANA_DANELOVA": dict(birth_surname="Buchtelová"), "SB_KATERINA_MACHACKOVA_SR": dict(birth_surname="Hulková"),
+        # married names: English words in the graph, and Antonín "Seidl", who is Antonín Sailer (F137)
+        "SC_ANEZKA_JAROSOVA": dict(surname="Jarošová"), "SC_ANEZKA_BENDOVA": dict(surname="Lorencová"), "SY_MARIE_ANNA_STEPANOVA": dict(surname="Walná"), "MR_LUDMILA_KONOPASEK": dict(surname="Sailerová"),
+        # places settled later: Štěchovice No. 9 (F114); Jiří lived and died in Panoší Újezd, only his wedding was in Malinová
+        "USER_FRANTISKA_ROCNOVA_1887": dict(place="Štěchovice"), "MU_JIRIK_1656": dict(place="Panoší Újezd"),
+        "MR_JAKUB_RUZICKA": dict(place="Malinová"), "MU_ANNA_RUZICKOVA": dict(place="Malinová")}      # headman of Malinová, and his daughter
+# Trades that stand only in the notes and reports, not in the field "Occupation" of the graph
+MORE = {
+ "farmer": """MU_JAN_1828 MU_MATEJ_1752 MU_JIRIK_1656 KC_JAN_ZANTOVSKY FS_JAN_SVAGR FR_FRANTISEK_SR FZ_VOJTECH_ZEMAN FZ_JAN_ZEMAN FZ_TOMAS_ZEMAN FZ_JAKUB_SOUHRADA FH_FRANTISEK_HLAVAC FP_PAVEL_PANACEK FS_JOSEF_MASOPUST FS_MATEJ_SEBELIK FS_MATOUS_SEBELIK
+   FS_VACLAV_SEBELIK FN_KASPAR_REHOUT FG_PAVEL_GILEK FW_JAKUB_WALNY SB_VAVRINEC_MACH_A SB_BLAZEJ_BENDA SB_VACLAV_ROUBIK SB_TOMAS_STICH MS_JAN_VIKTORA SY_MATOUS_PANACEK SY_JAN_KORBEL SY_KASPAR_WUSTA RB_JAN_KONDEL""",
+ "cottager": "MU_MATEJ_KUCHTA MU_JAN_KUCHTA_1829 MU_JAN_KUCHTA_SR MU_JAN_JEZEK FB_JOSEF_SR FB_JAN FV_MATEJ SH_FRANTISEK_STRNAD_SR",
+ "headman": "RB_JAN_KONDEL", "burgher": "SY_VIT_PIBERKA", "innkeeper": "KC_JAN_ZANTOVSKY", "mason": "MU_MATEJ_KUCHTA", "brickmaker": "MU_VACLAV_PALKOSKA", "tailor": "MU_JAN_JEZEK", "soldier": "MU_JAN_JEZEK", "carpenter": "FV_MATEJ",
+ "upholsterer": "MU_JOSEF_LUKES_1899", "varnisher": "MU_JOSEF_LUKES_1899", "lodger": "FB_FLORIAN SY_JAKUB_HORKY KD_JAN_KASICKA"}
+MORE = {t: set(v.split()) for t, v in MORE.items()}
+LESS = {"innkeeper": {"SB_MATEJ_VIBLINGER_1737", "MS_VACLAV_LEITNER"}}      # a smith who also sold beer; a reading that is not certain
 
 def place(s):
     if not s: return None
@@ -35,16 +52,20 @@ def place(s):
 TR = [("miller|master of the mill|mlyn[aá]ř", "miller"), ("tinsmith", "tinsmith"), ("(?<!tin)smith|farrier", "smith"), ("shepherd|herdsman", "shepherd"), ("headman|reeve|rychtář|village mayor|village judge|judge of|judex|magistrate|Richter", "headman"), ("baker|pekař", "baker"),
       ("steward|granar", "steward"), ("carpenter", "carpenter"), ("wheelwright", "wheelwright"), ("cooper", "cooper"), ("weaver", "weaver"), ("tailor", "tailor"), ("shoemaker", "shoemaker"),
       ("mason|bricklayer", "mason"), ("brickmaker", "brickmaker"), ("innkeeper|beer", "innkeeper"), ("railway", "railwayman"), ("soldier|dragoon", "soldier"), ("gardener", "gardener"), ("burgher|councillor", "burgher"),
-      ("farmer\\b(?!s)|hospodář|rolník|sedlák|peasant", "farmer"), ("cottager|smallholder|baráčník", "cottager"), ("labour|servant|lodger|\\bTag", "labourer"),
-      ("butcher", "butcher"), ("forester", "forester"), ("schoolmaster", "schoolmaster"), ("glazier", "glazier"), ("factory|machine|fitter", "fitter")]
-def trades(c, P, cl):
+      ("farmer\\b(?!s)|hospodář|rolník|sedlák|peasant", "farmer"), ("cottager|smallholder|baráčník", "cottager"), ("labour|servant|\\bTag", "labourer"), ("lodger|podruh", "lodger"),
+      ("butcher", "butcher"), ("forester|gamekeeper", "forester"), ("schoolmaster", "schoolmaster"), ("glazier", "glazier"), ("factory|machine|fitter", "fitter")]
+def trades(c, P, cl, sex=None):
     out = []
     for k in cl[c]:
-        for f, v in (P[k].get("other_fields") or {}).items():
-            if not f.lower().startswith("occupation"): continue
+        texts = [v for f, v in (P[k].get("other_fields") or {}).items() if f.lower().startswith("occupation")]
+        texts += [e.get("note") or "" for e in (P[k].get("events") or {}).get("occupation", [])]
+        for v in texts:
             v = v.replace("headman's wife ('Richterin", "").replace("headman's wife", "").replace("Richterin", "")
             for rx, t in TR:
                 if re.search(rx, v, re.I) and not (t == "miller" and "mill worker" in v) and not (t == "shepherd" and "probably steward" in v) and t not in out: out.append(t)
+        out += [t for t in MORE if k in MORE[t] and t not in out]
+        out = [t for t in out if k not in LESS.get(t, ())]
+    if sex == "F": out = [{"innkeeper": "hostess"}[t] for t in out if t == "innkeeper"]      # the words for trades are masculine
     return out
 
 def clean(s):
@@ -99,7 +120,7 @@ def export():
     for c in sorted(pub, key=ids.get):
         ks = sorted(cl[c]); get = lambda f: next((clean(P[k].get(f)) for k in ks if clean(P[k].get(f))), "")
         given, sur, born = get("given"), get("surname"), get("birth_surname")
-        for k in ks: born = OVER.get(k, {}).get("birth_surname", born)
+        for k in ks: born = OVER.get(k, {}).get("birth_surname", born); sur = OVER.get(k, {}).get("surname", sur)
         name = (given + " " + (born or sur)).strip()
         unknown_maiden = G["sexes"][c] == "F" and not born
         if unknown_maiden: name = given or "?"
@@ -111,7 +132,7 @@ def export():
                 q = place(e.get("place"))
                 if q == "Chlum": q = next((n for pre, n in CHLUM if any(k.startswith(pre) for k in ks)), q)
                 if q and q in PLACES and PLACES[q]: where.setdefault(kind, q)
-        pl = where.get("b") or where.get("r") or where.get("m") or where.get("d")
+        pl = next((OVER[k]["place"] for k in ks if "place" in OVER.get(k, {})), None) or where.get("b") or where.get("r") or where.get("m") or where.get("d")
         approx = c in G["guess"]
         name = name.replace("Mutínsk", "Mutinsk").replace("Joannis ", "Joannes "); sur = sur.replace("Mutínsk", "Mutinsk")
         rec = dict(i=hashlib.sha1(ks[0].encode()).hexdigest()[:6], n=name, s=G["sexes"][c], y=G["est"][c], x=round((x[c] - lo) / (hi - lo), 4), g=dep[c], w=size.get(c) or sz(c))
@@ -124,7 +145,7 @@ def export():
         if pl: rec["p"] = pl
         dp = where.get("d")
         if dp and dp != pl: rec["dp"] = dp
-        t = trades(c, P, cl)
+        t = trades(c, P, cl, G["sexes"][c])
         if t: rec["t"] = t
         cs = [k for k in kids[c] if k in pubs]
         rec["c"] = [ids[k] for k in cs]
