@@ -99,6 +99,7 @@ def main():
     def court():      # "38 sedláků, 12 mlynářů a 3 kováři"
         o = [f"{c}\u00a0{C.TRADES[k][1] if c < 5 else C.TRADES[k][2]}" for k, c in tr.most_common() if k in C.TRADES and c >= 3]
         return ", ".join(o[:-1]) + " a " + o[-1]
+    fill["court"] = court()
     par = lambda x, cls="": f'<p{f" class={cls}" if cls else ""}>{E(f(x))}</p>' if x else ""          # an empty text leaves no empty paragraph
     lines = lambda x: "".join(f"<span>{E(l)}</span>" for l in x)
     st = sorted((s for s in C.STORIES if s[0] in key), key=lambda s: -s[1])
@@ -118,7 +119,7 @@ def main():
 {hero}</header>
 <main><section class="earth" id="roots" aria-label="{E(t["rootslabel"])}"><div class="hud" aria-hidden="true"><b></b><span></span></div><canvas aria-hidden="true"></canvas><div class="over"><div class="groundnote"><p>{E(f(t["ground"]))}</p><p class="hint"><span class="m">{E(t["hint"])}</span><span class="t">{E(t["hint_touch"])}</span></p></div>
 {plates}<div class="bottom"><h2>{E(t["bottom_h"])}</h2>{par(t["bottom"])}<p><a href="{treepage}">{E(t["nav_tree"])}</a></p></div><div class="tip" role="status"></div></div></section>
-<section class="house" id="house"><div>{A.emblem(E(t["arms_label"]))}</div><div><h2>{E(t["house_h"])}</h2>{par(t["house_sub"], "sub")}<dl>{"".join(f"<dt>{E(a)}</dt><dd>{E(f(b, court=court()))}</dd>" for a, b in t["dl"] if b)}</dl>
+<section class="house" id="house"><div>{A.emblem(E(t["arms_label"]))}</div><div><h2>{E(t["house_h"])}</h2>{par(t["house_sub"], "sub")}<dl>{"".join(f"<dt>{E(a)}</dt><dd>{E(f(b))}</dd>" for a, b in t["dl"] if b)}</dl>
 <h3 class="heads">{E(t["heads_h"])}</h3><ol class="line">{f'<li class="priv"><span>{E(t["heads_note"])}</span></li>' if t["heads_note"] else ""}{heads}{f'<li class="pret"><span>{E(t["pretender"])}</span></li>' if t["pretender"] else ""}</ol></div></section>
 <section class="name" id="name"><h2>{E(t["name_h"])}</h2>{song}<div class="cols">{par(t["name_p1"])}{par(t["name_p2"])}</div><ol class="pairs">{"".join(pair(*x) for x in C.NAMES)}</ol></section>
 <section class="realm" id="realm"><div class="head"><div><h2>{E(t["realm_h"])}</h2>{par(t["realm_p"])}</div><output id="realm-out" for="realm-year"></output></div>
