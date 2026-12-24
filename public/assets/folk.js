@@ -172,6 +172,7 @@
   // ---- the page
   doc.classList.add("folk"); [["lace", lace()], ["hem", hem()], ["seeds", seeds()], ["fronts", fronts()]].forEach(function (v) { doc.style.setProperty("--" + v[0], v[1]); });
   function dress() {
+    var lost = document.querySelector(".lost"), L = lost && motifs("currentColor", "#F6F9F5", "#7C9DD0"); if (lost) lost.insertAdjacentHTML("afterbegin", '<svg viewBox="-28 -80 90 90" aria-hidden="true">' + L.beaver(0, 0, 1) + "</svg>"); // the page for wrong addresses
     var earth = document.querySelector(".earth"), hero = document.querySelector(".hero"), e; if (!earth) return;
     e = document.createElement("div"); e.className = "hem"; e.setAttribute("aria-hidden", "true"); earth.parentNode.insertBefore(e, earth.nextSibling);
     var v = document.createElement("div"); v.className = "village"; v.setAttribute("aria-hidden", "true"); hero.insertBefore(v, hero.firstChild);

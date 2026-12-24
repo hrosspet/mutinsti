@@ -39,7 +39,7 @@ def project(places):
     towns = {"Praha": (50.0875, 14.4213), "Plzeň": (49.7475, 13.3776), "České Budějovice": (48.9747, 14.4747), "Karlovy Vary": (50.2306, 12.8717), "Liberec": (50.7671, 15.0562), "Hradec Králové": (50.2092, 15.8328), "Brno": (49.1951, 16.6068), "Ostrava": (49.8209, 18.2625)}
     names = ""
     for t, (la, lo) in towns.items():
-        x, y = f(lo, la); left = t in ("Praha", "Liberec", "Ostrava")          # there are villages right of them
+        x, y = f(lo, la); left = t in ("Praha", "Liberec", "Ostrava", "České Budějovice")          # there are villages right of them
         names += f'<circle class="town" cx="{x}" cy="{y}" r="2.4"/><text x="{x + (-6 if left else 6):.1f}" y="{y+4.5:.1f}" text-anchor="{"end" if left else "start"}">{t}</text>'
     return paths, names, [[f(*p) for p in q] for r in rr.values() for q in r], {k: f(v["lon"], v["lat"]) for k, v in places.items() if v}, round((y1 - min(lat)) * s), f
 
@@ -97,7 +97,7 @@ def main():
         for a, b in (fill | k).items(): s = s.replace("{" + a + "}", str(b))
         return s
     def court():      # "38 sedláků, 12 mlynářů a 3 kováři"
-        o = [f"{c} {C.TRADES[k][1] if c < 5 else C.TRADES[k][2]}" for k, c in tr.most_common() if k in C.TRADES and c >= 2]
+        o = [f"{c}\u00a0{C.TRADES[k][1] if c < 5 else C.TRADES[k][2]}" for k, c in tr.most_common() if k in C.TRADES and c >= 3]
         return ", ".join(o[:-1]) + " a " + o[-1]
     par = lambda x, cls="": f'<p{f" class={cls}" if cls else ""}>{E(f(x))}</p>' if x else ""          # an empty text leaves no empty paragraph
     lines = lambda x: "".join(f"<span>{E(l)}</span>" for l in x)
@@ -109,7 +109,7 @@ def main():
     contact = f'<a class="btn" href="mailto:{E(mail)}">{E(f(t["contact_btn"]))}</a>' if mail else f'<a class="btn" href="#contact" data-todo="contact">{E(t.get("contact_open", "Napsat nám"))}</a>'      # without an address the button leads nowhere and check_privacy.py says so
     song = f'<figure class="verse"><blockquote lang="cs">{lines(C.SONG)}</blockquote><figcaption>{E(t["song_src"])}</figcaption></figure>'
     def pair(a, b, where, years, text):      # one family, two names; the house number becomes the plate on the wall
-        no = re.search(r"č\. ?(\d+)", where or ""); src = ", ".join(x for x in (where, years) if x)
+        no = re.search(r"č\.\s?(\d+)", where or ""); src = ", ".join(x for x in (where, years) if x)
         return f'<li><span class="plate{"" if no else " none"}" aria-hidden="true">{no.group(1) if no else ""}</span><div><strong>{E(a)} <span><i>{E(t.get("name_then", "potom"))}</i> {E(b)}</span></strong><p><b>{E(src)}</b>{" " + E(text) if text else ""}</p></div></li>'
     hero = f'''<div class="hero"><div class="words"><h1>{wm}</h1><p class="lead">{E(t["lead"])}</p><p class="intro">{E(f(t["intro"]))}</p><p class="intro"><a href="{treepage}">{E(t["hero_link"])}</a></p></div>
 <div class="treebox"><a href="{treepage}" tabindex="-1" aria-hidden="true"><svg aria-hidden="true" viewBox="120 0 660 1003">{inner}<g id="drop" data-x="{fall[0]:.0f}" data-y="{fall[1]:.0f}" transform="translate({fall[0]:.0f} {fall[1]:.0f})">{A.fruit_svg(.6)}</g></svg></a><p class="fallen">{E(t["motto"])}</p></div>{A.grass()}</div>'''

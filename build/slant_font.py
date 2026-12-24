@@ -12,5 +12,5 @@ def slant(src, out, degrees=10):
     for n, c in new.items(): cs[n] = c
     top.ItalicAngle = -degrees; f["post"].italicAngle = -degrees; f["OS/2"].fsSelection |= 1; f["head"].macStyle |= 2
     for r in f["name"].names:      # a changed font gets its own name
-        if r.nameID in (1, 3, 4, 6, 16): r.string = "HrossoSlanted" if r.nameID in (3, 6) else "Hrosso Slanted"
-    cff.fontNames[0] = "HrossoSlanted"; f.save(out)
+        if r.nameID in (1, 3, 4, 6, 16): r.string = "MutinstiSlanted" if r.nameID in (3, 6) else "Mutinsti Slanted"
+    cff.fontNames[0] = "MutinstiSlanted"; f.save(out)

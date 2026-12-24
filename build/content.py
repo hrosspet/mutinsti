@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """All texts of the Mutinský site. Czech only. {n…} are filled in by build_site.py from the data, so they stay right when the tree grows.
 No names of living people may stand here: they come only from living.json."""
+import re
 
 # (graph key of the person, year the plate stands at, title, text)
 STORIES = [
@@ -251,3 +252,12 @@ def norm_surname(s, masc=()):
 _CZ = "aábcčdďeéěfghiíjklmnňoópqrřsštťuúůvwxyýzž"
 def sortkey(s):
     s = s.lower(); return [(_CZ.index(ch) if ch in _CZ else 99) for ch in s]
+
+SET_BIG = {"lead", "motto", "realm_out", "title", "tree_title", "names_title"}      # set in Latin Modern, whose subset has no such space
+def bind(o):
+    """Czech setting: a one-letter word does not stand at the end of a line, and a number stays with "č."."""
+    if isinstance(o, str): return re.sub(r"(?<!\d)\bč\. (?=\d)", "č.\u00a0", re.sub(r"(?<![^\s(„])([ksvzouaiKSVZOUAI]) (?=\S)", "\\1\u00a0", o))
+    if isinstance(o, dict): return {k: v if k in SET_BIG or k.endswith("_h") else bind(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)): return type(o)(bind(v) for v in o)
+    return o
+STORIES, HEADS, NAMES, T, T3 = [(k, y, h, bind(p)) for k, y, h, p in STORIES], bind(HEADS), bind(NAMES), bind(T), bind(T3)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Makes the public data set for hrosso.com from the private family graph.
+"""Makes the public data set of the site from the private family graph.
 
 THE RULE follows the Czech law on registers (births open after 100 years, deaths after 30): a person is public
 only if they were born at least 100 years ago AND died at least 30 years ago. With no death date they must have
