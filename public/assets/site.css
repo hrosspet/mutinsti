@@ -81,9 +81,9 @@ a:hover{text-decoration-thickness:2px}
 .name .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 56px;max-width:1040px;margin-top:30px}
 .pairs{list-style:none;margin:76px 0 0;padding:0}
 .pairs li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:0 clamp(20px,3.2vw,52px);align-items:center;padding:26px 0 28px;border-top:2px solid rgba(255,255,255,.75)}
-.pairs li>div{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:8px clamp(24px,4vw,64px);align-items:center}
-.pairs strong{font:700 clamp(34px,4.5vw,70px)/1.08 var(--display);letter-spacing:-.008em;text-wrap:balance}.pairs i{font:400 .4em/1 var(--text);letter-spacing:0;margin:0 .12em}.pairs strong span{white-space:nowrap}
-.pairs p{margin:0;font-size:16.5px;line-height:1.5}
+.pairs li>div{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:8px clamp(24px,4vw,64px);align-items:center}
+.pairs strong{font:700 clamp(34px,4.2vw,68px)/1.08 var(--display);letter-spacing:-.008em;text-wrap:balance}.pairs i{font:400 .4em/1 var(--text);letter-spacing:0;margin:0 .12em}.pairs strong span{white-space:nowrap}
+.pairs p{margin:0;font-size:16.5px;line-height:1.5}.pairs b{display:block}
 /* a house plate: enamel, a white line inside the edge */
 .plate{display:grid;place-items:center;width:112px;height:80px;border-radius:7px;background:var(--plate);color:#FBFBF7;font:700 42px/1 var(--display);font-variant-numeric:lining-nums;position:relative}
 .plate:after{content:"";position:absolute;inset:5px;border:2px solid #FBFBF7;border-radius:4px}.plate.none{visibility:hidden}
@@ -165,7 +165,7 @@ footer{background:#0E1433;color:#DCE3F5;padding:34px var(--gut);font-size:15px}f
  .house{display:block;padding-top:80px;padding-bottom:180px}.house .sign{position:static;width:130px;margin-bottom:26px}.house dl{display:block}.house dd{margin-bottom:14px}
  .name,.realm,.sources,.kin{padding-top:76px;padding-bottom:70px}.name .cols,.realm .head{display:block}
  .name{padding-top:56px}.name:before{height:102px;background-size:1088px auto}
- .pairs{margin-top:48px}.pairs li{grid-template-columns:68px minmax(0,1fr);gap:0 18px;align-items:start;padding:20px 0 22px}.pairs li>div{display:block}.pairs strong{display:block;font-size:min(8.6vw,46px);margin-bottom:8px}.pairs i{margin-left:0}.pairs p{font-size:16px}
+ .pairs{margin-top:48px}.pairs li{grid-template-columns:68px minmax(0,1fr);gap:12px 18px;align-items:center;padding:22px 0 24px}.pairs li>div{display:contents}.pairs strong{font-size:min(8.6vw,46px)}.pairs p{grid-column:1/3}.plate.none{display:none}.plate.none+div strong{grid-column:1/3}.pairs i{margin-left:0}.pairs p{font-size:16px}
  .plate{width:68px;height:50px;font-size:26px;border-radius:5px;margin-top:2px}.plate:after{inset:3px;border-width:1.5px;border-radius:3px}.realm{overflow:hidden}.realm svg{width:150%;max-height:none}.realm text{font-size:23px}
  .ctl{display:block}.ctl button{margin-bottom:10px}.kin .more{margin-left:0;display:block}
  .names .v{display:none}.helpline{display:none}.card{top:auto;bottom:0;right:0;left:0;width:auto;max-height:56dvh;border-radius:10px 10px 0 0}.bar .home{width:92px}.find{flex-basis:150px}.bar a.names-l{display:none}

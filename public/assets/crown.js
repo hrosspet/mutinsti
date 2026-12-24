@@ -59,7 +59,7 @@
 
   C.layout = function (o) { // o: x0 (world), portrait, tall (how much higher the crown is then), k (pixels per unit at the first view: names need more units when it is small)
     this.x0 = o.x0; this.tall = !!o.portrait; if (APPLE) { big = this.tall ? .94 : 1.16; WIDE = .32 * big; } var P = this.P, self = this, kids = this.kids, kx = this.tall ? .6 : 1, ky = this.ky = this.tall ? o.tall : 1; this.ph = this.tall ? .86 : 1; this.k0 = o.k;
-    var u1 = this.tall ? 1 : 1 / o.k, lh = 33 * u1, step = 97 + lh, low = 335, stag = Math.max(46, lh), ROW = [low + 3 * step - 6, low + 2 * step, low + step, low, low - 115];       // height of each generation; every other pear of the youngest row hangs higher by stag
+    var u1 = this.tall ? 1 : 1 / o.k, lh = 33 * u1, step = 97 + lh, low = 335, stag = this.tall ? 92 : Math.max(46, lh), ROW = [low + 3 * step - 6, low + 2 * step, low + step, low, low - 115];       // height of each generation; every other pear of the youngest row hangs higher by stag
     this.X = []; this.Y = []; this.wood = []; this.spots = []; var th = 122 * ky;
     this.trunk = new Path2D("M-92 5C-54 " + -th * .3 + " -44 " + -th * .62 + " -41 " + -th + "L41 " + -th + "C44 " + -th * .62 + " 54 " + -th * .3 + " 92 5Z");
     if (!this.n) { this.wild(kx, ky); return; }

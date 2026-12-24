@@ -164,9 +164,15 @@ def main():
     if os.path.exists(ch):
         import tempfile
         h = os.path.join(HERE, "og.html"); open(h, "w").write(A.og(hero))
-        d = tempfile.mkdtemp()
-        subprocess.run([ch, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-prefers-reduced-motion", "--allow-file-access-from-files", f"--user-data-dir={d}", "--window-size=1200,630", "--virtual-time-budget=3000", f"--screenshot={og}", "file://" + h.replace(" ", "%20")], capture_output=True, timeout=40)
-        shutil.rmtree(d, ignore_errors=True)
+        for _ in range(2):          # Chrome sometimes writes the picture and then does not end
+            d = tempfile.mkdtemp()
+            try: subprocess.run([ch, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-prefers-reduced-motion", "--allow-file-access-from-files", f"--user-data-dir={d}", "--window-size=1200,630", "--virtual-time-budget=3000", f"--screenshot={d}/og.png", "file://" + h.replace(" ", "%20")], capture_output=True, timeout=20)
+            except subprocess.TimeoutExpired: pass
+            made = os.path.exists(f"{d}/og.png")
+            if made: shutil.copyfile(f"{d}/og.png", og)
+            shutil.rmtree(d, ignore_errors=True)
+            if made: break
+        else: print("the preview picture og.png could not be made; the old one stays")
     lic = os.path.join(HERE, "fonts_src", "LICENSES.txt")
     if os.path.exists(lic): shutil.copy(lic, f"{PUB}/fonts/LICENSES.txt")
     import math

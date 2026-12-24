@@ -5,7 +5,7 @@
   var still = matchMedia("(prefers-reduced-motion:reduce)").matches, W, H, K, dpr, small, maxFront = 0, order,
     thin = Math.min(1, Math.sqrt(500 / D.people.length)), big = Math.max(4, D.people.length / 100);      // a bigger tree gets thinner roots and names only on the bigger ones
   function size() {
-    W = earth.clientWidth; H = Math.max(window.innerHeight, cv.clientHeight); small = W <= 860; dpr = Math.min(2, window.devicePixelRatio || 1); K = small ? 30 : 24;
+    W = earth.clientWidth; H = Math.max(window.innerHeight, cv.clientHeight); small = W <= 860; dpr = Math.min(2, window.devicePixelRatio || 1); K = (small ? 30 : 24) * Math.min(1.3, Math.max(1, stories.length / 27));          // pixels per year: with more stories the years need more room, so that a story stands near its year
     cv.width = W * dpr; cv.height = H * dpr;
     var tr = document.querySelector(".treebox").getBoundingClientRect(), trunk = tr.left + tr.width / 2;
     if (small) R.layout({ x0: 14, sx: W - 28, trunk: trunk, k: K, wide: .72 * thin });
