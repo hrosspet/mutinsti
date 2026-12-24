@@ -1,0 +1,932 @@
+{
+ "Belince": {
+  "lat": 48.4608,
+  "lon": 18.098,
+  "found": "Belince, okres Topoľčany, Nitriansky kraj, Slovensko",
+  "km_from_guess": 5
+ },
+ "Buček": {
+  "lat": 49.9557,
+  "lon": 13.5082,
+  "found": "Buček, Kožlany, okres Plzeň-sever, Plzeňský kraj, Česko",
+  "km_from_guess": 18
+ },
+ "Bílov": {
+  "lat": 50.0178,
+  "lon": 13.4257,
+  "found": "Bílov, okres Plzeň-sever, Plzeňský kraj, Česko",
+  "km_from_guess": 8
+ },
+ "Chelčice": {
+  "lat": 49.1166,
+  "lon": 14.1524,
+  "found": "Chelčice, okres Strakonice, Jihočeský kraj, Česko",
+  "km_from_guess": 2
+ },
+ "Chotoviny": {
+  "lat": 49.478,
+  "lon": 14.6769,
+  "found": "Chotoviny, okres Tábor, Jihočeský kraj, 391 37, Česko",
+  "km_from_guess": 0
+ },
+ "Dlouhá": {
+  "lat": 48.7978,
+  "lon": 14.4866,
+  "found": "Dlouhá, Netřebice, okres Český Krumlov, Jihočeský kraj, Česko",
+  "km_from_guess": 2
+ },
+ "Dolní Bělá": {
+  "lat": 49.8962,
+  "lon": 13.2733,
+  "found": "Dolní Bělá, okres Plzeň-sever, Plzeňský kraj, Česko",
+  "km_from_guess": 2
+ },
+ "Prohoř": {
+  "lat": 50.0364,
+  "lon": 13.104,
+  "found": "Prohoř, Štědrá, okres Karlovy Vary, Karlovarský kraj, 364 51, Česko",
+  "km_from_guess": 5
+ },
+ "Dražeň": {
+  "lat": 49.9268,
+  "lon": 13.2879,
+  "found": "Dražeň, okres Plzeň-sever, Plzeňský kraj, Česko",
+  "km_from_guess": 3
+ },
+ "Hadačka": {
+  "lat": 49.9647,
+  "lon": 13.4531,
+  "found": "Hadačka, Výrov, okres Plzeň-sever, Plzeňský kraj, 331 41, Česko",
+  "km_from_guess": 1
+ },
+ "Hodyně": {
+  "lat": 49.9609,
+  "lon": 13.531,
+  "found": "Hodyně, Kožlany, okres Plzeň-sever, Plzeňský kraj, 331 42, Česko",
+  "km_from_guess": 3
+ },
+ "Horní Bříza": {
+  "lat": 49.8412,
+  "lon": 13.3574,
+  "found": "Horní Bříza, okres Plzeň-sever, Plzeňský kraj, 330 12, Česko",
+  "km_from_guess": 0
+ },
+ "Hvozd": {
+  "lat": 50.0515,
+  "lon": 13.6984,
+  "found": "Hvozd, okres Rakovník, Středočeský kraj, Česko",
+  "km_from_guess": 3
+ },
+ "Hvozd u Manětína": {
+  "lat": 49.9397,
+  "lon": 13.2631,
+  "found": "Hvozd, okres Plzeň-sever, Plzeňský kraj, 331 53, Česko",
+  "km_from_guess": 1
+ },
+ "Hvožďany": {
+  "lat": 49.549,
+  "lon": 13.8131,
+  "found": "Hvožďany, okres Příbram, Středočeský kraj, 262 44, Česko",
+  "km_from_guess": 6
+ },
+ "Jacovce": {
+  "lat": 48.5918,
+  "lon": 18.136,
+  "found": "Jacovce, okres Topoľčany, Nitriansky kraj, 956 21, Slovensko",
+  "km_from_guess": 1
+ },
+ "Jistebnice": {
+  "lat": 49.4856,
+  "lon": 14.5277,
+  "found": "Jistebnice, okres Tábor, Jihočeský kraj, Česko",
+  "km_from_guess": 1
+ },
+ "Jizerní Vtelno": {
+  "lat": 50.3694,
+  "lon": 14.8532,
+  "found": "Jizerní Vtelno, okres Mladá Boleslav, Středočeský kraj, Česko",
+  "km_from_guess": 1
+ },
+ "Kamenné Zboží": {
+  "lat": 50.1929,
+  "lon": 14.9994,
+  "found": "Kamenné Zboží, okres Nymburk, Středočeský kraj, Česko",
+  "km_from_guess": 1
+ },
+ "Kaplice": {
+  "lat": 48.7389,
+  "lon": 14.4937,
+  "found": "Kaplice, okres Český Krumlov, Jihočeský kraj, 382 41, Česko",
+  "km_from_guess": 0
+ },
+ "Kaznějov": {
+  "lat": 49.8931,
+  "lon": 13.3829,
+  "found": "Kaznějov, okres Plzeň-sever, Plzeňský kraj, Česko",
+  "km_from_guess": 0
+ },
+ "Malé Jacovce": {
+  "lat": 48.5918,
+  "lon": 18.136,
+  "found": "Jacovce, okres Topoľčany, Nitriansky kraj, 956 21, Slovensko",
+  "km_from_guess": 1
+ },
+ "Kochánky": {
+  "lat": 50.277,
+  "lon": 14.7802,
+  "found": "Kochánky, okres Mladá Boleslav, Středočeský kraj, Česko",
+  "km_from_guess": 0
+ },
+ "Kolárovice": {
+  "lat": 49.3002,
+  "lon": 18.529,
+  "found": "Kolárovice, okres Bytča, Žilinský kraj, 013 54, Slovensko",
+  "km_from_guess": 5
+ },
+ "Kosmonosy": {
+  "lat": 50.439,
+  "lon": 14.9305,
+  "found": "Kosmonosy, okres Mladá Boleslav, Středočeský kraj, 293 06, Česko",
+  "km_from_guess": 0
+ },
+ "Kostomlaty nad Labem": {
+  "lat": 50.1849,
+  "lon": 14.9609,
+  "found": "Kostomlaty nad Labem, okres Nymburk, Středočeský kraj, 289 21, Česko",
+  "km_from_guess": 1
+ },
+ "Kovanice": {
+  "lat": 50.1613,
+  "lon": 15.0715,
+  "found": "Kovanice, okres Nymburk, Středočeský kraj, Česko",
+  "km_from_guess": 2
+ },
+ "Košťálov": {
+  "lat": 50.5717,
+  "lon": 15.404,
+  "found": "Košťálov, okres Semily, Liberecký kraj, 512 02, Česko",
+  "km_from_guess": 0
+ },
+ "Kralovice": {
+  "lat": 49.9821,
+  "lon": 13.4867,
+  "found": "Kralovice, okres Plzeň-sever, Plzeňský kraj, 331 41, Česko",
+  "km_from_guess": 0
+ },
+ "Kraselov": {
+  "lat": 49.2278,
+  "lon": 13.8039,
+  "found": "Kraselov, okres Strakonice, Jihočeský kraj, Česko",
+  "km_from_guess": 1
+ },
+ "Kuzmice": {
+  "lat": 48.582,
+  "lon": 18.1061,
+  "found": "Kuzmice, okres Topoľčany, Nitriansky kraj, Slovensko",
+  "km_from_guess": 2
+ },
+ "Kvášňovice": {
+  "lat": 49.413,
+  "lon": 13.642,
+  "found": "Kvášňovice, okres Klatovy, Plzeňský kraj, Česko",
+  "km_from_guess": 2
+ },
+ "Ledce": {
+  "lat": 49.8215,
+  "lon": 13.3284,
+  "found": "Ledce, okres Plzeň-sever, Plzeňský kraj, 330 14, Česko",
+  "km_from_guess": 3
+ },
+ "Lednice": {
+  "lat": 49.9411,
+  "lon": 13.5031,
+  "found": "Lednice, Kozojedy, okres Plzeň-sever, Plzeňský kraj, Česko",
+  "km_from_guess": 3
+ },
+ "Litol": {
+  "lat": 50.187,
+  "lon": 14.8496,
+  "found": "Litol, Lysá nad Labem, okres Nymburk, Středočeský kraj, 289 22, Česko",
+  "km_from_guess": 1
+ },
+ "Luhov": {
+  "lat": 50.0348,
+  "lon": 13.0293,
+  "found": "Luhov, 19818, Políkno, Toužim, okres Karlovy Vary, Karlovarský kraj, 364 01, Česko",
+  "km_from_guess": 3
+ },
+ "Lomany": {
+  "lat": 49.9294,
+  "lon": 13.3334,
+  "found": "Lomany, Lomnička, Plasy, okres Plzeň-sever, Plzeňský kraj, 331 01, Česko",
+  "km_from_guess": 6
+ },
+ "Ločenice": {
+  "lat": 48.8242,
+  "lon": 14.5273,
+  "found": "Ločenice, okres České Budějovice, Jihočeský kraj, 373 22, Česko",
+  "km_from_guess": 2
+ },
+ "Lysá nad Labem": {
+  "lat": 50.2017,
+  "lon": 14.8328,
+  "found": "Lysá nad Labem, okres Nymburk, Středočeský kraj, 289 22, Česko",
+  "km_from_guess": 0
+ },
+ "Lány": {
+  "lat": 50.1957,
+  "lon": 14.9561,
+  "found": "Lány, Kostomlaty nad Labem, okres Nymburk, Středočeský kraj, 289 21, Česko",
+  "km_from_guess": 1
+ },
+ "Líté": {
+  "lat": 49.9136,
+  "lon": 13.2607,
+  "found": "Líté, okres Plzeň-sever, Plzeňský kraj, Česko",
+  "km_from_guess": 2
+ },
+ "Lazy pod Makytou": {
+  "lat": 49.2258,
+  "lon": 18.2132,
+  "found": "Lazy pod Makytou, okres Púchov, Trenčiansky kraj, 020 55, Slovensko",
+  "km_from_guess": 2
+ },
+ "Makarov": {
+  "lat": 49.245,
+  "lon": 13.8071,
+  "found": "Makarov, Pracejovice, okres Strakonice, Jihočeský kraj, 387 11, Česko",
+  "km_from_guess": 3
+ },
+ "Makov": {
+  "lat": 49.4587,
+  "lon": 14.5481,
+  "found": "Makov, Jistebnice, okres Tábor, Jihočeský kraj, Česko",
+  "km_from_guess": 4
+ },
+ "Malinová": {
+  "lat": 50.0478,
+  "lon": 13.6669,
+  "found": "Malinová, okres Rakovník, Středočeský kraj, Česko",
+  "km_from_guess": 6
+ },
+ "Pořešín": {
+  "lat": 48.7753,
+  "lon": 14.5107,
+  "found": "Pořešín, 157, Pořešín, Kaplice, okres Český Krumlov, Jihočeský kraj, 382 42, Česko",
+  "km_from_guess": 1
+ },
+ "Malče": {
+  "lat": 48.7882,
+  "lon": 14.5237,
+  "found": "Malče, Besednice, okres Český Krumlov, Jihočeský kraj, 382 81, Česko",
+  "km_from_guess": 2
+ },
+ "Manětín": {
+  "lat": 49.9917,
+  "lon": 13.2322,
+  "found": "Manětín, okres Plzeň-sever, Plzeňský kraj, Česko",
+  "km_from_guess": 0
+ },
+ "Mariánský Týnec": {
+  "lat": 49.9859,
+  "lon": 13.4647,
+  "found": "Mariánský Týnec, Kralovice, okres Plzeň-sever, Plzeňský kraj, 331 41, Česko",
+  "km_from_guess": 2
+ },
+ "Borek": {
+  "lat": 50.0548,
+  "lon": 13.144,
+  "found": "Borek, Pšov, okres Karlovy Vary, Karlovarský kraj, 364 51, Česko",
+  "km_from_guess": 2
+ },
+ "Chlum u Štědré": {
+  "lat": 50.0044,
+  "lon": 13.2048,
+  "found": "Chlum, Pšov, okres Karlovy Vary, Karlovarský kraj, Česko",
+  "km_from_guess": 1
+ },
+ "Häusles": {
+  "lat": 48.8069,
+  "lon": 14.7098,
+  "found": "Žár, okres České Budějovice, Jihočeský kraj, Česko",
+  "km_from_guess": 2
+ },
+ "Komárov": {
+  "lat": 50.0406,
+  "lon": 13.0652,
+  "found": "Komárov, Toužim, okres Karlovy Vary, Karlovarský kraj, 364 51, Česko",
+  "km_from_guess": 4
+ },
+ "Křepice": {
+  "lat": 49.1245,
+  "lon": 14.1382,
+  "found": "Křepice, Stožice, okres Strakonice, Jihočeský kraj, 389 01, Česko",
+  "km_from_guess": 4
+ },
+ "Stránov": {
+  "lat": 50.3726,
+  "lon": 14.8561,
+  "found": "zámek Stránov, 16, Jizerní Vtelno, okres Mladá Boleslav, Středočeský kraj, 294 31, Česko",
+  "km_from_guess": 1
+ },
+ "Maňovice": {
+  "lat": 49.393,
+  "lon": 13.6538,
+  "found": "Maňovice, okres Klatovy, Plzeňský kraj, Česko",
+  "km_from_guess": 4
+ },
+ "Veľké Dvorany": {
+  "lat": 48.5575,
+  "lon": 18.0727,
+  "found": "Veľké Dvorany, okres Topoľčany, Nitriansky kraj, Slovensko",
+  "km_from_guess": 6
+ },
+ "Nestanice": {
+  "lat": 49.1026,
+  "lon": 14.1991,
+  "found": "Nestanice, Libějovice, okres Strakonice, Jihočeský kraj, 387 72, Česko",
+  "km_from_guess": 2
+ },
+ "Netřebice": {
+  "lat": 48.7908,
+  "lon": 14.4556,
+  "found": "Netřebice, okres Český Krumlov, Jihočeský kraj, Česko",
+  "km_from_guess": 1
+ },
+ "Nymburk": {
+  "lat": 50.1853,
+  "lon": 15.0415,
+  "found": "Nymburk, okres Nymburk, Středočeský kraj, Česko",
+  "km_from_guess": 1
+ },
+ "Obora": {
+  "lat": 49.8895,
+  "lon": 13.4137,
+  "found": "Obora, okres Plzeň-sever, Plzeňský kraj, 331 51, Česko",
+  "km_from_guess": 4
+ },
+ "Ostrá": {
+  "lat": 50.1805,
+  "lon": 14.8928,
+  "found": "Ostrá, okres Nymburk, Středočeský kraj, Česko",
+  "km_from_guess": 1
+ },
+ "Panoší Újezd": {
+  "lat": 50.036,
+  "lon": 13.7168,
+  "found": "Panoší Újezd, okres Rakovník, Středočeský kraj, Česko",
+  "km_from_guess": 3
+ },
+ "Pavlíkov": {
+  "lat": 50.056,
+  "lon": 13.7364,
+  "found": "Pavlíkov, okres Rakovník, Středočeský kraj, Česko",
+  "km_from_guess": 1
+ },
+ "Plasy": {
+  "lat": 49.9341,
+  "lon": 13.389,
+  "found": "Plasy, okres Plzeň-sever, Plzeňský kraj, 331 01, Česko",
+  "km_from_guess": 0
+ },
+ "Řemešín": {
+  "lat": 49.995,
+  "lon": 13.381,
+  "found": "Řemešín, Kralovice, okres Plzeň-sever, Plzeňský kraj, Česko",
+  "km_from_guess": 3
+ },
+ "Praha": {
+  "lat": 50.0875,
+  "lon": 14.4213,
+  "found": "Praha, Česko",
+  "km_from_guess": 1
+ },
+ "Radčice": {
+  "lat": 49.1702,
+  "lon": 14.1882,
+  "found": "Radčice, Vodňany, okres Strakonice, Jihočeský kraj, Česko",
+  "km_from_guess": 0
+ },
+ "Rataje nad Sázavou": {
+  "lat": 49.842,
+  "lon": 14.956,
+  "found": "Rataje nad Sázavou, okres Kutná Hora, Středočeský kraj, 285 07, Česko",
+  "km_from_guess": 0
+ },
+ "Rousínov": {
+  "lat": 50.0202,
+  "lon": 13.6752,
+  "found": "Rousínov a Nová Ves, Slabce, okres Rakovník, Středočeský kraj, Česko",
+  "km_from_guess": 6
+ },
+ "Rybany": {
+  "lat": 48.6696,
+  "lon": 18.2599,
+  "found": "Rybany, okres Bánovce nad Bebravou, Trenčiansky kraj, 956 36, Slovensko",
+  "km_from_guess": 2
+ },
+ "Skoky": {
+  "lat": 50.0959,
+  "lon": 13.0974,
+  "found": "Skoky, Žlutice, okres Karlovy Vary, Karlovarský kraj, 364 51, Česko",
+  "km_from_guess": 4
+ },
+ "Struhy": {
+  "lat": 50.2894,
+  "lon": 14.9267,
+  "found": "Struhy, Čachovice, okres Mladá Boleslav, Středočeský kraj, Česko",
+  "km_from_guess": 5
+ },
+ "Svoříž": {
+  "lat": 49.4727,
+  "lon": 14.4932,
+  "found": "Svoříž, Jistebnice, okres Tábor, Jihočeský kraj, 391 32, Česko",
+  "km_from_guess": 1
+ },
+ "Sytová": {
+  "lat": 50.6178,
+  "lon": 15.4309,
+  "found": "Dolní Sytová, Háje nad Jizerou, okres Semily, Liberecký kraj, 512 05, Česko",
+  "km_from_guess": 2
+ },
+ "Trhové Sviny": {
+  "lat": 48.8426,
+  "lon": 14.6392,
+  "found": "Trhové Sviny, okres České Budějovice, Jihočeský kraj, 374 01, Česko",
+  "km_from_guess": 0
+ },
+ "Truskovice": {
+  "lat": 49.1012,
+  "lon": 14.1509,
+  "found": "Truskovice, okres Strakonice, Jihočeský kraj, Česko",
+  "km_from_guess": 4
+ },
+ "Urmince": {
+  "lat": 48.5336,
+  "lon": 18.0983,
+  "found": "Urmince, okres Topoľčany, Nitriansky kraj, 956 02, Slovensko",
+  "km_from_guess": 1
+ },
+ "Velešín": {
+  "lat": 48.8293,
+  "lon": 14.4635,
+  "found": "Velešín, okres Český Krumlov, Jihočeský kraj, 382 32, Česko",
+  "km_from_guess": 0
+ },
+ "Veľké Bedzany": {
+  "lat": 48.6023,
+  "lon": 18.1528,
+  "found": "Veľké Bedzany, 1717, Topoľčany, okres Topoľčany, Nitriansky kraj, 955 01, Slovensko",
+  "km_from_guess": 6
+ },
+ "Velký Bor": {
+  "lat": 49.3649,
+  "lon": 13.7014,
+  "found": "Velký Bor, okres Klatovy, Plzeňský kraj, 341 51, Česko",
+  "km_from_guess": 2
+ },
+ "Vidrná": {
+  "lat": 49.2026,
+  "lon": 18.2505,
+  "found": "Vydrná, okres Púchov, Trenčiansky kraj, Slovensko",
+  "km_from_guess": 3
+ },
+ "Vlkava": {
+  "lat": 50.2713,
+  "lon": 14.9613,
+  "found": "Vlkava, okres Mladá Boleslav, Středočeský kraj, Česko",
+  "km_from_guess": 1
+ },
+ "Vlásenice": {
+  "lat": 49.4653,
+  "lon": 14.5675,
+  "found": "Vlásenice, Jistebnice, okres Tábor, Jihočeský kraj, Česko",
+  "km_from_guess": 6
+ },
+ "Vodňany": {
+  "lat": 49.1479,
+  "lon": 14.1755,
+  "found": "Vodňany, okres Strakonice, Jihočeský kraj, 389 01, Česko",
+  "km_from_guess": 0
+ },
+ "Volenice": {
+  "lat": 49.2524,
+  "lon": 13.7479,
+  "found": "Volenice, okres Strakonice, Jihočeský kraj, Česko",
+  "km_from_guess": 0
+ },
+ "Výheň": {
+  "lat": 48.7897,
+  "lon": 14.4756,
+  "found": "Výheň, Netřebice, okres Český Krumlov, Jihočeský kraj, 382 42, Česko",
+  "km_from_guess": 2
+ },
+ "Výrov": {
+  "lat": 49.9617,
+  "lon": 13.4626,
+  "found": "Výrov, okres Plzeň-sever, Plzeňský kraj, Česko",
+  "km_from_guess": 1
+ },
+ "Všechlapy": {
+  "lat": 50.2211,
+  "lon": 15.0287,
+  "found": "Všechlapy, okres Nymburk, Středočeský kraj, Česko",
+  "km_from_guess": 3
+ },
+ "Všetaty": {
+  "lat": 50.0461,
+  "lon": 13.7574,
+  "found": "Všetaty, okres Rakovník, Středočeský kraj, 270 21, Česko",
+  "km_from_guess": 9
+ },
+ "Vavřín": {
+  "lat": 48.7389,
+  "lon": 14.4937,
+  "found": "Kaplice, okres Český Krumlov, Jihočeský kraj, 382 41, Česko",
+  "km_from_guess": 0
+ },
+ "Mostky": {
+  "lat": 48.7176,
+  "lon": 14.519,
+  "found": "Mostky, Blansko, Kaplice, okres Český Krumlov, Jihočeský kraj, 382 41, Česko",
+  "km_from_guess": 3
+ },
+ "Šnepov": {
+  "lat": 50.1824,
+  "lon": 14.9228,
+  "found": "Šnepov, Ostrá, okres Nymburk, Středočeský kraj, 289 21, Česko",
+  "km_from_guess": 3
+ },
+ "Štichovice": {
+  "lat": 49.9778,
+  "lon": 13.3028,
+  "found": "Štichovice, okres Plzeň-sever, Plzeňský kraj, Česko",
+  "km_from_guess": 2
+ },
+ "Štěchovice": {
+  "lat": 49.2555,
+  "lon": 13.7655,
+  "found": "Štěchovice, okres Strakonice, Jihočeský kraj, 387 16, Česko",
+  "km_from_guess": 3
+ },
+ "Štědrá": {
+  "lat": 50.0582,
+  "lon": 13.1142,
+  "found": "Štědrá, okres Karlovy Vary, Karlovarský kraj, 364 51, Česko",
+  "km_from_guess": 0
+ },
+ "Žebnice": {
+  "lat": 49.956,
+  "lon": 13.3931,
+  "found": "Žebnice, Plasy, okres Plzeň-sever, Plzeňský kraj, Česko",
+  "km_from_guess": 2
+ },
+ "Železný Brod": {
+  "lat": 50.6431,
+  "lon": 15.254,
+  "found": "Železný Brod, okres Jablonec nad Nisou, Liberecký kraj, Česko",
+  "km_from_guess": 0
+ },
+ "Žumberk": {
+  "lat": 48.796,
+  "lon": 14.6825,
+  "found": "Žumberk, Žár, okres České Budějovice, Jihočeský kraj, 373 36, Česko",
+  "km_from_guess": 0
+ },
+ "Žár": {
+  "lat": 48.8069,
+  "lon": 14.7098,
+  "found": "Žár, okres České Budějovice, Jihočeský kraj, Česko",
+  "km_from_guess": 1
+ },
+ "Česká Skalice": {
+  "lat": 50.3946,
+  "lon": 16.0436,
+  "found": "Česká Skalice, okres Náchod, Královéhradecký kraj, 552 03, Česko",
+  "km_from_guess": 1
+ },
+ "Říčany": {
+  "lat": 49.9919,
+  "lon": 14.6542,
+  "found": "Říčany, okres Praha-východ, Středočeský kraj, 251 01, Česko",
+  "km_from_guess": 0
+ },
+ "Loukov": {
+  "lat": 50.614,
+  "lon": 15.4075,
+  "found": "Loukov, Háje nad Jizerou, okres Semily, Liberecký kraj, 512 05, Česko",
+  "km_from_guess": 2
+ },
+ "Bytča": {
+  "lat": 49.2236,
+  "lon": 18.5587,
+  "found": "Bytča, okres Bytča, Žilinský kraj, 014 01, Slovensko",
+  "km_from_guess": 0
+ },
+ "Kysucké Nové Mesto": {
+  "lat": 49.2999,
+  "lon": 18.7865,
+  "found": "Kysucké Nové Mesto, okres Kysucké Nové Mesto, Žilinský kraj, Slovensko",
+  "km_from_guess": 0
+ },
+ "Nový Dvůr": {
+  "lat": 50.0582,
+  "lon": 13.1142,
+  "found": "Štědrá, okres Karlovy Vary, Karlovarský kraj, 364 51, Česko",
+  "km_from_guess": 0
+ },
+ "Skrchleby": {
+  "lat": 50.24,
+  "lon": 15.025,
+  "found": "Krchleby, okres Nymburk, Středočeský kraj, Česko",
+  "km_from_guess": 3
+ },
+ "Zhoř": {
+  "lat": 50.0251,
+  "lon": 13.6616,
+  "found": "Zhoř, Krakovec, okres Rakovník, Středočeský kraj, 270 35, Česko",
+  "km_from_guess": 4
+ },
+ "Chlum u Svatého Jana": {
+  "lat": 48.8003,
+  "lon": 14.5151,
+  "found": "Chlum, Svatý Jan nad Malší, okres České Budějovice, Jihočeský kraj, 373 23, Česko",
+  "km_from_guess": 0
+ },
+ "Chlum": {
+  "lat": 50.0677,
+  "lon": 13.7735,
+  "found": "Chlum, Pavlíkov, okres Rakovník, Středočeský kraj, 270 21, Česko",
+  "km_from_guess": 0
+ },
+ "Lažany": {
+  "lat": 49.408,
+  "lon": 13.6743,
+  "found": "Defurovy Lažany, Chanovice, okres Klatovy, Plzeňský kraj, 335 46, Česko",
+  "km_from_guess": 0
+ },
+ "Bobnice": {
+  "lat": 50.2196,
+  "lon": 15.0535,
+  "found": "Bobnice, okres Nymburk, Středočeský kraj, 289 31, Česko",
+  "km_from_guess": 1
+ },
+ "Bratrouchov": {
+  "lat": 50.7008,
+  "lon": 15.4679,
+  "found": "Bratrouchov, Dolní Tříč, Jablonec nad Jizerou, okres Semily, Liberecký kraj, 512 43, Česko",
+  "km_from_guess": 3
+ },
+ "Čelákovice": {
+  "lat": 50.1608,
+  "lon": 14.75,
+  "found": "Čelákovice, okres Praha-východ, Středočeský kraj, 250 88, Česko",
+  "km_from_guess": 0
+ },
+ "Číčenice": {
+  "lat": 49.1533,
+  "lon": 14.2306,
+  "found": "Číčenice, okres Strakonice, Jihočeský kraj, 387 71, Česko",
+  "km_from_guess": 0
+ },
+ "Hodějov": {
+  "lat": 49.2024,
+  "lon": 13.7787,
+  "found": "Hodějov, Hoslovice, okres Strakonice, Jihočeský kraj, Česko",
+  "km_from_guess": 0
+ },
+ "Holkovice": {
+  "lat": 49.383,
+  "lon": 13.7053,
+  "found": "Holkovice, Chanovice, okres Klatovy, Plzeňský kraj, 341 51, Česko",
+  "km_from_guess": 2
+ },
+ "Horky nad Jizerou": {
+  "lat": 50.3271,
+  "lon": 14.8561,
+  "found": "Horky nad Jizerou, okres Mladá Boleslav, Středočeský kraj, Česko",
+  "km_from_guess": 0
+ },
+ "Hudlice": {
+  "lat": 49.961,
+  "lon": 13.9706,
+  "found": "Hudlice, okres Beroun, Středočeský kraj, 267 03, Česko",
+  "km_from_guess": 0
+ },
+ "Jablonec nad Jizerou": {
+  "lat": 50.7034,
+  "lon": 15.4296,
+  "found": "Jablonec nad Jizerou, okres Semily, Liberecký kraj, 512 43, Česko",
+  "km_from_guess": 0
+ },
+ "Kaceřov": {
+  "lat": 49.8687,
+  "lon": 13.513,
+  "found": "Kaceřov, okres Plzeň-sever, Plzeňský kraj, Česko",
+  "km_from_guess": 0
+ },
+ "Kobylé": {
+  "lat": 50.0685,
+  "lon": 13.1827,
+  "found": "Kobylé, Pšov, okres Karlovy Vary, Karlovarský kraj, Česko",
+  "km_from_guess": 0
+ },
+ "Kotouň": {
+  "lat": 49.4506,
+  "lon": 13.6788,
+  "found": "Kotouň, Oselce, okres Plzeň-jih, Plzeňský kraj, 335 46, Česko",
+  "km_from_guess": 0
+ },
+ "Kožlany": {
+  "lat": 49.9939,
+  "lon": 13.5411,
+  "found": "Kožlany, okres Plzeň-sever, Plzeňský kraj, 331 44, Česko",
+  "km_from_guess": 1
+ },
+ "Krnsko": {
+  "lat": 50.3727,
+  "lon": 14.863,
+  "found": "Krnsko, okres Mladá Boleslav, Středočeský kraj, Česko",
+  "km_from_guess": 0
+ },
+ "Křtětice": {
+  "lat": 49.1706,
+  "lon": 14.156,
+  "found": "Křtětice, Vodňany, okres Strakonice, Jihočeský kraj, Česko",
+  "km_from_guess": 0
+ },
+ "Lašovice": {
+  "lat": 50.055,
+  "lon": 13.7822,
+  "found": "Lašovice, okres Rakovník, Středočeský kraj, Česko",
+  "km_from_guess": 1
+ },
+ "Lhota u Chříče": {
+  "lat": 49.9892,
+  "lon": 13.6496,
+  "found": "Lhota, Chříč, okres Plzeň-sever, Plzeňský kraj, 331 43, Česko",
+  "km_from_guess": 0
+ },
+ "Libštát": {
+  "lat": 50.5594,
+  "lon": 15.4159,
+  "found": "Libštát, okres Semily, Liberecký kraj, 512 03, Česko",
+  "km_from_guess": 0
+ },
+ "Lomnička": {
+  "lat": 49.9173,
+  "lon": 13.3074,
+  "found": "Lomnička, Plasy, okres Plzeň-sever, Plzeňský kraj, 331 52, Česko",
+  "km_from_guess": 0
+ },
+ "Markvartice": {
+  "lat": 48.8156,
+  "lon": 14.4255,
+  "found": "Markvartice, 15710, Paseka, Markvartice, Zubčice, okres Český Krumlov, Jihočeský kraj, 382 32, Česko",
+  "km_from_guess": 1
+ },
+ "Otročiněves": {
+  "lat": 49.9803,
+  "lon": 13.9766,
+  "found": "Otročiněves, okres Beroun, Středočeský kraj, Česko",
+  "km_from_guess": 1
+ },
+ "Paseky nad Jizerou": {
+  "lat": 50.7251,
+  "lon": 15.3996,
+  "found": "Paseky nad Jizerou, okres Semily, Liberecký kraj, 512 47, Česko",
+  "km_from_guess": 1
+ },
+ "Pašovice": {
+  "lat": 49.245,
+  "lon": 14.3586,
+  "found": "Pašovice, Chrášťany, okres České Budějovice, Jihočeský kraj, 373 02, Česko",
+  "km_from_guess": 1
+ },
+ "Písková Lhota": {
+  "lat": 50.3661,
+  "lon": 14.8733,
+  "found": "Písková Lhota, okres Mladá Boleslav, Středočeský kraj, 294 31, Česko",
+  "km_from_guess": 0
+ },
+ "Plánice": {
+  "lat": 49.3899,
+  "lon": 13.4711,
+  "found": "Plánice, okres Klatovy, Plzeňský kraj, 340 34, Česko",
+  "km_from_guess": 0
+ },
+ "Přerov nad Labem": {
+  "lat": 50.1601,
+  "lon": 14.8245,
+  "found": "Přerov nad Labem, okres Nymburk, Středočeský kraj, 289 16, Česko",
+  "km_from_guess": 0
+ },
+ "Pšov": {
+  "lat": 50.0517,
+  "lon": 13.1705,
+  "found": "Pšov, okres Karlovy Vary, Karlovarský kraj, Česko",
+  "km_from_guess": 0
+ },
+ "Řehnice": {
+  "lat": 50.3914,
+  "lon": 14.8514,
+  "found": "Řehnice, Krnsko, okres Mladá Boleslav, Středočeský kraj, Česko",
+  "km_from_guess": 0
+ },
+ "Semice": {
+  "lat": 50.1643,
+  "lon": 14.8749,
+  "found": "Semice, okres Nymburk, Středočeský kraj, 289 17, Česko",
+  "km_from_guess": 1
+ },
+ "Skorkov": {
+  "lat": 50.2147,
+  "lon": 14.7281,
+  "found": "Skorkov, okres Mladá Boleslav, Středočeský kraj, Česko",
+  "km_from_guess": 1
+ },
+ "Skřivaň": {
+  "lat": 50.0237,
+  "lon": 13.7634,
+  "found": "Skřivaň, Pavlíkov, okres Rakovník, Středočeský kraj, 270 21, Česko",
+  "km_from_guess": 0
+ },
+ "Slatina": {
+  "lat": 49.9845,
+  "lon": 13.6339,
+  "found": "Slatina, okres Plzeň-sever, Plzeňský kraj, Česko",
+  "km_from_guess": 1
+ },
+ "Spankov": {
+  "lat": 49.9122,
+  "lon": 13.2306,
+  "found": "Spankov, Umrlčí, Spankov, Líté, okres Plzeň-sever, Plzeňský kraj, 331 53, Česko",
+  "km_from_guess": 0
+ },
+ "Strašnov": {
+  "lat": 50.3515,
+  "lon": 14.8892,
+  "found": "Strašnov, okres Mladá Boleslav, Středočeský kraj, Česko",
+  "km_from_guess": 0
+ },
+ "Toužim": {
+  "lat": 50.0608,
+  "lon": 12.985,
+  "found": "Toužim, okres Karlovy Vary, Karlovarský kraj, 364 01, Česko",
+  "km_from_guess": 0
+ },
+ "Třebouň": {
+  "lat": 50.0228,
+  "lon": 13.0145,
+  "found": "Třebouň, Toužim, okres Karlovy Vary, Karlovarský kraj, Česko",
+  "km_from_guess": 1
+ },
+ "Týřovice": {
+  "lat": 49.9805,
+  "lon": 13.7855,
+  "found": "Týřovice, Hřebečníky, okres Rakovník, Středočeský kraj, 270 42, Česko",
+  "km_from_guess": 0
+ },
+ "Újezd u Chanovic": {
+  "lat": 49.4009,
+  "lon": 13.6976,
+  "found": "Újezd u Chanovic, Chanovice, okres Klatovy, Plzeňský kraj, 341 52, Česko",
+  "km_from_guess": 2
+ },
+ "Veleliby": {
+  "lat": 50.2111,
+  "lon": 15.0218,
+  "found": "Veleliby, Dvory, okres Nymburk, Středočeský kraj, 288 02, Česko",
+  "km_from_guess": 1
+ },
+ "Vrbová Lhota": {
+  "lat": 50.1122,
+  "lon": 15.0627,
+  "found": "Vrbová Lhota, okres Nymburk, Středočeský kraj, Česko",
+  "km_from_guess": 0
+ },
+ "Zborovy": {
+  "lat": 49.381,
+  "lon": 13.5158,
+  "found": "Zborovy, okres Klatovy, Plzeňský kraj, Česko",
+  "km_from_guess": 1
+ },
+ "Zbraslav u Štědré": {
+  "lat": 50.0361,
+  "lon": 13.1404,
+  "found": "Zbraslav, Štědrá, okres Karlovy Vary, Karlovarský kraj, 364 51, Česko",
+  "km_from_guess": 0
+ },
+ "Žďár u Kaplice": {
+  "lat": 48.758,
+  "lon": 14.4956,
+  "found": "Žďár, Hubenov, Kaplice, okres Český Krumlov, Jihočeský kraj, 382 41, Česko",
+  "km_from_guess": 0
+ },
+ "Žďár u Plánice": {
+  "lat": 49.3801,
+  "lon": 13.5561,
+  "found": "Žďár, Nalžovské Hory, okres Klatovy, Plzeňský kraj, 341 54, Česko",
+  "km_from_guess": 0
+ }
+}

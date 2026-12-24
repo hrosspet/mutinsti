@@ -1,0 +1,10 @@
+# family data: never in git
+build/private.json
+build/private_words.txt
+# living people: only on the branch gh-pages, never in the history of this one
+build/living.json
+public/assets/living.js
+# generated or local
+build/og.html
+__pycache__/
+.DS_Store

@@ -1,0 +1,5 @@
+<!DOCTYPE html><body style="margin:0"><iframe id="f" style="border:0;width:100vw;height:100vh;display:block"></iframe><script>
+var q=new URLSearchParams(location.search),f=document.getElementById('f');if(q.get('w'))f.style.width=q.get('w')+'px';      /* Chrome lays pages out at least 500 px wide; phone widths need this */
+f.src=decodeURIComponent(q.get('u'));
+f.onload=function(){var w=f.contentWindow;setTimeout(function(){var y=+q.get('y');if(q.get('s')){var e=w.document.querySelector(q.get('s'));y=e.getBoundingClientRect().top+w.scrollY+(+q.get('y')||0);}w.document.documentElement.style.scrollBehavior='auto';w.scrollTo(0,y);
+if(q.get('js'))setTimeout(function(){w.eval(q.get('js'))},300);},700)}</script>

@@ -1,0 +1,39 @@
+/* Folk motifs on top of site.css; folk.js puts the class "folk" on the page and draws the pictures. */
+
+/* above the ground: the village on the horizon */
+.village{position:absolute;left:0;right:0;bottom:0;z-index:0;pointer-events:none}.village svg{display:block}
+
+/* deep down the earth is indigo cloth; its lower end is the printed hem with the lace */
+.hem{position:relative;z-index:1;height:298px;background:var(--hem) 50% 0 repeat-x,var(--seeds) 50% 0,#0E1433}
+.hem:after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:52px;background:var(--lace) 50% 0 repeat-x}
+.folk .hud b{text-shadow:0 0 14px #1B171D,0 0 5px #1B171D}.folk .hud span,.folk .helpline{text-shadow:0 0 8px #1B171D,0 0 3px #1B171D}
+
+/* a jump to the house stops where the lace of the hem still shows above it */
+.folk .house{scroll-margin-top:62px}
+@media (max-width:860px){.folk .house{scroll-margin-top:46px}}
+
+/* the verse at the start of the section about the name */
+.verse{margin:30px 0 34px;position:relative;max-width:620px}
+.verse blockquote{margin:0;font:italic 700 24px/1.38 var(--display)}.verse span{display:block;padding-left:1.2em;text-indent:-1.2em;text-wrap:balance}
+.verse p{margin:14px 0 0;font-style:italic;font-size:16px;line-height:1.5}.verse figcaption{margin-top:12px;font-size:15px}
+.verse svg{position:absolute;right:0;top:0;width:116px;height:auto}
+@media (min-width:1240px){ /* beside the headline and the two paragraphs */
+ .folk .name{display:grid;grid-template-columns:calc(min(5.2vw,68px)*10) minmax(0,1fr);column-gap:clamp(40px,4vw,120px);grid-template-rows:auto 1fr;align-items:start}
+ .folk .name .verse{grid-column:2;grid-row:1/3;margin:12px 0 0}
+ .folk .name .cols{display:block;margin-top:28px;grid-column:1}.folk .name .spell{grid-column:1/3}
+}
+@media (min-width:1240px) and (max-width:1439px){.verse blockquote{font-size:23px}.verse svg{width:88px;top:auto;bottom:0}.verse:lang(cs) svg{bottom:auto;top:calc(100% - 18px)}}
+
+@media (max-width:860px){
+ .verse blockquote{font-size:21px}.verse svg{top:-116px;width:104px}
+ .hem{height:224px;background-size:900px auto,140px auto,auto}
+ .hem:after{bottom:-7px;height:39px;background-size:45px auto}
+ .folk .hud:before{background:rgba(24,21,28,.92)}
+}
+
+/* the little tree keeps clear of the headline and of the verse */
+@media (min-width:480px) and (max-width:860px){.verse svg{top:-8px;width:84px}}
+@media (max-width:479px){.folk .name h2{padding-right:104px}}
+
+/* the Czech motto is a few pixels too wide for these phones */
+@media (min-width:390px) and (max-width:429px){.folk .fallen:lang(cs){font-size:15.5px;width:calc(37.8vw - 6px)}}

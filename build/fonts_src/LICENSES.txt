@@ -1,0 +1,9 @@
+Latin Modern Roman Bold (lm-bold.woff2), a subset of lmroman10-bold.otf
+Copyright 2003-2009 by B. Jackowski and J.M. Nowacki, on behalf of TeX users groups.
+Licence: GUST Font License (GFL), https://www.gust.org.pl/projects/e-foundry/licenses
+
+Hrosso Slanted (lm-bold-slanted.woff2): the same font, every outline leaned by 10 degrees (build/slant_font.py), under the same licence
+
+Clear Sans Regular, Italic and Bold (clearsans-*.woff2), subsets
+Copyright 2012-2013 Intel Corporation.
+Licence: Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0
