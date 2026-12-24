@@ -85,7 +85,7 @@ def main():
     json_ = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     open(f"{PUB}/assets/family.js", "w").write("window.FAM=" + json_(data) + ";")
     alive = V.build(ppl, G, proj)
-    open(f"{PUB}/assets/map.js", "w").write("window.MAP=" + json_(dict(tree=[330, 300], rings=rings, tris=[p for r in rings for p in earclip(r)])) + ";")          # tree: where it stands, between the regions of the villages
+    open(f"{PUB}/assets/map.js", "w").write("window.MAP=" + json_(dict(tree=[260, 230], rings=rings, tris=[p for r in rings for p in earclip(r)])) + ";")          # tree: where it stands, between the regions of the villages
     surn = collections.defaultdict(list)
     masc = {r["_s"] for r in ppl if r["s"] == "M"}
     for r in ppl: surn[C.norm_surname(r["_s"], masc)].append(r)
