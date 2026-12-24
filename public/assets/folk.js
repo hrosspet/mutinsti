@@ -63,8 +63,11 @@
     function mill(x, y, k) {
       return at(x, y, k, fill("M44 -44V-60H51V-44Z", W) + fill("M0 0V-25H66V0Z", W) + thin("M0 0V-25H66V0M0 -4H66", 1.1) + fill("M-6 -23.5L7 -44L14 -52H52L59 -44L72 -23.5Z", MID) + stem("M10.5 -46H55.5M5.5 -39H60.5M1 -32H65", 1, B) + fill("M26 -34V-41L33 -46L40 -41V-34Z", W) + fill(pane(33, -34, 5, 5.5), O) +
         win(13, -9.5, 7, 9) + win(53, -9.5, 7, 9) + fill(arch(33, 0, 9, 16, 4.5), O) + thin(arch(33, 0, 12, 17.7, 6), .8) +
-        stem("M-134 0C-122 -6 -114 -40 -97 -44", 1.4, MID) + stem("M-98 -46H-27M-98 -41.5H-27", 1.5) + stem("M-88 -41V0M-66 -41V0M-44 -41V0M-88 -30L-79 -41M-66 -30L-57 -41M-44 -30L-37 -41M-88 -30L-97 -41M-66 -30L-75 -41M-44 -30L-52 -41", 1.3, MID) + stem("M-27 -44C-19 -44 -15 -41 -12 -36M-27 -41.5C-22 -41.5 -19 -39 -17 -36", 1.3) + stem("M-22 -18.5H0", 2) + '<g transform="translate(-22 -18.5)">' + wheel(19) + "</g>" +
-        stem("M-46 5C-42 2 -38 2 -34 5S-26 8 -22 5S-14 2 -10 5S-2 8 2 5M-34 10.5C-30 7.5 -26 7.5 -22 10.5S-14 13.5 -10 10.5S-2 7.5 2 10.5S10 13.5 14 10.5M-18 16C-14 13 -10 13 -6 16S2 19 6 16", 1.2)); }
+        // the mill race: held back by a small dam with a sluice gate, below it the wheel stands in the stream
+        willow(-97, 1, 46) + stem("M-2 9V3.5C16 1.5 58 1.5 84 4.5", 1.4) + stem("M-25 -2H0", 2.2) + '<g transform="translate(-25 -2)">' + wheel(22) + "</g>" +
+        fill("M-106 0H-59C-52 0 -54 9.5 -47 9.5q5 -3 10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0C66 9.5 67 13 64 13H72C75 13 75 16.5 72 16.5H58C61 16.5 61 20 58 20H48C51 20 51 24 48 24H-48C-56 24 -58 16 -66 16H-92C-95 16 -95 12.5 -92 12.5H-101C-104 12.5 -104 9 -101 9H-112C-115 9 -115 5.5 -112 5.5H-106C-109 5.5 -109 0 -106 0Z", MID) +
+        stem("M-98 4.5H-80M-86 9.5H-68M-42 16H-24M-12 15H12M-32 20H-6M6 20H30M28 15H50", 1.1, B) + stem("M-56 3C-51 4 -53 12 -48 15", 1.1, B) +
+        fill("M-70 -10H-60V3H-70Z") + stem("M-71 9V-19M-59 9V-19M-74 -19H-56", 2) + stem("M-65 -10V-24M-68 -24H-62", 1.4)); }
 
     // ---- St Gotthard in Bubenec: a square tower with clocks under arched cornices, a low round cap, a curved gable over the front
     function church(x, y, k) {
@@ -117,7 +120,7 @@
     // the carp
     o += M.carp(478, 142, 1.2) + M.reeds(464, g + 2, 1.2) + M.reeds(582, g + 4, .95, 1) + M.stem("M488 158H506M482 163H532M548 163H570M494 172H518M530 172H576M478 181H542M506 190H564", 1.1) + M.flower(518, 68, 13) + M.curl(538, 72, 1) + M.curl(498, 72, 1, -1);
     // the mill
-    o += M.mill(812, g - 2, 1.24);
+    o += M.mill(812, g - 7, 1.24);
     // a beaver
     o += M.ground(938, 88, g + 3) + M.beaver(966, g, 1.04);
     // flowers in the middle
@@ -134,7 +137,7 @@
       farms: [330, M.linden(22, 0, 54) + M.barn(108, 0, 54, 1) + M.yard(106, 0, 62, 1, 18, 44) + M.a(72, 0, 1) + M.b(196, 0, 1) + M.c(258, 0, 1) + M.willow(304, 0, 48) + M.pond(50, 7, 232, [72, 196]) + M.reeds(32, 17, .62)],
       farm: [172, M.linden(20, 0, 50) + M.barn(106, 0, 52, 1) + M.yard(104, 0, 62, 1, 18, 44) + M.a(70, 0, 1) + M.pond(40, 7, 116, [70]) + M.reeds(29, 15, .55)],
       church: [178, M.linden(20, 0, 48) + M.church(66, 0, .95) + M.willow(162, 0, 42) + M.ground(4, 172, 4)],
-      mill: [218, M.mill(136, 0, 1) + M.ground(134, 84, 3)],
+      mill: [208, M.mill(121, 0, 1)],
       vladar: [330, M.vladar(0, 0, 1)],
       trees: [92, M.linden(20, 0, 44) + M.linden(48, 0, 56) + M.willow(76, 0, 42) + M.ground(0, 96, 3)],
       hills: [330, M.stem("M0 0C40 -20 70 -34 104 -36C136 -36 150 -22 176 -24C206 -36 226 -46 252 -44C284 -38 304 -18 330 -4", 1.4, DAY.MID)] };
@@ -163,11 +166,12 @@
         g.save(); g.translate(i < 0 ? l + T : l, y - LAND.h * k); g.scale(i < 0 ? -k : k, k); g.drawImage(scene[i ? 1 : 0], 0, 0, LAND.w, LAND.h); g.restore();
       } g.restore();
     } };
-  var scene = null, LAND = { w: 2800, h: 260, list: [["church", 530, 232], ["mill", 845, 232], ["farms", 1630, 232], ["vladar", 2010, 214, .95]] }, HILLS = { w: 2800, h: 260, list: [["hills", 120, 214], ["trees", 560, 234], ["hills", 860, 214, 1.15], ["trees", 1420, 234], ["trees", 1690, 234, .8], ["hills", 1980, 214, .9], ["trees", 2480, 234]] };
+  var scene = null, LAND = { w: 2800, h: 260, list: [["church", 530, 232], ["mill", 845, 227], ["farms", 1630, 232], ["vladar", 2010, 214, .95]] }, HILLS = { w: 2800, h: 260, list: [["hills", 120, 214], ["trees", 560, 234], ["hills", 860, 214, 1.15], ["trees", 1420, 234], ["trees", 1690, 234, .8], ["hills", 1980, 214, .9], ["trees", 2480, 234]] };
 
   // the mill wheel beside the rhyme
   function rhyme() { var c = "currentColor", M = motifs(c, "none", c);
-    return '<svg viewBox="0 0 180 182" aria-hidden="true">' + M.stem("M2 16H72M2 25H72", 3.4) + M.stem("M14 25V150M14 42L28 25", 2.6) + M.stem("M72 20C88 20 96 24 102 32", 2.6) + '<g transform="translate(94 92)">' + M.wheel(56, c, 4) + "</g>" + M.stem("M30 158C38 151 46 151 54 158S70 165 78 158S94 151 102 158S118 165 126 158S142 151 150 158M58 171C66 164 74 164 82 171S98 178 106 171S122 164 130 171", 2.4) + "</svg>"; }
+    return '<svg viewBox="0 0 180 182" aria-hidden="true"><clipPath id="above"><path d="M0 0H180V134H164q-8 -7 -16 0t-16 0t-16 0t-16 0t-16 0t-16 0t-16 0H0Z"/></clipPath><g clip-path="url(#above)"><g transform="translate(106 100)">' + M.wheel(56, c, 4) + "</g></g>" +
+      M.stem("M2 112H24M10 122H22M38 112C48 112 44 134 52 134q8 -7 16 0t16 0t16 0t16 0t16 0t16 0t16 0M66 148q8 -7 16 0t16 0t16 0t16 0M88 161q8 -7 16 0t16 0", 2.6) + M.fill("M25 88H37V120H25Z") + M.stem("M22 142V72M40 142V72M16 72H46M31 88V60M25 60H37", 3) + "</svg>"; }
 
   // ---- the page
   doc.classList.add("folk"); [["lace", lace()], ["hem", hem()], ["seeds", seeds()], ["fronts", fronts()]].forEach(function (v) { doc.style.setProperty("--" + v[0], v[1]); });
@@ -178,7 +182,7 @@
     var v = document.createElement("div"); v.className = "village"; v.setAttribute("aria-hidden", "true"); hero.insertBefore(v, hero.firstChild);
     function put() { // the groups of the hem along the horizon, as many as fit beside the tree
       var r = hero.getBoundingClientRect(), box = document.querySelector(".treebox").getBoundingClientRect(), motto = hero.querySelector(".fallen").getBoundingClientRect(), last = hero.querySelector(".words").lastElementChild.getBoundingClientRect(), w = Math.round(r.width), T = box.left + box.width / 2, c = box.width / 2, h, list, k;
-      if (w <= 860) { h = 300; k = .66; list = [["farm", 6, h - (r.bottom - motto.top) - 22], ["mill", w - 218 * k - 4, h - 46]]; }
+      if (w <= 860) { h = 300; k = .66; list = [["farm", 6, h - (r.bottom - motto.top) - 22], ["mill", w - 208 * k - 4, h - 46]]; }
       else {
         var from = r.width * .05 - 12, room = T - c * .2 - from, free = r.bottom - last.bottom - 30, G = groups(), names = ["farms", "church", "mill"], sum; k = Math.max(.8, Math.min(1.15, free / 175, room / 850)); h = 300;
         while ((sum = names.reduce(function (a, n) { return a + G[n][0] * k; }, 0)) + names.length * 24 > room) names.pop();
