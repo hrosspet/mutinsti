@@ -45,6 +45,11 @@ for k, q in P.items():
             s = flat(re.sub(r"\([^)]*\)", "", s)).strip(); s = re.sub(r"\s+", " ", s)
             if len(s.split()) >= 2 and s not in public_names: priv.add(s)
 private_words = [w.strip() for w in open(os.path.join(HERE, "private_words.txt"), encoding="utf-8") if w.strip() and not w.startswith("#")]
+# surnames that only people above the ground have
+family = {flat(w) for p in D["people"] for w in (p["n"] + " " + p.get("h", "")).split()}; alone = {flat(p["n"].split()[-1]) for p in shown} - family
+cfg = json.load(open(os.path.join(HERE, "config.json"))); URL = "https://" + cfg["domain"] if cfg["domain"] else None
+if (text.get("CNAME", "").strip()) != cfg["domain"]: bad.append("CNAME is not the domain of config.json: run build_site.py")
+if not URL: warn.append("the domain is not decided (domain in build/config.json)")
 for n, t in text.items():
     f = re.sub(r"\s+", " ", flat(re.sub(r"<[^>]+>", " ", t)))
     for s in priv:
@@ -53,10 +58,15 @@ for n, t in text.items():
     for w in private_words:
         if n == "assets/living.js" and any(a.startswith(flat(w)) for a in allowed): continue
         if re.search(r"\b" + re.escape(flat(w)), f): bad.append(f"private word in {n}: {w}")
-    cfg = json.load(open(os.path.join(HERE, "config.json"))); mails = set(re.findall(r"[\w.+-]+@[\w-]+\.[\w.]+", t)) - {cfg["contact_email"]}
+    if n != "assets/living.js":
+        for w in alone:
+            if re.search(r"\b" + re.escape(w) + r"\b", f): bad.append(f"surname of somebody living in {n}: {w}")
+    if re.search(r"\brozv(od|ed)", f): bad.append(f"a divorce is mentioned in {n}")
+    if "doplni se" in f: warn.append(f"{n}: a text still says DOPLNÍ SE (build/content.py)")
+    mails = set(re.findall(r"[\w.+-]+@[\w-]+\.[\w.]+", t)) - {cfg["contact_email"]}
     if mails: bad.append(f"e-mail address in {n}: {mails}")
     if re.search(r"/Users/|round3|agent_reports|familysearch\.org/|myheritage", t, re.I): bad.append(f"internal path or link in {n}")
-    ext = [u for u in re.findall(r"""(?:src|href)=["'](https?://[^"']+)|url\((https?://[^)]+)""", t) for u in u if u and not u.startswith(cfg["url"])]
+    ext = [u for u in re.findall(r"""(?:src|href)=["'](https?://[^"']+)|url\((https?://[^)]+)""", t) for u in u if u and not (URL and u.startswith(URL))]
     if ext: bad.append(f"loads or links to another server in {n}: {ext[:3]}")
     if "data-todo" in t: warn.append(f"{n}: the contact address is not set (contact_email in build/config.json)")
 print(f"{len(files)} files, {len(D['people'])} people, {len(priv)} private names and {len(private_words)} private words searched for")

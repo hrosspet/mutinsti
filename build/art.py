@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""Draws the wordmark (the two carons are pairs of pear leaves), the arms, the favicon and the pear tree."""
-import json, math, os, random, sys
+"""Draws the wordmark (leaves are the caron and the acute, a small apple is the dot of the i), the favicon, the family sign and the fruit tree.
+The fruit is one setting, "fruit" in config.json: "apple" or "pear"."""
+import json, math, os, random, re, sys
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "..", "public", "assets")
 FONT = os.path.join(HERE, "fonts_src", "lmroman10-bold.otf")
-INK, LEAF, LEAF2, LEAF3, PEAR, BLUSH, BARK = "#17351F", "#3F6E38", "#5C8A3E", "#2C5530", "#E3C643", "#C9783A", "#8F7650"
+INK, LEAF, LEAF2, LEAF3, PEAR, BLUSH, BARK = "#1B2350", "#3F6E38", "#5C8A3E", "#2C5530", "#E3C643", "#C9783A", "#8F7650"
+APPLE, SUNNY = "#C24A33", "#EBB650"          # red like the roof tiles, and the yellow side
+FRUIT = json.load(open(os.path.join(HERE, "config.json")))["fruit"]
 
 def leaf(L, W):   # a pear leaf from (0,0) pointing up, finely pointed
     return f"M0 0C{W*.75:.1f} {-L*.18:.1f} {W*.62:.1f} {-L*.72:.1f} {W*.04:.1f} {-L:.1f}C{-W*.6:.1f} {-L*.74:.1f} {-W*.72:.1f} {-L*.2:.1f} 0 0Z"
@@ -16,33 +19,47 @@ def pear(s=1):    # hanging from its stalk at (0,0)
     body = f"M{p(0,16)}C{p(9,16)} {p(10,27)} {p(13,36)}C{p(17,46)} {p(25,53)} {p(25,68)}C{p(25,84)} {p(14,93)} {p(0,93)}C{p(-14,93)} {p(-25,84)} {p(-25,68)}C{p(-25,53)} {p(-17,46)} {p(-13,36)}C{p(-10,27)} {p(-9,16)} {p(0,16)}Z"
     return body
 
-def wordmark():
+def wordmark(word="Mutinští"):
     f = TTFont(FONT); gs, cm, hm = f.getGlyphSet(), f.getBestCmap(), f["hmtx"]
-    x, parts, leaves = 0, [], []
-    for ch in "Hrosso":
-        g = cm[ord(ch)]; pen = SVGPathPen(gs); gs[g].draw(TransformPen(pen, (1, 0, 0, -1, int(x), 0)))
-        parts.append(pen.getCommands()); w = hm[g][0]
-        if ch == "s":
-            c = x + w / 2 + 6
-            for a, L, W, col in ((-52, 262, 118, "var(--leaf,%s)" % LEAF), (50, 285, 124, "var(--leaf2,%s)" % LEAF2)):
-                leaves.append(f'<g transform="translate({c:.0f} -512) rotate({a})"><path d="{leaf(L, W)}" fill="{col}"/><path d="M0 -14L{W*.02:.0f} {-L*.86:.0f}" stroke="var(--rib,#DCEAF0)" stroke-width="9" stroke-linecap="round" fill="none"/></g>')
+    x, parts, signs = 0, [], []
+    def one(c, y, a, L, W, col): return f'<g transform="translate({c:.0f} {y}) rotate({a})"><path d="{leaf(L, W)}" fill="{col}"/><path d="M0 -14L{W*.02:.0f} {-L*.86:.0f}" stroke="var(--rib,#DCEAF0)" stroke-width="9" stroke-linecap="round" fill="none"/></g>'
+    for ch in word:
+        g = cm[ord({"š": "s", "í": "ı", "i": "ı"}.get(ch, ch))]; pen = SVGPathPen(gs); gs[g].draw(TransformPen(pen, (1, 0, 0, -1, int(x), 0)))
+        parts.append(pen.getCommands()); w = hm[g][0]; green, light = "var(--leaf,%s)" % LEAF, "var(--leaf2,%s)" % LEAF2
+        if ch == "š": signs += [one(x + w / 2 + 6, -512, -52, 262, 118, green), one(x + w / 2 + 6, -512, 50, 285, 124, light)]      # a pair of leaves
+        if ch == "í": signs.append(one(x + w / 2 - 22, -506, 34, 272, 122, green))                                                      # a single leaf
+        if ch == "i": signs.append(f'<g transform="translate({x + w / 2 - 2:.0f} -774)">{fruit_svg(3.15 if FRUIT == "apple" else 2.5)}</g>')
         x += w
-    return f'<svg class="wordmark" xmlns="http://www.w3.org/2000/svg" viewBox="20 -745 {x-40} 765" role="img" aria-label="Hroššo"><path fill="currentColor" d="{"".join(parts)}"/>{"".join(leaves)}</svg>'
+    return f'<svg class="wordmark" xmlns="http://www.w3.org/2000/svg" viewBox="20 -790 {x-40} 810" role="img" aria-label="{word}"><path fill="currentColor" d="{"".join(parts)}"/>{"".join(signs)}</svg>'
+
+def scaled(d, s):
+    """The path d (absolute M, C and Z only) in another size."""
+    return re.sub(r"-?\d+(\.\d+)?", lambda m: f"{float(m.group()) * s:.1f}", d)
+APPLE_BODY = "M0 25C4 18 12 14 20 16C31 19 35 32 33 46C30 61 20 73 9 73C5 73 3 71 0 71C-3 71 -5 73 -9 73C-20 73 -30 61 -33 46C-35 32 -31 19 -20 16C-12 14 -4 18 0 25Z"      # hanging from its stalk at (0,0); the same shapes are in crown.js
+APPLE_SIDE = "M20 16C31 19 35 32 33 46C30 61 20 73 9 73C17 65 22 54 23 42C24 32 23 23 20 16Z"
+def apple_svg(s=1, side=True):
+    p = lambda d: scaled(d, s)
+    return (f'<path d="{p("M0 26C-1 17 1 8 5 -4")}" stroke="#5A4327" stroke-width="{3.6*s:.1f}" fill="none" stroke-linecap="round"/><g transform="translate({1*s:.1f} {11*s:.1f}) rotate(68)"><path d="{leaf(25*s, 14*s)}" fill="{LEAF2}"/></g>'
+            f'<path d="{p(APPLE_BODY)}" fill="{APPLE}"/>' + (f'<path d="{p(APPLE_SIDE)}" fill="{SUNNY}"/>' if side else ""))
+def fruit_svg(s=1): return apple_svg(s) if FRUIT == "apple" else pear_svg(s)
 
 def pear_svg(s=1, shine=True):
     return (f'<path d="M0 {18*s:.1f}C{-1*s:.1f} {10*s:.1f} {1*s:.1f} {4*s:.1f} {4*s:.1f} {-6*s:.1f}" stroke="#5A4327" stroke-width="{3.4*s:.1f}" fill="none" stroke-linecap="round"/>'
             f'<path d="{pear(s)}" fill="{PEAR}"/>' + (f'<path d="M{13*s:.1f} {52*s:.1f}C{22*s:.1f} {60*s:.1f} {21*s:.1f} {80*s:.1f} {8*s:.1f} {88*s:.1f}C{15*s:.1f} {76*s:.1f} {17*s:.1f} {64*s:.1f} {13*s:.1f} {52*s:.1f}Z" fill="{BLUSH}" opacity=".55"/>' if shine else ""))
 
-def arms():
-    sh = "M10 8H190V118C190 178 146 214 100 234C54 214 10 178 10 118Z"
-    return f'''<svg class="arms" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 244" role="img" aria-label="ARMSLABEL"><path d="{sh}" fill="{LEAF}"/><path d="{sh}" fill="none" stroke="{INK}" stroke-width="5"/>
-<g transform="translate(100 58) scale(.93)"><g transform="rotate(-62)"><path d="{leaf(66,34)}" fill="#F7F9F4"/><path d="M0 -6L0 -56" stroke="{LEAF}" stroke-width="2.4"/></g><g transform="rotate(58)"><path d="{leaf(58,30)}" fill="#F7F9F4"/><path d="M0 -6L0 -49" stroke="{LEAF}" stroke-width="2.4"/></g><g transform="translate(0 -6)">{pear_svg(1.62)}</g></g></svg>'''
+def emblem(label):
+    """The family sign, build/emblem.svg: a mill wheel and a horseshoe."""
+    p = os.path.join(HERE, "emblem.svg")
+    if os.path.exists(p): v = re.sub(r"<\?xml.*?\?>|<!--.*?-->|<!DOCTYPE.*?>", "", open(p, encoding="utf-8").read(), flags=re.S).strip()
+    else: v = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><g fill="none" stroke="{INK}" stroke-width="7"><circle cx="100" cy="100" r="86"/><circle cx="100" cy="100" r="62"/><path d="' + "".join(f"M100 100L{100+math.cos(i*math.pi/6)*92:.1f} {100+math.sin(i*math.pi/6)*92:.1f}" for i in range(12)) + '"/></g></svg>'
+    return f'<div class="sign" role="img" aria-label="{label}">{v}</div>'
 
 def favicon():
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><g transform="translate(31 9)"><g transform="rotate(62)"><path d="{leaf(27,14)}" fill="{LEAF}"/></g>{pear_svg(.57)}</g></svg>'
+    if FRUIT == "pear": return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><g transform="translate(31 9)"><g transform="rotate(62)"><path d="{leaf(27,14)}" fill="{LEAF}"/></g>{pear_svg(.57)}</g></svg>'
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><g transform="translate(31 6)">{apple_svg(.76)}</g></svg>'
 
 def tree(seed=11):
-    """Pear tree, 900 x 1000, trunk base centred at x=450, y=1000. Returns (svg inner markup, where the falling pear hangs, leaf count)."""
+    """The tree, 900 x 1000, trunk base centred at x=450, y=1000. Returns (svg inner markup, where the falling fruit hangs, leaf count)."""
     R = random.Random(seed)
     half = lambda y: 262 * math.sin(math.pi * min(1, max(0, ((y - 40) / 690)) ** .86)) ** .8      # upright, widest below the middle
     def limb(pts, w0, w1):
@@ -80,7 +97,7 @@ def tree(seed=11):
         if cy > 230 and all(math.hypot(p[0] - q[0], p[1] - q[1]) > 108 for q in pears): pears.append(p)
     fall = min((p for p in pears if p[0] > 560), key=lambda p: -p[1])
     for p in pears:
-        if p is not fall: out.append(f'<g transform="translate({p[0]:.0f} {p[1]:.0f}) rotate({R.uniform(-8,8):.0f})">{pear_svg(.6)}</g>')
+        if p is not fall: out.append(f'<g transform="translate({p[0]:.0f} {p[1]:.0f}) rotate({R.uniform(-8,8):.0f})">{fruit_svg(.6)}</g>')
     return f'<defs><path id="lf" d="{leaf(27,14)}"/></defs>' + "".join(out), fall, len(ls)
 
 def grass(seed=3):
@@ -91,17 +108,11 @@ def grass(seed=3):
         b.append(f"M{x-w:.1f} 20Q{x+lean*.2:.1f} {20-h*.6:.1f} {x+lean:.1f} {17-h:.1f}Q{x+w+lean*.3:.1f} {20-h*.5:.1f} {x+w:.1f} 20Z")
     return f'<svg class="grass" viewBox="0 0 2400 20" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="{LEAF}" d="M0 15H2400V20H0Z{"".join(b)}"/></svg>'
 
-def og(lead):
-    """Page for the 1200 x 630 preview picture that messengers show under a link."""
-    inner, fall, _ = tree(json.load(open(os.path.join(HERE, "config.json")))["tree_seed"])
-    return f'''<!DOCTYPE html><meta charset="utf-8"><style>@font-face{{font-family:LM;src:url(../public/fonts/lm-bold.woff2)}}body{{margin:0;width:1200px;height:630px;overflow:hidden;background:#DCEAF0;color:{INK};position:relative}}
-.w{{position:absolute;left:70px;top:150px;width:600px}}p{{font:700 40px/1.2 LM;margin:34px 0 0;width:560px;text-wrap:balance}}.t{{position:absolute;left:705px;top:22px;width:372px}}.g{{position:absolute;left:0;right:0;top:572px;height:60px;background:#2B2019;border-top:7px solid {LEAF}}}</style>
-<div class="w">{wordmark()}<p>{lead}</p></div><svg class="t" viewBox="120 0 660 1003">{inner}<g transform="translate({fall[0]:.0f} {fall[1]:.0f})">{pear_svg(.6)}</g></svg><div class="g"></div>'''
+def og(hero):
+    """Page for the 1200 x 630 preview picture that messengers show under a link: the top of the home page with its horizon."""
+    return f'''<!DOCTYPE html><html lang="cs"><head><meta charset="utf-8"><link rel="stylesheet" href="../public/assets/site.css"><link rel="stylesheet" href="../public/assets/folk.css"><script src="../public/assets/folk.js"></script>
+<style>body{{width:1200px;height:630px;overflow:hidden}}.hero{{min-height:0;height:606px;padding-bottom:170px}}.hero .words{{padding:0}}.wordmark{{max-width:560px}}.hero .lead{{font-size:38px;margin-bottom:0}}.hero .intro,.fallen{{visibility:hidden;margin:0;height:0}}.treebox{{width:380px;min-width:0;left:73%}}.earth{{height:30px;border-top:0}}.hem{{display:none}}</style></head><body><header class="sky">{hero}</header><div class="earth"></div></body></html>'''
 
-if __name__ == "__main__":
-    os.makedirs(OUT, exist_ok=True)
-    inner, fall, n = tree(int(sys.argv[1]) if len(sys.argv) > 1 else 11)
-    print("leaves", n, "fall", fall, "bytes", len(inner))
-    S = os.environ.get("PREVIEW")
-    if S:
-        open(S, "w").write(f'<body style="margin:0;background:#DCEAF0;color:#17351F"><div style="display:flex"><div style="width:560px;padding:40px">{wordmark()}<div style="width:150px;margin-top:40px">{arms()}</div><div style="width:64px">{favicon()}</div></div><svg viewBox="120 0 660 1005" width="560">{inner}<g transform="translate({fall[0]:.0f} {fall[1]:.0f})">{pear_svg(.6)}</g></svg></div></body>')
+if __name__ == "__main__":      # a sheet to look at the drawings: python3 art.py > sheet.html
+    inner, fall, n = tree(11)
+    print(f'<body style="margin:0;background:#DCEAF0;color:{INK}"><div style="display:flex"><div style="width:620px;padding:40px">{wordmark()}<div style="width:120px;margin:30px 0">{wordmark()}</div><div style="width:150px">{emblem("")}</div><svg width="300" viewBox="-60 -20 120 110">{fruit_svg(1)}</svg><span style="display:inline-block;width:64px">{favicon()}</span><span style="display:inline-block;width:20px">{favicon()}</span><div style="background:#24482A;width:300px;padding:10px"><svg width="40" viewBox="-40 -10 80 100">{fruit_svg(1)}</svg><svg width="24" viewBox="-40 -10 80 100">{fruit_svg(1)}</svg></div></div><svg viewBox="120 0 660 1005" width="560">{inner}<g transform="translate({fall[0]:.0f} {fall[1]:.0f})">{fruit_svg(.6)}</g></svg></div></body>')

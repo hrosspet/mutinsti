@@ -57,11 +57,11 @@
   earth.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse") show(e); });
   earth.addEventListener("pointerleave", function () { if (R.hi != null) { R.hi = null; ask(); } tip.style.display = "none"; });
   earth.addEventListener("click", function (e) { if (e.target.closest("a")) return; var t = window.matchMedia("(hover:none)").matches, i = show(e, t); if (i != null && !t) location.href = U.tree + "#" + D.people[i].i; });
-  // the one pear that falls
+  // the one fruit that falls: an apple comes to rest on its side, a pear lies longer
   var drop = document.getElementById("drop"), motto = document.querySelector(".fallen");
   if (drop) {
-    var y0 = +drop.dataset.y, y1 = 1000 - 34, x0 = +drop.dataset.x;
-    if (still || !drop.animate) { drop.setAttribute("transform", "translate(" + (x0 + 42) + " " + (y1 - 4) + ") rotate(76)"); motto.style.opacity = 1; }
+    var y0 = +drop.dataset.y, apple = U.fruit === "apple", tilt = apple ? 64 : 76, y1 = apple ? 968 : 966, x0 = +drop.dataset.x;
+    if (still || !drop.animate) { drop.setAttribute("transform", "translate(" + (x0 + 42) + " " + (y1 - 4) + ") rotate(" + tilt + ")"); motto.style.opacity = 1; }
     else {
       motto.style.opacity = 0;
       setTimeout(function () {
@@ -69,7 +69,7 @@
         (function f(t) {
           var s = (t - t0) / 1000, a, r, x;
           if (s < .9) { r = Math.sin(s * 9) * 7 * s; a = 0; x = 0; }
-          else { var q = s - .9, T = Math.sqrt(2 * dy / 1500); if (q < T) { a = 750 * q * q; r = 12 * q; x = 0; } else { var b = q - T, T2 = .34; a = dy; r = Math.min(76, 12 * T + b * 170); x = Math.min(42, b * 95); if (b < T2) a -= 4 * 34 * (b / T2) * (1 - b / T2); if (b > .5) { drop.setAttribute("transform", "translate(" + (x0 + 42) + " " + (y1 - 4) + ") rotate(76)"); motto.style.transition = "opacity .8s"; motto.style.opacity = 1; return; } } }
+          else { var q = s - .9, T = Math.sqrt(2 * dy / 1500); if (q < T) { a = 750 * q * q; r = 12 * q; x = 0; } else { var b = q - T, T2 = .34; a = dy; r = Math.min(tilt, 12 * T + b * 170); x = Math.min(42, b * 95); if (b < T2) a -= 4 * 34 * (b / T2) * (1 - b / T2); if (b > .5) { drop.setAttribute("transform", "translate(" + (x0 + 42) + " " + (y1 - 4) + ") rotate(" + tilt + ")"); motto.style.transition = "opacity .8s"; motto.style.opacity = 1; return; } } }
           drop.setAttribute("transform", "translate(" + (x0 + x) + " " + (y0 + a) + ") rotate(" + r + ")"); requestAnimationFrame(f);
         })(t0);
       }, 1100);
@@ -82,7 +82,7 @@
   function realm(y) {
     var cnt = {}, me = {}, all = 0;
     D.people.forEach(function (p, i) { if (p.y > y || (p.d || p.y + 62) < y) return; all++; var h = home[i]; if (!h) return; if (p.dp && p.d && y > p.y + 35 && p.p) h = p.dp; cnt[h] = (cnt[h] || 0) + 1; if (p.L) me[h] = 1; });
-    for (var k in dots) { dots[k].setAttribute("r", cnt[k] ? (3.5 + Math.sqrt(cnt[k]) * 3.3) * (small ? 1.4 : 1) : 0); dots[k].setAttribute("class", "dot" + (me[k] ? " me" : "")); }
+    for (var k in dots) { dots[k].setAttribute("r", cnt[k] ? (3.5 + Math.sqrt(cnt[k]) * 3.3) * (small ? 1.4 : 1) : 0); dots[k].setAttribute("class", "dot" + (me[k] ? " me" : "")); if (me[k] && dots[k].nextSibling) layer.appendChild(dots[k]); }
     out.textContent = U.realm.replace("{y}", y).replace("{n}", all).replace("{v}", Object.keys(cnt).length); rg.value = y;
   }
   rg.addEventListener("input", function () { stop(); realm(+rg.value); });

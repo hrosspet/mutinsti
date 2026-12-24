@@ -4,9 +4,9 @@
   var parents = P.map(function () { return []; }); P.forEach(function (p, i) { p.c.forEach(function (c) { parents[c].push(i); }); });
   var order = P.map(function (p, i) { return i; }).sort(function (a, b) { return (P[b].L ? 1e4 : 0) + P[b].w - (P[a].L ? 1e4 : 0) - P[a].w; });
   var WX = Math.max(3600, P.length * 5.6), KY = 6.2, tales = window.TALES || {};
-  R.layout({ x0: 0, sx: WX, trunk: P.reduce(function (a, p) { return p.L ? p.x : a; }, .4) * WX, k: KY, wide: 1.5, foot: 170 });
+  R.layout({ x0: 0, sx: WX, trunk: (function (t) { return t.reduce(function (a, p) { return a + p.x / t.length; }, 0); })(P.filter(function (p) { return !p.c.length; })) * WX, k: KY, wide: 1.5, foot: 170 });
   // the people above the ground get the numbers after the ancestors: N, N + 1 ... Without living.js the tree has no names
-  var N = P.length, C = new Crown(window.LIVING, P.map(function (p) { return p.x; })), A = C.P, bar = document.querySelector(".bar"), first = 1, untouched = true, stir = 0, rest, top = 66, tops = {};
+  var N = P.length, C = new Crown(window.LIVING, P.map(function (p) { return p.x; })), A = C.P, bar = document.querySelector(".bar"), over = [].slice.call(document.querySelectorAll(".helpline,.zoom")), first = 1, untouched = true, stir = 0, rest, top = 66, tops = {};
   R.links.forEach(function (l) { if (l.c === -1) tops[l.i] = l.pts[0][0]; });
   var above = P.map(function (p, i) { return A.map(function (a, k) { return k; }).filter(function (k) { return A[k].roots.indexOf(i) >= 0; }); });        // children of an ancestor who are above the ground
   function bounds() { return { l: -90, r: WX + 90, t: C.box().t, b: R.Y(D.first) + 80 }; }
@@ -38,7 +38,7 @@
     for (var y = 1500; y <= D.ground; y += step) { var yy = (R.Y(y) - T) * S; if (yy < Math.max(top, gy + 6) + 8 || yy > H - 20) continue; g.fillStyle = "rgba(243,233,210,.62)"; g.fillText(y, 10, yy); g.fillStyle = "rgba(243,233,210,.12)"; g.fillRect(46, yy, W, 1); }
     var l = order.filter(function (i) { return P[i].L || P[i].w > 30 / Math.pow(S, 2.4) - 3; });
     if (now != null && now < N) { var hp = lit.down; l = order.filter(function (i) { return hp[i]; }).concat(S > 1.1 ? l.filter(function (i) { return !hp[i]; }) : []); }
-    R.labels({ w: W, h: H, top: T, left: L, scale: S, blocked: [[0, 0, 44, H], [0, 0, W, Math.max(top, gy + 6)]].concat(card.hidden || W < 861 ? [] : [[W - 376, 0, W, 84 + card.offsetHeight]]) }, l, 14);
+    R.labels({ w: W, h: H, top: T, left: L, scale: S, blocked: [[0, 0, 44, H], [0, 0, W, Math.max(top, gy + 6)]].concat(over.map(function (e) { var b = e.getBoundingClientRect(); return [b.left - 6, b.top - 4, b.right + 6, b.bottom + 4]; }).filter(function (b) { return b[3] > b[1] + 9; }), card.hidden || W < 861 ? [] : [[W - 376, 0, W, 84 + card.offsetHeight]]) }, l, 14);
     C.names(g, v, lit, now >= N ? now - N + 1 : 0);
   }
   function clamp() { var b = bounds(), vw = W / S, vh = H / S; L = Math.min(b.r - vw * .35, Math.max(b.l - vw * .65, L)); T = Math.min(b.b - vh * .4, Math.max(b.t - vh * .5, T)); }

@@ -1,4 +1,4 @@
-# hrosso.com: what is on it and how it is published
+# What is on the site and how it can be published
 
 The site is the folder `public/`. Open `public/index.html` in a browser to see it.
 
@@ -6,7 +6,7 @@ The site is the folder `public/`. Open `public/index.html` in a browser to see i
 
 | | Who | What is shown |
 |---|---|---|
-| **Below the ground line** | Direct ancestors born 100+ years ago who died 30+ years ago (with no death date: born 110+ years ago) | Name, years, village, trade, parents, 26 stories, the map, the surname list. These are the limits Czech law uses for opening registers. |
+| **Below the ground line** | Direct ancestors born 100+ years ago who died 30+ years ago (with no death date: born 110+ years ago) | Name, years, village, trade, parents, the stories, the map, the surname list. These are the limits Czech law uses for opening registers. |
 | **Above the ground line** | The people listed by hand in `build/living.json` | Name and relationships; for the living the town, for people no longer living the years of birth and death. Never a date of somebody living, an address, a photo or a note. |
 | **Not on the site** | Everybody else in the family graph | Nothing. There is no hidden record of them in the files. |
 
@@ -16,16 +16,18 @@ The site is the folder `public/`. Open `public/index.html` in a browser to see i
 
 ## Publishing
 
-`build/publish.sh` builds the site, checks it and prepares the branch `gh-pages`. `build/publish.sh push` also sends it to GitHub. GitHub Pages serves that branch.
+Nothing is published yet. The domain is not decided, and this folder has no remote repository.
+
+`build/publish.sh` builds the site, checks it and prepares the branch `gh-pages` on this computer. It refuses while the domain or the contact address is missing. `build/publish.sh push` also sends the branch to the repository `origin`, once there is one. GitHub Pages can serve it from there.
 
 First time only:
 
-1. Set `contact_email` in `build/config.json`.
-2. Make the repository public: Settings, General, Danger Zone. With a free account, Pages works only from a public repository.
-3. Verify the domain in your account (not the repository): Settings, Pages, Add a domain, `hrosso.com`. GitHub shows a TXT record named `_github-pages-challenge-hrosspet`. Add it where the domain is registered and leave it there. It stops others from claiming the domain.
+1. Decide the domain and register it. Set `domain` and `contact_email` in `build/config.json`. Set `search_engines` to `true` if search engines may list the site.
+2. Create a new repository on GitHub for this folder and add it as `origin`. With a free account, Pages works only from a public repository.
+3. Verify the domain in the account (not the repository): Settings, Pages, Add a domain. GitHub shows a TXT record. Add it where the domain is registered and leave it there. It stops others from claiming the domain.
 4. Run `build/publish.sh push`.
-5. In the repository: Settings, Pages, Deploy from a branch, `gh-pages`, `/ (root)`. The custom domain `hrosso.com` is read from the file `CNAME`; check that it is filled in.
-6. At Namecheap: Domain List, Manage, Advanced DNS. Delete the two parking records (URL Redirect for `@`, CNAME `www` to `parkingpage.namecheap.com`) and add:
+5. In the repository: Settings, Pages, Deploy from a branch, `gh-pages`, `/ (root)`. The custom domain is read from the file `CNAME`, which the build writes from `domain`; check that it is filled in.
+6. Where the domain is registered, delete any parking records and add:
 
    | Type | Host | Value |
    |---|---|---|
@@ -33,14 +35,12 @@ First time only:
    | A | @ | 185.199.109.153 |
    | A | @ | 185.199.110.153 |
    | A | @ | 185.199.111.153 |
-   | CNAME | www | hrosspet.github.io |
+   | CNAME | www | the account's address, `<account>.github.io` |
 
    Don't add a wildcard record (`*`).
 7. DNS can take up to a day. When the site opens, tick "Enforce HTTPS" in Settings, Pages.
 
 GitHub's instructions: https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site
-
-The contact address `contact@hrosso.com` is forwarded by Namecheap for free: Advanced DNS, Mail Settings, Email Forwarding; then Domain, Redirect Email, Add Forwarder.
 
 ## When the tree grows
 
