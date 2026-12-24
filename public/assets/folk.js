@@ -35,73 +35,70 @@
     function hole(d) { return fill(d, O) + (O === W ? thin(d, .8) : ""); } // where walls and windows have one colour, a line shows the window
     function roof(d, e) { return fill(d, MID) + (MID === W && e ? thin(e) : ""); }
     function disc(x, y, r) { return "M" + (x - r) + " " + y + "a" + r + " " + r + " 0 1 0 " + 2 * r + " 0a" + r + " " + r + " 0 1 0 " + -2 * r + " 0Z"; }
-    function win(x, y, w, h) { return fill(pane(x, y, w, h), O) + '<path stroke="' + BAR + '" stroke-width="' + n1(.8 * LW) + '" d="M' + x + " " + y + "v" + -h + "M" + (x - w / 2) + " " + (y - h * .6) + "h" + w + '"/>' + thin(pane(x, y + 1.7, w + 3.4, h + 3.4), .8); }
-
-    function base(h) { return MID === W ? "" : "M" + -h + " -4H" + h; }
+    function win(x, y, w, h) { return fill(pane(x, y, w, h), O) + '<path stroke="' + BAR + '" stroke-width="' + n1(.8 * LW) + '" d="M' + x + " " + y + "v" + -h + "M" + (x - w / 2) + " " + (y - h * .6) + "h" + w + '"/>' + (O === W ? thin(pane(x, y, w, h), .8) : ""); }
 
     // ---- farm fronts of the rural baroque of South Bohemia. x: middle, y: ground. FRONT gives half of the width
     var FRONT = { a: 36, b: 31, c: 28 };
     function fronta(x, y, k) { // volutes at the shoulders, a round top with a fan window
       var o = sym([[36, 0], [36, -29], [34.5, -30], [37.5, -37, 33, -43, 26.5, -42.5], [18, -41.5, 14.5, -48, 14, -56.5], [16.2, -56.5], [16.2, -59], [13.4, -59], [13.4, -68, 7.5, -73.5, 0, -73.5]]) + "Z";
-      return at(x, y, k, fill(o, W) + thin(o, 1.1) + thin("M-36 -29H36" + base(36) + "M-13.4 -57.8H13.4") + thin("M33.6 -32.5C34.5 -39 26 -40.5 25.8 -36.3C25.7 -33.2 30.3 -33 30 -35.9M-33.6 -32.5C-34.5 -39 -26 -40.5 -25.8 -36.3C-25.7 -33.2 -30.3 -33 -30 -35.9", 1) +
-        win(-15.5, -10, 7, 9.5) + win(15.5, -10, 7, 9.5) + hole(pane(-7.5, -38, 4.4, 5.6) + pane(7.5, -38, 4.4, 5.6)) + hole("M-8 -60.6A8 8 0 0 1 8 -60.6Z") + '<path stroke="' + BAR + '" stroke-width="' + n1(.9 * LW) + '" d="M0 -60.6L-6.5 -65.6M0 -60.6L-2.7 -68.6M0 -60.6L2.7 -68.6M0 -60.6L6.5 -65.6"/>' + fill("M-2.6 -60.6A2.6 2.6 0 0 1 2.6 -60.6Z", W)); }
+      return at(x, y, k, fill(o, W) + thin(o, 1.1) + thin("M-36 -29H36" + "M-13.4 -57.8H13.4") + thin("M33.6 -32.5C34.5 -39 26 -40.5 25.8 -36.3C25.7 -33.2 30.3 -33 30 -35.9M-33.6 -32.5C-34.5 -39 -26 -40.5 -25.8 -36.3C-25.7 -33.2 -30.3 -33 -30 -35.9", 1) +
+        win(-15.5, -10, 7, 9.5) + win(15.5, -10, 7, 9.5) + hole(pane(-7.5, -38, 4.4, 5.6) + pane(7.5, -38, 4.4, 5.6)) + hole("M-8 -60.6A8 8 0 0 1 8 -60.6Z") + '<path stroke="' + BAR + '" stroke-width="' + n1(.9 * LW) + '" d="M0 -60.6V-68.6"/>'); }
     function frontb(x, y, k) { // a bell in steps, a small round window and an empty plate for the year
       var o = sym([[31, 0], [31, -28], [29.5, -28], [29.5, -37], [27, -37], [18.5, -38, 17.2, -45, 16.8, -52], [18.6, -52], [18.6, -54.6], [13, -54.6], [9.6, -56, 9, -60, 8.8, -64], [10.4, -64], [10.4, -66.4], [8.4, -66.4], [8, -71.5, 3, -71.5, 0, -76]]) + "Z";
-      return at(x, y, k, fill(o, W) + thin(o, 1.1) + thin("M-31 -28H31" + base(31) + "M-16 -53.3H16M-8 -65.2H8") + win(-13, -10, 7, 9.5) + win(13, -10, 7, 9.5) + hole(disc(0, -46, 3.3) + disc(0, -59.5, 1.5)) + thin("M-9 -32.5V-38.5H9V-32.5Z")); }
+      return at(x, y, k, fill(o, W) + thin(o, 1.1) + thin("M-31 -28H31" + "M-16 -53.3H16") + win(-13, -10, 7, 9.5) + win(13, -10, 7, 9.5) + hole(disc(0, -43, 3.6))); }
     function frontc(x, y, k) { // a plain pointed gable, the edge of the roof in tiles
-      return at(x, y, k, fill("M-28 0V-26L0 -61L28 -26V0Z", W) + thin("M-28 0V-27H28V0" + base(28), 1.1) + roof("M-32.5 -23.5L0 -66L32.5 -23.5L28.5 -21.5L0 -59L-28.5 -21.5Z", "M-28.5 -21.5L0 -59L28.5 -21.5") + win(-12, -10, 7, 9) + win(12, -10, 7, 9) + hole(pane(-6.5, -33, 4.4, 5.6) + pane(6.5, -33, 4.4, 5.6) + disc(0, -47, 2))); }
+      return at(x, y, k, fill("M-28 0V-26L0 -61L28 -26V0Z", W) + thin("M-28 0V-27H28V0", 1.1) + roof("M-32.5 -23.5L0 -66L32.5 -23.5L28.5 -21.5L0 -59L-28.5 -21.5Z", "M-28.5 -21.5L0 -59L28.5 -21.5") + win(-12, -10, 7, 9) + win(12, -10, 7, 9) + hole(pane(-6.5, -33, 4.4, 5.6) + pane(6.5, -33, 4.4, 5.6))); }
     function yard(x, y, w, k, g, d) { // the wall of the yard, tiles on it, g: middle of the gate, d: middle of the small door
       var c = "M-1 -20.5V-24H" + (g - 15) + "C" + (g - 9) + " -24 " + (g - 7) + " -29 " + g + " -29S" + (g + 9) + " -24 " + (g + 15) + " -24H" + (w + 1) + "V-20.5H" + (g + 14) + "C" + (g + 8) + " -20.5 " + (g + 6) + " -25.5 " + g + " -25.5S" + (g - 8) + " -20.5 " + (g - 14) + " -20.5Z";
       return at(x, y, k, fill("M0 0V-22H" + w + "V0Z", W) + (MID === W ? "" : stem(c, 1.8, B)) + roof(c, "M0 -20.5H" + (g - 14) + "C" + (g - 8) + " -20.5 " + (g - 6) + " -25.5 " + g + " -25.5S" + (g + 8) + " -20.5 " + (g + 14) + " -20.5H" + w) +
-        fill(arch(g, 0, 17, 18.5, 7.5), O) + thin(arch(g, 0, 20.5, 20.3, 9.2), .8) + '<path stroke="' + BAR + '" stroke-width="' + n1(.9 * LW) + '" d="M' + g + " 0V-18.5M" + (g - 8.5) + " -10.5H" + (g + 8.5) + '"/>' + (d ? fill(arch(d, 0, 6.5, 13, 3.2), O) + thin(arch(d, 0, 9.5, 14.6, 4.7), .8) : "")); }
-    function barn(x, y, w, k) { return at(x, y, k, fill("M" + (w - 15) + " -38V-48H" + (w - 9) + "V-38Z", W) + fill("M0 -21L9 -43H" + (w - 5) + "L" + (w + 4) + " -21Z", MID) + stem("M7 -37.5H" + (w - 2) + "M4.5 -31.5H" + w + (MID === W ? "" : "M2 -25.5H" + (w + 2)), LW, B)); }
+        fill(arch(g, 0, 17, 18.5, 7.5), O) + thin(arch(g, 0, 20.5, 20.3, 9.2), .8) + '<path stroke="' + BAR + '" stroke-width="' + n1(.9 * LW) + '" d="M' + g + " 0V-18.5" + '"/>' + (d ? fill(arch(d, 0, 6.5, 13, 3.2), O) : "")); }
+    function barn(x, y, w, k) { return at(x, y, k, fill("M" + (w - 15) + " -38V-48H" + (w - 9) + "V-38Z", W) + fill("M0 -21L9 -43H" + (w - 5) + "L" + (w + 4) + " -21Z", MID) + stem("M5.5 -33H" + (w - .5), LW, B)); }
 
     // ---- the water mill. The wheel is a group of its own, class "wheel", around 0 0
     function wheel(r, c, w) { c = c || P; w = w || 1.6; var s = "", i, a, p = function (q, b) { return n1(Math.cos(b) * q) + " " + n1(Math.sin(b) * q); };
-      for (i = 0; i < 12; i++) { a = i * Math.PI / 6; s += "M" + p(r * .8, a) + "L" + p(r * 1.13, a); if (i % 2) s += "M0 0L" + p(r * .8, a); }
+      for (i = 0; i < 8; i++) { a = (i + .5) * Math.PI / 4; s += "M0 0L" + p(r * 1.14, a); }
       return '<g class="wheel" fill="none" stroke="' + c + '" stroke-width="' + w + '"><circle r="' + n1(r * .98) + '"/><circle r="' + n1(r * .8) + '"/><path d="' + s + '"/><circle r="' + n1(r * .15) + '" fill="' + c + '"/></g>'; }
     function mill(x, y, k) {
-      return at(x, y, k, fill("M44 -44V-60H51V-44Z", W) + fill("M0 0V-25H66V0Z", W) + thin("M0 0V-25H66V0M0 -4H66", 1.1) + fill("M-6 -23.5L7 -44L14 -52H52L59 -44L72 -23.5Z", MID) + stem("M10.5 -46H55.5M5.5 -39H60.5M1 -32H65", 1, B) + fill("M26 -34V-41L33 -46L40 -41V-34Z", W) + fill(pane(33, -34, 5, 5.5), O) +
-        win(13, -9.5, 7, 9) + win(53, -9.5, 7, 9) + fill(arch(33, 0, 9, 16, 4.5), O) + thin(arch(33, 0, 12, 17.7, 6), .8) +
+      return at(x, y, k, fill("M44 -44V-60H51V-44Z", W) + fill("M0 0V-25H66V0Z", W) + thin("M0 0V-25H66V0", 1.1) + fill("M-6 -23.5L7 -44L14 -52H52L59 -44L72 -23.5Z", MID) + stem("M9 -42H57M3 -33H63", 1.1, B) +
+        win(13, -9.5, 7, 9) + win(53, -9.5, 7, 9) + fill(arch(33, 0, 9, 16, 4.5), O) +
         // the mill race: held back by a small dam with a sluice gate, below it the wheel stands in the stream
         willow(-97, 1, 46) + stem("M-2 9V3.5C16 1.5 58 1.5 84 4.5", 1.4) + stem("M-25 -2H0", 2.2) + '<g transform="translate(-25 -2)">' + wheel(22) + "</g>" +
         fill("M-106 0H-59C-52 0 -54 9.5 -47 9.5q5 -3 10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0C66 9.5 67 13 64 13H72C75 13 75 16.5 72 16.5H58C61 16.5 61 20 58 20H48C51 20 51 24 48 24H-48C-56 24 -58 16 -66 16H-92C-95 16 -95 12.5 -92 12.5H-101C-104 12.5 -104 9 -101 9H-112C-115 9 -115 5.5 -112 5.5H-106C-109 5.5 -109 0 -106 0Z", MID) +
-        stem("M-98 4.5H-80M-86 9.5H-68M-42 16H-24M-12 15H12M-32 20H-6M6 20H30M28 15H50", 1.1, B) + stem("M-56 3C-51 4 -53 12 -48 15", 1.1, B) +
-        fill("M-70 -10H-60V3H-70Z") + stem("M-71 9V-19M-59 9V-19M-74 -19H-56", 2) + stem("M-65 -10V-24M-68 -24H-62", 1.4)); }
+        stem("M-94 6.5H-74M-38 17H-12M8 17H40", 1.2, B) +
+        fill("M-70 -10H-60V3H-70Z") + stem("M-71 9V-19M-59 9V-19M-74 -19H-56", 2) + stem("M-65 -10V-19", 1.4)); }
 
     // ---- St Gotthard in Bubenec: a square tower with clocks under arched cornices, a low round cap, a curved gable over the front
     function church(x, y, k) {
       var gable = "M-27 0V-43H-22C-17 -53 -9 -57.5 0 -57.5S17 -53 22 -43H27V0";
-      return at(x, y, k, fill("M20 0V-43H86V0Z", W) + fill("M-31 -42L-17 -62H66L91 -42Z", MID) + stem("M28 -56H72M28 -49.5H81", 1, B) +
+      return at(x, y, k, fill("M20 0V-43H86V0Z", W) + fill("M-31 -42L-17 -62H66L91 -42Z", MID) + stem("M28 -52H77", 1.1, B) +
         fill("M-14 -98C-13 -109 -6 -114 4 -114S22 -109 23 -98Z", MID) + stem("M4 -114V-128M-.5 -123.5H8.5", 1.7) +
         fill("M-15 -48V-93H25V-48Z", W) + fill("M-18 -91.5V-94.5H-13C-12 -102.5 -8 -106.5 -2 -106.5S8 -102.5 9 -94.5H13C13.5 -101 15 -104.5 18.5 -104.5S23.5 -101 24.5 -94.5H28V-91.5Z", W) + thin("M-18 -91.5H-10M6 -91.5H15M22 -91.5H28M11.5 -91.5V-48", .9) +
         '<circle cx="-2" cy="-95.5" r="6.5" fill="' + O + '"/><path stroke="' + W + '" stroke-width="1.2" fill="none" d="M-2 -100V-95.5L1.5 -93.5"/><ellipse cx="18.5" cy="-95" rx="3.4" ry="5.8" fill="' + O + '"/>' +
-        fill(gable + "Z", W) + thin(gable + "M-22 -43H22M-16 -46C-11 -51.5 -5 -53 0 -53S11 -51.5 16 -46Z", 1) +
-        fill(arch(-2, -66, 6.5, 15, 3.2) + arch(18.5, -66, 4, 14, 2) + arch(0, -22, 6.5, 14, 3.2) + pane(0, 0, 8.5, 13.5) + arch(39, -12, 6, 20, 3) + arch(55, -12, 6, 20, 3) + arch(71, -12, 6, 20, 3), O) + thin("M-6 0V-15.5H6V0M-7.5 -17.5H7.5", .9)); }
+        fill(gable + "Z", W) + thin(gable + "M-22 -43H22", 1) +
+        fill(arch(-2, -66, 6.5, 15, 3.2) + arch(0, -22, 6.5, 14, 3.2) + pane(0, 0, 8.5, 13.5) + arch(39, -12, 6, 20, 3) + arch(55, -12, 6, 20, 3) + arch(71, -12, 6, 20, 3), O)); }
 
     // ---- trees, reeds and water
-    function linden(x, y, h) { return at(x, y, h / 60, stem("M0 0V-30", 2.6) + fill("M0 -61C6 -61 9 -58 10 -54C16 -54 19 -49 18 -44C23 -41 24 -34 20 -30C20 -23 14 -19 8 -20C4 -16 -4 -16 -8 -20C-14 -19 -20 -23 -20 -30C-24 -34 -23 -41 -18 -44C-19 -49 -16 -54 -10 -54C-9 -58 -6 -61 0 -61Z", MID) + stem("M0 -15V-50M0 -24L-11 -34M0 -24L11 -34M0 -35L-8 -44M0 -35L8 -44", 1.4, B)); }
-    function willow(x, y, h) { return at(x, y, h / 58, stem("M0 0V-34M0 -18L-6 -32M0 -20L6 -33", 2.8) + fill("M0 -58C12 -60 20 -52 22 -44C28 -36 28 -20 26 -8C24 -11 23 -14 21.5 -17C21 -12 20 -9 18.5 -6C17 -10 16 -15 14.5 -19C14 -14 13 -11 11.5 -9C10 -14 9 -18 7.5 -22C6 -19 3 -17 0 -17S-6 -19 -7.5 -22C-9 -18 -10 -14 -11.5 -9C-13 -11 -14 -14 -14.5 -19C-16 -15 -17 -10 -18.5 -6C-20 -9 -21 -12 -21.5 -17C-23 -14 -24 -11 -26 -8C-28 -20 -28 -36 -22 -44C-20 -52 -12 -60 0 -58Z", MID) + stem("M-3 -52C-14 -50 -20 -38 -21.5 -20M-2 -47C-10 -45 -14 -34 -14.5 -22M3 -52C14 -50 20 -38 21.5 -20M2 -47C10 -45 14 -34 14.5 -22M0 -44V-24", 1.2, B)); }
-    function reeds(x, y, k, m) { return at(x, y, k, stem("M0 2C0 -14 -1 -26 -3 -40M6 2C7 -12 8 -22 11 -31M-6 2C-7 -8 -9 -16 -13 -24", 1.2) + stem("M-2 2C-4 -12 -10 -20 -18 -26M3 2C5 -14 4 -26 6 -36M9 2C11 -10 16 -16 23 -20", 1.1, MID) + '<g fill="' + P + '"><ellipse cx="-2.6" cy="-35" rx="2" ry="5.5" transform="rotate(-4 -2.6 -35)"/><ellipse cx="10" cy="-27.5" rx="1.9" ry="4.8" transform="rotate(16 10 -27.5)"/><ellipse cx="-11" cy="-20" rx="1.8" ry="4.4" transform="rotate(-20 -11 -20)"/></g>', m); }
-    function pond(x, y, w, mir) { // short lines within an ellipse; mir: the middles of the gables that are mirrored in it
-      return stem([[0, .2, .44], [0, .56, .8], [4.5, .06, .22], [4.5, .36, .62], [4.5, .78, .94], [9, .01, .26], [9, .46, .58], [9, .72, .99], [13.5, .09, .36], [13.5, .62, .9], [18, .3, .5], [18, .62, .74]].map(function (r) { return "M" + n1(x + w * r[1]) + " " + n1(y + r[0]) + "H" + n1(x + w * r[2]); }).join(""), 1.1) +
-        stem((mir || []).map(function (m) { return [15, 11, 9, 4].map(function (h, i) { return "M" + n1(m - h) + " " + n1(y + 2.25 + i * 4.5) + "H" + n1(m + h); }).join(""); }).join(""), 1.5, MID); }
+    function linden(x, y, h) { return at(x, y, h / 60, stem("M0 0V-30", 2.6) + fill("M0 -61C6 -61 9 -58 10 -54C16 -54 19 -49 18 -44C23 -41 24 -34 20 -30C20 -23 14 -19 8 -20C4 -16 -4 -16 -8 -20C-14 -19 -20 -23 -20 -30C-24 -34 -23 -41 -18 -44C-19 -49 -16 -54 -10 -54C-9 -58 -6 -61 0 -61Z", MID) + stem("M0 -15V-47M0 -26L-10 -36M0 -26L10 -36", 1.5, B)); }
+    function willow(x, y, h) { return at(x, y, h / 58, stem("M0 0V-34M0 -18L-6 -32M0 -20L6 -33", 2.8) + fill("M0 -58C12 -60 20 -52 22 -44C28 -36 28 -20 26 -8C24 -11 23 -14 21.5 -17C21 -12 20 -9 18.5 -6C17 -10 16 -15 14.5 -19C14 -14 13 -11 11.5 -9C10 -14 9 -18 7.5 -22C6 -19 3 -17 0 -17S-6 -19 -7.5 -22C-9 -18 -10 -14 -11.5 -9C-13 -11 -14 -14 -14.5 -19C-16 -15 -17 -10 -18.5 -6C-20 -9 -21 -12 -21.5 -17C-23 -14 -24 -11 -26 -8C-28 -20 -28 -36 -22 -44C-20 -52 -12 -60 0 -58Z", MID) + stem("M-3 -50C-13 -48 -17 -37 -18 -21M3 -50C13 -48 17 -37 18 -21M0 -46V-24", 1.3, B)); }
+    function reeds(x, y, k, m) { return at(x, y, k, stem("M0 2C0 -14 -1 -26 -3 -40M6 2C7 -12 8 -22 11 -31M-6 2C-7 -8 -9 -16 -13 -24", 1.2) + stem("M-2 2C-4 -12 -10 -20 -18 -26M9 2C11 -10 16 -16 23 -20", 1.2, MID) + '<g fill="' + P + '"><ellipse cx="-2.6" cy="-35" rx="2" ry="5.5" transform="rotate(-4 -2.6 -35)"/><ellipse cx="10" cy="-27.5" rx="1.9" ry="4.8" transform="rotate(16 10 -27.5)"/><ellipse cx="-11" cy="-20" rx="1.8" ry="4.4" transform="rotate(-20 -11 -20)"/></g>', m); }
+    function pond(x, y, w) { // short lines within an ellipse
+      return stem([[0, .2, .8], [5, .06, .4], [5, .56, .94], [10, .16, .6], [10, .72, .9], [15, .34, .66]].map(function (r) { return "M" + n1(x + w * r[1]) + " " + n1(y + r[0]) + "H" + n1(x + w * r[2]); }).join(""), 1.3); }
     function ground(x, w, y) { return stem("M" + x + " " + y + "C" + n1(x + w * .2) + " " + (y - 6) + " " + n1(x + w * .78) + " " + (y - 6) + " " + (x + w) + " " + y, 1.5); }
     function carp(x, y, k, m) {
       return at(x, y, k, fill("M22 -13C27 -21 36 -20 47 -11L44 -6L22 -9ZM18 8L25 16L30 8ZM41 5L48 12L49 3Z", MID) + fill("M0 1C5 -9 17 -15 29 -14C41 -13 49 -6 56 -3.5C61 -9 67 -12 73 -12C69 -6 69 4 73 11C66 10 61 6 56 2.5C48 8 36 11 24 10.5C12 10 4 7 0 1Z") + stem("M1 3L-3.5 6.5M3 5L1 9.5", 1.1) +
-        '<circle cx="7.5" cy="-3" r="1.7" fill="' + B + '"/>' + stem("M14 -10C18 -4 18 4 14 8", 1.2, B) + stem("M22 -7C25 -5 25 -2 22 0C25 2 25 5 22 7M29 -10C32 -8 32 -5 29 -3C32 -1 32 2 29 4M36 -7C39 -5 39 -2 36 0C39 2 39 5 36 7M43 -5C46 -3 46 0 43 2M50 -3C52 -1 52 0 50 2M62 -2L68 -7M61 0H68M62 1.5L68 6", 1, B), m); }
+        '<circle cx="7.5" cy="-3" r="1.7" fill="' + B + '"/>' + stem("M14 -10C18 -4 18 4 14 8", 1.2, B) + stem("M23 -7C27 -4 27 0 23 3M31 -7C35 -4 35 0 31 3M39 -5C42 -3 42 0 39 2M61 0H68", 1.1, B), m); }
 
     // ---- the beaver at his tree. Only in the hem
     function beaver(x, y, k) {
       return at(x, y, k, stem("M31 0C30.5 -8 30.5 -14 30.8 -17M30.8 -27C31 -40 33 -52 36 -66", 4) + fill("M28.8 -15.5L33 -15.5L31.7 -21.5L33 -28L29 -28L30.3 -21.5Z") + stem("M32 -42L24 -51M33.5 -50L43 -59M31.5 -36L41 -43", 1.4) + '<g fill="' + MID + '"><ellipse cx="22" cy="-54" rx="3" ry="5" transform="rotate(-38 22 -54)"/><ellipse cx="45" cy="-62" rx="3" ry="5" transform="rotate(42 45 -62)"/><ellipse cx="43.5" cy="-45" rx="3" ry="5" transform="rotate(55 43.5 -45)"/><ellipse cx="37" cy="-71" rx="3" ry="5.5" transform="rotate(10 37 -71)"/></g>' +
-        fill("M4 -1C-4 -7 -17 -9 -23 -5.5C-27 -3 -25 1 -19 1.5C-11 2 -1 2 4 -1Z", MID) + stem("M-20 -6L-15 1M-14 -7L-8 1M-8 -6L-2 1M-22 -1L-16 -6.5M-17 1L-9 -6.5M-10 1L-4 -4.5", .8, B) +
+        fill("M4 -1C-4 -7 -17 -9 -23 -5.5C-27 -3 -25 1 -19 1.5C-11 2 -1 2 4 -1Z", MID) + stem("M-19 -6L-13 1M-11 -6.5L-5 1M-20 .5L-12 -6.5M-12 1L-5 -5", .9, B) +
         fill("M2 0C-4 -7 -3 -20 7 -25C8 -31 14 -33.5 19 -31.5C24 -30 27.5 -26.5 27.5 -23.5C27 -21 23 -20 20 -20C22 -14 22 -7 20 -3L25 -1.5V0Z") + '<circle cx="10.5" cy="-31" r="2.6" fill="' + P + '"/><circle cx="10.5" cy="-31" r="1" fill="' + B + '"/><circle cx="19" cy="-27.3" r="1.15" fill="' + B + '"/>' + stem("M22.5 -22.6L27 -23.6", .9, B) + stem("M13 -13C17 -16.5 22 -16 28.5 -17", 5, B) + stem("M22.5 -22.6L27 -23.6", .9, B) + stem("M13 -13C17 -16.5 22 -16 28.5 -17", 2.8) + stem("M6 -2C4 -9 10 -12 14 -8", 1, B) +
         fill("M36 -1L41 -3L42 -1L37 1ZM24 2L28 4L27 5.5L23 3.5ZM35 4L39 3L39.5 4.8L35.5 5.8Z")); }
 
-    function vladar(x, y, k) { return at(x, y, k, stem("M0 0C5 0 18 -1 28 -3 37 -5 46 -9 55 -13 64 -16 75 -21 82 -25 90 -28 95 -32 101 -34 107 -37 112 -39 119 -40 126 -40 136 -38 144 -37 151 -37 158 -37 165 -38 172 -39 178 -41 183 -42 189 -43 194 -45 199 -45 203 -45 207 -43 212 -41 217 -39 223 -33 229 -30 235 -26 241 -23 248 -20 254 -18 259 -16 266 -14 273 -12 280 -11 290 -8 301 -6 323 -1 330 0M113 -32C107 -26 102 -22 95 -18M203 -36C209 -29 215 -24 223 -20M160 -29C157 -25 156 -22 152 -19", n1(1.4 / k), MID)); }
+    function vladar(x, y, k) { return at(x, y, k, stem("M0 0C5 0 18 -1 28 -3 37 -5 46 -9 55 -13 64 -16 75 -21 82 -25 90 -28 95 -32 101 -34 107 -37 112 -39 119 -40 126 -40 136 -38 144 -37 151 -37 158 -37 165 -38 172 -39 178 -41 183 -42 189 -43 194 -45 199 -45 203 -45 207 -43 212 -41 217 -39 223 -33 229 -30 235 -26 241 -23 248 -20 254 -18 259 -16 266 -14 273 -12 280 -11 290 -8 301 -6 323 -1 330 0M113 -32C107 -26 102 -22 95 -18M203 -36C209 -29 215 -24 223 -20", n1(1.4 / k), MID)); }
 
     // ---- between the groups: twigs of linden with fruit, flowers
-    function leafy(x, y, a, k) { return '<g transform="translate(' + x + " " + y + ") rotate(" + a + ") scale(" + k + ')">' + fill("M0 -3C-4 4 -14 6 -21 -1C-30 -11 -26 -25 -17 -35C-10 -43 -3 -46 1 -58C4 -46 11 -42 18 -33C26 -23 29 -10 21 -1C14 5 4 4 0 -3Z") + fill("M3 -4C9 1 17 0 20 -6C24 -14 20 -24 13 -31C13 -20 9 -11 3 -4Z", MID) + stem("M0 8V-44M0 -8L-17 -14M0 -8L16 -12M0 -19L-17 -27M0 -19L17 -25M0 -30L-11 -37M0 -30L11 -36", 1.7, B) + stem("M0 10V-3", 1.7) + "</g>"; }
+    function leafy(x, y, a, k) { return '<g transform="translate(' + x + " " + y + ") rotate(" + a + ") scale(" + k + ')">' + fill("M0 -3C-4 4 -14 6 -21 -1C-30 -11 -26 -25 -17 -35C-10 -43 -3 -46 1 -58C4 -46 11 -42 18 -33C26 -23 29 -10 21 -1C14 5 4 4 0 -3Z") + fill("M3 -4C9 1 17 0 20 -6C24 -14 20 -24 13 -31C13 -20 9 -11 3 -4Z", MID) + stem("M0 8V-42M0 -9L-15 -17M0 -9L15 -16M0 -23L-12 -32M0 -23L12 -31", 1.7, B) + stem("M0 10V-3", 1.7) + "</g>"; }
     function limes(x, y, a, k) { return '<g transform="translate(' + x + " " + y + ") rotate(" + a + ") scale(" + k + ')">' + fill("M0 0C7 5 11 17 7 33C0 28 -4 12 0 0Z", MID) + stem("M0 0C-1 12 -5 18 -7 26M-4 17C-9 19 -13 22 -15 27M-4 17C-2 21 -1 26 0 31M-2 11C-9 11 -15 12 -19 16", 1.3) + [[-7, 29], [-16, 30], [0, 34], [-21, 18]].map(function (p) { return circ(p[0], p[1], 3.7, P) + circ(p[0] + 1, p[1] + 1, 1, B); }).join("") + "</g>"; }
     function curl(x, y, k, m) { return '<path transform="translate(' + x + " " + y + ") scale(" + k * (m || 1) + " " + k + ')" fill="none" stroke="' + P + '" stroke-width="' + n1(1.3 / k) + '" stroke-linecap="round" d="M0 0C8 -8 20 -10 24 -1C27 7 16 12 13 5C11 0 18 -2 19 2"/>'; }
     function flower(x, y, r) { var s = ""; for (var i = 0; i < 8; i++) s += '<ellipse transform="translate(' + x + " " + y + ") rotate(" + i * 45 + ')" cx="0" cy="' + n1(-r * .66) + '" rx="' + n1(r * .25) + '" ry="' + n1(r * .4) + '" fill="' + (i % 2 ? MID : P) + '"/>'; return s + circ(x, y, r * .24, P) + circ(x, y, r * .1, B); }
@@ -126,7 +123,7 @@
     // flowers in the middle
     o += '<g transform="translate(-10 0)">' + M.stem("M1060 126C1094 68 1132 76 1162 112S1218 154 1248 112") + M.leafy(1096, 90, -24, .78) + M.leafy(1204, 134, 168, .74) + M.flower(1148, 80, 17) + M.flower(1236, 82, 12) + M.flower(1084, 150, 12) + M.limes(1176, 122, 0, .9) + M.curl(1238, 121, .8) + M.curl(1108, 116, 1) + M.flower(1194, 56, 9) + "</g>";
     // the farms at the pond
-    o += M.linden(1284, g, 60) + M.barn(1382, g, 52, 1.22) + M.yard(1379, g, 62, 1.22, 18, 44) + M.a(1339, g, 1.24) + M.b(1490, g, 1.24) + M.willow(1550, g, 58) + M.pond(1308, g + 6, 236, [1339, 1490]) + M.reeds(1284, g + 16, .7) + M.reeds(1548, g + 17, .55, 1);
+    o += M.linden(1284, g, 60) + M.barn(1382, g, 52, 1.22) + M.yard(1379, g, 62, 1.22, 18, 44) + M.a(1339, g, 1.24) + M.b(1490, g, 1.24) + M.willow(1550, g, 58) + M.pond(1308, g + 6, 236) + M.reeds(1284, g + 16, .7) + M.reeds(1548, g + 17, .55, 1);
     return svg(L, 214, o); }
 
   // ---- the hem by day, for the horizon: the same groups in blue on the sky. Every group stands on y = 0
@@ -134,8 +131,8 @@
   function groups() {
     var M = motifs(DAY.P, DAY.B, DAY.MID, DAY.W, DAY.O, DAY.F);
     return { // name: [width, picture]
-      farms: [330, M.linden(22, 0, 54) + M.barn(108, 0, 54, 1) + M.yard(106, 0, 62, 1, 18, 44) + M.a(72, 0, 1) + M.b(196, 0, 1) + M.c(258, 0, 1) + M.willow(304, 0, 48) + M.pond(50, 7, 232, [72, 196]) + M.reeds(32, 17, .62)],
-      farm: [172, M.linden(20, 0, 50) + M.barn(106, 0, 52, 1) + M.yard(104, 0, 62, 1, 18, 44) + M.a(70, 0, 1) + M.pond(40, 7, 116, [70]) + M.reeds(29, 15, .55)],
+      farms: [330, M.linden(22, 0, 54) + M.barn(108, 0, 54, 1) + M.yard(106, 0, 62, 1, 18, 44) + M.a(72, 0, 1) + M.b(196, 0, 1) + M.c(258, 0, 1) + M.willow(304, 0, 48) + M.pond(50, 7, 232) + M.reeds(32, 17, .62)],
+      farm: [172, M.linden(20, 0, 50) + M.barn(106, 0, 52, 1) + M.yard(104, 0, 62, 1, 18, 44) + M.a(70, 0, 1) + M.pond(40, 7, 116) + M.reeds(29, 15, .55)],
       church: [178, M.linden(20, 0, 48) + M.church(66, 0, .95) + M.willow(162, 0, 42) + M.ground(4, 172, 4)],
       mill: [208, M.mill(121, 0, 1)],
       vladar: [330, M.vladar(0, 0, 1)],
