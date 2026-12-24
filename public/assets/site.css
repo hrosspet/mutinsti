@@ -62,6 +62,8 @@ a:hover{text-decoration-thickness:2px}
 
 /* the house */
 .house{padding:120px var(--gut) 250px;display:grid;grid-template-columns:minmax(160px,250px) minmax(0,1fr);gap:40px clamp(32px,6vw,96px)}
+#house{padding-bottom:100px}#rabas{background:var(--sky);padding-top:100px;padding-bottom:100px}
+.both{padding:90px var(--gut) 230px;display:grid;grid-template-columns:minmax(160px,250px) minmax(0,1fr);gap:40px clamp(32px,6vw,96px);align-items:center}.both .sign{width:112%}.both h2{font-size:34px}.both p{font-size:20px;max-width:46ch;margin:14px 0 0}
 .house .sign{width:100%;max-width:230px;position:sticky;top:60px}.sign svg{display:block;width:100%;height:auto}
 .house .sub{font-size:20px;margin:12px 0 40px;max-width:40ch}
 .house dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 28px;margin:0 0 70px;max-width:760px}
@@ -162,7 +164,7 @@ footer{background:#0E1433;color:#DCE3F5;padding:34px var(--gut);font-size:15px}f
  .story{left:12px;width:calc(100vw - 24px);padding:18px 18px 20px;border-radius:4px;background:color-mix(in srgb,var(--layer,#2B2019) 90%,transparent)}
  .groundnote{padding:14px 18px;left:12px;width:calc(100vw - 24px);top:150px;background:color-mix(in srgb,#2B2019 86%,transparent)}
  .hud{top:calc(100svh - 58px);padding-right:0}.hud b{font-size:26px;display:inline}.hud span{font-size:14px;margin-left:10px}.hud b,.hud span{position:relative}.hud:before{content:"";position:absolute;right:0;top:-9px;width:262px;height:67px;background:rgba(32,25,20,.92)}.hud{padding-right:16px}
- .house{display:block;padding-top:80px;padding-bottom:180px}.house .sign{position:static;width:130px;margin-bottom:26px}.house dl{display:block}.house dd{margin-bottom:14px}
+ .house{display:block;padding-top:80px;padding-bottom:180px}#house{padding-bottom:50px}#rabas{padding-top:70px;padding-bottom:50px}.both{display:block;padding-top:60px;padding-bottom:160px}.both .sign{width:190px;margin-bottom:24px}.house .sign{position:static;width:130px;margin-bottom:26px}.house dl{display:block}.house dd{margin-bottom:14px}
  .name,.realm,.sources,.kin{padding-top:76px;padding-bottom:70px}.name .cols,.realm .head{display:block}
  .name{padding-top:56px}.name:before{height:102px;background-size:1088px auto}
  .pairs{margin-top:48px}.pairs li{grid-template-columns:68px minmax(0,1fr);gap:12px 18px;align-items:center;padding:22px 0 24px}.pairs li>div{display:contents}.pairs strong{font-size:min(8.6vw,46px)}.pairs p{grid-column:1/3}.plate.none{display:none}.plate.none+div strong{grid-column:1/3}.pairs i{margin-left:0}.pairs p{font-size:16px}

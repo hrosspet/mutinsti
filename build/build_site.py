@@ -104,7 +104,10 @@ def main():
     lines = lambda x: "".join(f"<span>{E(l)}</span>" for l in x)
     st = sorted((s for s in C.STORIES if s[0] in key), key=lambda s: -s[1])
     plates = "".join(f'<article class="story" data-y="{s[1]}" data-i="{key[s[0]]}"><h3>{E(s[2])}</h3><p>{E(s[3])}</p></article>' for s in st)
-    heads = "".join(f'<li><b>{E(h[0])}</b>' + "".join(f"<span>{E(x)}</span>" for x in h[1:] if x) + "</li>" for h in C.HEADS)
+    def house(i, sign, label, h, sub, dl, heads_h, note, heads):      # one line of the family: its sign, a few facts, and the heads one after another
+        rows = "".join(f"<dt>{E(a)}</dt><dd>{E(f(b))}</dd>" for a, b in dl if b); first = f'<li class="priv"><span>{E(note)}</span></li>' if note else ""
+        line = "".join(f'<li><b>{E(x[0])}</b>' + "".join(f"<span>{E(y)}</span>" for y in x[1:] if y) + "</li>" for x in heads)
+        return f'<section class="house" id="{i}"><div>{A.emblem(E(label), sign)}</div><div><h2>{E(h)}</h2>{par(sub, "sub")}<dl>{rows}</dl>\n<h3 class="heads">{E(heads_h)}</h3><ol class="line">{first}{line}</ol></div></section>'
     nav = "".join(f'<a href="#{i}">{E(x)}</a>' for i, x in t["nav"]); treepage, namespage, fruit = "tree.html", "names.html", CFG["fruit"]
     ui = dict(tree=treepage, hud=t["hud"], hud1=t["hud1"], open=t["open"], realm=t["realm_out"], play=f(t["realm_play"]), pause=t["realm_pause"], fruit=fruit)
     contact = f'<a class="btn" href="mailto:{E(mail)}">{E(f(t["contact_btn"]))}</a>' if mail else f'<a class="btn" href="#contact" data-todo="contact">{E(t.get("contact_open", "Napsat nám"))}</a>'      # without an address the button leads nowhere and check_privacy.py says so
@@ -119,8 +122,9 @@ def main():
 {hero}</header>
 <main><section class="earth" id="roots" aria-label="{E(t["rootslabel"])}"><div class="hud" aria-hidden="true"><b></b><span></span></div><canvas aria-hidden="true"></canvas><div class="over"><div class="groundnote"><p>{E(f(t["ground"]))}</p><p class="hint"><span class="m">{E(t["hint"])}</span><span class="t">{E(t["hint_touch"])}</span></p></div>
 {plates}<div class="bottom"><h2>{E(t["bottom_h"])}</h2>{par(t["bottom"])}<p><a href="{treepage}">{E(t["nav_tree"])}</a></p></div><div class="tip" role="status"></div></div></section>
-<section class="house" id="house"><div>{A.emblem(E(t["arms_label"]))}</div><div><h2>{E(t["house_h"])}</h2>{par(t["house_sub"], "sub")}<dl>{"".join(f"<dt>{E(a)}</dt><dd>{E(f(b))}</dd>" for a, b in t["dl"] if b)}</dl>
-<h3 class="heads">{E(t["heads_h"])}</h3><ol class="line">{f'<li class="priv"><span>{E(t["heads_note"])}</span></li>' if t["heads_note"] else ""}{heads}{f'<li class="pret"><span>{E(t["pretender"])}</span></li>' if t["pretender"] else ""}</ol></div></section>
+{house("house", "mutinsti", t["arms_label"], t["house_h"], t["house_sub"], t["dl"], t["heads_h"], t["heads_note"], C.HEADS)}
+{house("rabas", "rabas", t["rabas_arms"], t["rabas_h"], t["rabas_sub"], t["rabas_dl"], t["rabas_heads_h"], t["rabas_note"], C.RABAS)}
+<section class="both" id="sign">{A.emblem(E(t["sign_arms"]), "family")}<div><h2>{E(t["sign_h"])}</h2>{par(t["sign_p"])}</div></section>
 <section class="name" id="name"><h2>{E(t["name_h"])}</h2>{song}<div class="cols">{par(t["name_p1"])}{par(t["name_p2"])}</div><ol class="pairs">{"".join(pair(*x) for x in C.NAMES)}</ol></section>
 <section class="realm" id="realm"><div class="head"><div><h2>{E(t["realm_h"])}</h2>{par(t["realm_p"])}</div><output id="realm-out" for="realm-year"></output></div>
 <div class="ctl"><button type="button" id="realm-play">{E(f(t["realm_play"]))}</button><label><span class="sr">{E(t["realm_year"])}</span><input type="range" id="realm-year" min="{first}" max="{GROUND-6}" value="1790"></label></div>

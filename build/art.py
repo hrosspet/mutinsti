@@ -47,12 +47,9 @@ def pear_svg(s=1, shine=True):
     return (f'<path d="M0 {18*s:.1f}C{-1*s:.1f} {10*s:.1f} {1*s:.1f} {4*s:.1f} {4*s:.1f} {-6*s:.1f}" stroke="#5A4327" stroke-width="{3.4*s:.1f}" fill="none" stroke-linecap="round"/>'
             f'<path d="{pear(s)}" fill="{PEAR}"/>' + (f'<path d="M{13*s:.1f} {52*s:.1f}C{22*s:.1f} {60*s:.1f} {21*s:.1f} {80*s:.1f} {8*s:.1f} {88*s:.1f}C{15*s:.1f} {76*s:.1f} {17*s:.1f} {64*s:.1f} {13*s:.1f} {52*s:.1f}Z" fill="{BLUSH}" opacity=".55"/>' if shine else ""))
 
-def emblem(label):
-    """The family sign, build/emblem.svg: a mill wheel and a horseshoe."""
-    p = os.path.join(HERE, "emblem.svg")
-    if os.path.exists(p): v = re.sub(r"<\?xml.*?\?>|<!--.*?-->|<!DOCTYPE.*?>", "", open(p, encoding="utf-8").read(), flags=re.S).strip()
-    else: v = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><g fill="none" stroke="{INK}" stroke-width="7"><circle cx="100" cy="100" r="86"/><circle cx="100" cy="100" r="62"/><path d="' + "".join(f"M100 100L{100+math.cos(i*math.pi/6)*92:.1f} {100+math.sin(i*math.pi/6)*92:.1f}" for i in range(12)) + '"/></g></svg>'
-    return f'<div class="sign" role="img" aria-label="{label}">{v}</div>'
+def emblem(label, name):
+    """build/emblem_mutinsti.svg (a horseshoe), emblem_rabas.svg (a mill wheel) or emblem_family.svg (the two together)."""
+    return f'<div class="sign" role="img" aria-label="{label}">{open(os.path.join(HERE, f"emblem_{name}.svg"), encoding="utf-8").read().strip()}</div>'
 
 def favicon():
     if FRUIT == "pear": return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><g transform="translate(31 9)"><g transform="rotate(62)"><path d="{leaf(27,14)}" fill="{LEAF}"/></g>{pear_svg(.57)}</g></svg>'
@@ -115,4 +112,4 @@ def og(hero):
 
 if __name__ == "__main__":      # a sheet to look at the drawings: python3 art.py > sheet.html
     inner, fall, n = tree(11)
-    print(f'<body style="margin:0;background:#DCEAF0;color:{INK}"><div style="display:flex"><div style="width:620px;padding:40px">{wordmark()}<div style="width:120px;margin:30px 0">{wordmark()}</div><div style="width:150px">{emblem("")}</div><svg width="300" viewBox="-60 -20 120 110">{fruit_svg(1)}</svg><span style="display:inline-block;width:64px">{favicon()}</span><span style="display:inline-block;width:20px">{favicon()}</span><div style="background:#24482A;width:300px;padding:10px"><svg width="40" viewBox="-40 -10 80 100">{fruit_svg(1)}</svg><svg width="24" viewBox="-40 -10 80 100">{fruit_svg(1)}</svg></div></div><svg viewBox="120 0 660 1005" width="560">{inner}<g transform="translate({fall[0]:.0f} {fall[1]:.0f})">{fruit_svg(.6)}</g></svg></div></body>')
+    print(f'<body style="margin:0;background:#DCEAF0;color:{INK}"><div style="display:flex"><div style="width:620px;padding:40px">{wordmark()}<div style="width:120px;margin:30px 0">{wordmark()}</div><div style="width:150px">{emblem("", "rabas")}</div><svg width="300" viewBox="-60 -20 120 110">{fruit_svg(1)}</svg><span style="display:inline-block;width:64px">{favicon()}</span><span style="display:inline-block;width:20px">{favicon()}</span><div style="background:#24482A;width:300px;padding:10px"><svg width="40" viewBox="-40 -10 80 100">{fruit_svg(1)}</svg><svg width="24" viewBox="-40 -10 80 100">{fruit_svg(1)}</svg></div></div><svg viewBox="120 0 660 1005" width="560">{inner}<g transform="translate({fall[0]:.0f} {fall[1]:.0f})">{fruit_svg(.6)}</g></svg></div></body>')

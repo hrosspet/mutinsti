@@ -122,6 +122,20 @@ HEADS = [  # the Mutinský line, youngest first: name, years, text. Checked agai
  ("Jiří", "asi 1656–1712", "Sedlák v Panoším Újezdě. V roce 1681 si vzal Annu Růžičkovou, dceru rychtáře z Malinové. Nejstarší Mutinský, kterého známe z matriky."),
 ]
 
+RABAS = [  # the Rabas line, youngest first, like HEADS. Registers F98 and land books F102 up to Matouš; Matouš son of Havel is not proven (I72). From online trees: František 1813 and 1900, his eleven children, the wedding of 1800, Matouš 1667. The fire of 1904: Jitka's table of the mills (F147)
+ ("Anna", "1902–1986", "Narozena v Dolním zámeckém mlýně pod Prohoří u Žlutic. V roce 1927 se vdala za Josefa Hájka."),
+ ("Karel", "1854–1923", "Nájemce Dolního zámeckého mlýna. Podle rodinných záznamů mlýn v roce 1904 vyhořel."),
+ ("František", "1813–1900", "Mlynářský mistr v Horním zámeckém mlýně u Prohoře. S Terezií Scharfovou měli jedenáct dětí."),
+ ("Antonín II.", "1766–1842", "Narozen v Mozolíně na Kralovicku. V roce 1800 se oženil v Komárově u Prohoře a mlel v Horním zámeckém mlýně."),
+ ("Jan Pavel", "narozen 1730", "V roce 1761 koupil mlýn Mozolín od plaského kláštera. Pro syna Jana pak získal ještě Podhrázský mlýn u Mladotic."),
+ ("Antonín I.", "1707–1758", "Mlynář v Mozolíně. V roce 1729 ho cech v Kralovicích přijal za mistra a v témže roce si vzal vdovu Magdalenu, rozenou Kondelovou."),
+ ("Jan", "1675–1761", "Mlynář v Pobudově mlýně pod Řemešínem. Zemřel v osmdesáti šesti letech, farář mu jich napsal skoro devadesát devět."),
+ ("Jakub", "asi 1634–1714", "V roce 1665 koupil Spálený mlýn nad Bučkem. V matrikách je jednou Rabas a jednou Fejfar."),
+ ("Matouš", "asi 1609–1667", "Mlynář plaského kláštera, potom v Dolním mlýně pod Bučkem. Jeho synové Jan a Jakub jsou oba naši předkové."),
+ ("Havel", "v zápisech 1609–1631", "V roce 1610 převzal Dolní mlýn po otci Vávrovi a vyplatil oba bratry. Že byl Matouš jeho syn, je pravděpodobné, ale zápis o tom nemáme."),
+ ("Vávra Pfeyfar", "zemřel nejpozději 1609", "V roce 1587 postavil Dolní mlýn pod Bučkem. Měl dvě kola. Starší předky v této linii neznáme."),
+]
+
 # one family, two names: people were called after the farm or the mill they lived on. Every pair stands in the registers or land books; what is only our reading is said in the text
 # (name before, name after, where, year or years, one or two sentences)
 NAMES = [
@@ -143,7 +157,7 @@ T = {
  lang="cs",
  title="Mutinští: rodina z jednoho mlýna",
  desc="Jabloň, která má místo kořenů {n} předků: mlynáře, kováře, sedláky a rychtáře z jižních, západních a středních Čech a z Podkrkonoší až do 16. století.",
- nav=[('roots', 'Kořeny'), ('house', 'Mutinští'), ('name', 'Jména'), ('realm', 'Kraj'), ('sources', 'Prameny')],
+ nav=[('roots', 'Kořeny'), ('house', 'Mutinští'), ('rabas', 'Rabasové'), ('name', 'Jména'), ('realm', 'Kraj'), ('sources', 'Prameny')],
  nav_tree="Prozkoumat strom",
  nav_names="Všechna jména",
  skip="Přeskočit na obsah",
@@ -163,15 +177,24 @@ T = {
  bottom="Zdejší matriky začínají kolem roku 1650. Starší jména jsou z pozemkových knih plaského kláštera, nebo to jsou rodiče prvních lidí zapsaných v matrikách.",
  house_h="Mutinští z Hvozdu",
  house_sub="Po nich je v rodině příjmení. Až do roku 2026 jsme je skoro neznali.",
- dl=[('Domov', 'Panoší Újezd a od roku 1706 Hvozd u Rakovníka, dohromady přes dvě stě let. Pak Lysá nad Labem.'), ('Řemesla', 'Sedláci ve Hvozdu, potom kovář Celestýn a jeho syn František, strojní zámečník.'), ('Rabasové', 'Mlynáři z Dolního mlýna pod Bučkem na Kralovicku. Jsou to předkové z jiné větve, po Anně Rabasové, mamince Karla Hájka. Vzdáleněji od nich pocházela i Paulina, žena kováře Celestýna.'), ('Znamení', 'Podkova je za kováře Celestýna, mlýnské kolo za Rabasy. Navrženo v roce 2026, protože rodina nikdy žádné neměla.'), ('Heslo', 'Jablko nepadá daleko od stromu.')],
+ dl=[('Domov', 'Panoší Újezd a od roku 1706 Hvozd u Rakovníka, dohromady přes dvě stě let. Pak Lysá nad Labem.'), ('Řemesla', 'Sedláci ve Hvozdu, potom kovář Celestýn a jeho syn František, strojní zámečník.'), ('Jméno', 'V matrikách je pořád stejné, jen se píše různě: Mutienský (1681), Mutynský (1740), Mutlinský (1774), Mutlenský (1783) a od roku 1794 už Mutinský. Odkud je, nevíme. Kniha Naše příjmení z roku 1894 ho odvozuje od Mutínska, zaniklé vsi u Křince na Nymbursku. Byl tam vodní mlýn a v roce 1651 na něm žil Matěj Mutinský. Od Panošího Újezda je to asi sto kilometrů a žádný zápis, který by obě místa spojoval, jsme nenašli.')],
  heads_h="Mutinští jeden po druhém",
  heads_note="Mladší Mutinští jsou v koruně stromu.",
  pretender="Před Jiřím stojí v internetových rodokmenech ještě Matěj, narozený kolem roku 1611, a jeho žena Salomena. V matrikách jsme je nenašli.",
- arms_label="Znamení rodiny: mlýnské kolo a podkova",
+ arms_label="Znamení Mutinských: podkova",
+ rabas_h="Rabasové od Bučku",
+ rabas_sub="Předkové Anny Rabasové. Byli to mlynáři, nejdřív na Kralovicku a potom u Žlutic.",
+ rabas_dl=[('Domov', 'Dolní mlýn pod Bučkem a další mlýny kolem Kralovic a Plas. Od začátku 19. století Prohoř u Žlutic.'), ('Řemeslo', 'Deset generací mlynářů za sebou, od roku 1587 do začátku 20. století.'), ('Jméno', 'Původně Fejfar. Rabas je nejspíš po Řehoři Rabasovi, druhém muži ovdovělé mlynářky Reginy.'), ('Dvě větve', 'Od bratrů Jakuba a Jana vedou k Dolnímu mlýnu dvě větve rodiny. Od Jakuba pochází Anna Rabasová, od Jana Paulina, žena kováře Celestýna Mutinského.')],
+ rabas_heads_h="Rabasové jeden po druhém",
+ rabas_note="Annini potomci jsou v koruně stromu.",
+ rabas_arms="Znamení Rabasů: mlýnské kolo",
+ sign_h="Znamení rodiny",
+ sign_p="Podkova je za Mutinské, za kováře Celestýna. Mlýnské kolo je za Rabasy. Navrženo v roce 2026, protože rodina nikdy žádné znamení neměla.",
+ sign_arms="Znamení rodiny: podkova v mlýnském kole",
  song_src="Dětská hra",
  name_h="Jméno podle stavení",
  name_p1="Kdo koupil cizí statek nebo se přiženil do mlýna, tomu se začalo říkat po něm. Faráři to zapisovali, jak zrovna slyšeli, a tak má leckterý předek dvě příjmení.",
- name_p2="Mutinští mají v matrikách pořád stejné jméno, jen se píše různě: Mutienský (1681), Mutynský (1740), Mutlinský (1774), Mutlenský (1783) a od roku 1794 už Mutinský. Odkud je, nevíme. Kniha Naše příjmení z roku 1894 ho odvozuje od Mutínska, zaniklé vsi u Křince na Nymbursku. Byl tam vodní mlýn a v roce 1651 na něm žil Matěj Mutinský. Od Panošího Újezda, kde naše rodina začíná, je to asi sto kilometrů a žádný zápis, který by obě místa spojoval, jsme nenašli.",
+ name_p2="",
  realm_h="Kraj",
  realm_p="Posouvejte rok a uvidíte, kde předkové žili. Skoro všichni byli z vesnic: na Rakovnicku a Kralovicku, v Polabí, v Podkrkonoší a na jihu Čech. Kolem Žlutic a u Nových Hradů se v nich mluvilo i německy. Mezi předky je {court}. Většina těch rodin se nikdy nepotkala.",
  realm_out="V roce {y} žilo {n} předků, asi v {v} obcích.",
@@ -262,4 +285,4 @@ def bind(o):
     if isinstance(o, dict): return {k: v if k in SET_BIG or k.endswith("_h") else bind(v) for k, v in o.items()}
     if isinstance(o, (list, tuple)): return type(o)(bind(v) for v in o)
     return o
-STORIES, HEADS, NAMES, T, T3 = [(k, y, h, bind(p)) for k, y, h, p in STORIES], bind(HEADS), bind(NAMES), bind(T), bind(T3)
+STORIES, HEADS, RABAS, NAMES, T, T3 = [(k, y, h, bind(p)) for k, y, h, p in STORIES], bind(HEADS), bind(RABAS), bind(NAMES), bind(T), bind(T3)

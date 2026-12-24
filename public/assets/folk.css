@@ -9,8 +9,8 @@
 .folk .hud b{text-shadow:0 0 14px #1B171D,0 0 5px #1B171D}.folk .hud span,.folk .helpline{text-shadow:0 0 8px #1B171D,0 0 3px #1B171D}
 
 /* a jump to the family stops where the lace of the hem still shows above it */
-.folk .house{scroll-margin-top:62px}
-@media (max-width:860px){.folk .house{scroll-margin-top:46px}}
+.folk #house{scroll-margin-top:62px}
+@media (max-width:860px){.folk #house{scroll-margin-top:46px}}
 
 /* the rhyme with the mill wheel at the start of the section about the names */
 .verse{margin:30px 0 34px;position:relative;max-width:620px}
