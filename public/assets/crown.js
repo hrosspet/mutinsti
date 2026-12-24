@@ -17,7 +17,8 @@
   function bez(a, b, c, d, n) { var o = []; for (var i = 0; i <= n; i++) { var t = i / n, u = 1 - t; o.push([u * u * u * a[0] + 3 * u * u * t * b[0] + 3 * u * t * t * c[0] + t * t * t * d[0], u * u * u * a[1] + 3 * u * u * t * b[1] + 3 * u * t * t * c[1] + t * t * t * d[1]]); } return o; }
 
   function Crown(living, roots) { // living: window.LIVING or undefined; roots: x of every ancestor, 0..1
-    this.P = living ? living.people : []; this.n = this.P.length; this.rx = roots; this.K = 1.4; this.x0 = 0; this.boxes = []; this.cache = null;
+    this.P = living ? living.people.map(function (p) { return p.step ? Object.assign({}, p, { own: p.parents, parents: p.parents.concat(p.step) }) : p; }) : [];     // in the drawing a step-parent counts as a parent; own: the parents by birth, for the cards
+    this.n = this.P.length; this.rx = roots; this.K = 1.4; this.x0 = 0; this.boxes = []; this.cache = null;
     var P = this.P, kids = P.map(function () { return []; }); P.forEach(function (p, i) { p.parents.forEach(function (q) { kids[q].push(i); }); }); this.kids = kids;
   }
   var C = Crown.prototype;
@@ -64,7 +65,7 @@
     this.trunk = new Path2D("M-92 5C-54 " + -th * .3 + " -44 " + -th * .62 + " -41 " + -th + "L41 " + -th + "C44 " + -th * .62 + " 54 " + -th * .3 + " 92 5Z");
     if (!this.n) { this.wild(kx, ky); return; }
     var g = document.createElement("canvas").getContext("2d"); g.font = "400 13px " + FONT;
-    this.text = P.map(function (p) { var w = p.n.split(" "); return w.length < 2 ? w : [w.slice(0, -1).join(" "), w[w.length - 1]]; }); this.years = P.map(function (p) { return p.dead && p.b && p.d ? p.b + "–" + p.d : ""; });
+    this.text = P.map(function (p) { var w = p.n.split(" "); return w.length < 2 ? w : [w.slice(0, -1).join(" "), w[w.length - 1]]; }); this.years = P.map(function (p) { return p.dead && p.b ? p.d ? p.b + "–" + p.d : "* " + p.b : ""; });
     this.tw = this.text.map(function (t) { return Math.max.apply(null, t.map(function (s) { return g.measureText(s).width; })); });
     var W = this.tw.map(function (w) { return Math.max(38, w * u1 + 5); }), rows = this.order(), unit = this.unit, of = this.of, x = this.X, size = P.map(function () { return 1; });
     for (var q = 1; q < 5; q++) P.forEach(function (p, i) { if (p.gen === q) size[i] = 1 + kids[i].reduce(function (s, k) { return s + size[k]; }, 0); });

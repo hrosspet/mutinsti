@@ -69,11 +69,11 @@
   }
   function living(k, p) {
     var d = el("dl"), up = function (j) { return j + N; }, a = function (t, l) { if (!l.length) return; d.appendChild(el("dt", "", t)); l.forEach(function (j) { d.appendChild(link(j)); }); };
-    card.appendChild(el("h2", "", p.n)); if (p.born) card.appendChild(el("div", "", U.nee.replace("{s}", p.born))); if (p.dead) card.appendChild(el("div", "", p.b && p.d ? U.born + " " + p.b + ", " + U.died + " " + p.d : U.dead));
+    card.appendChild(el("h2", "", p.n)); if (p.born) card.appendChild(el("div", "", U.nee.replace("{s}", p.born))); if (p.dead) card.appendChild(el("div", "", p.b || p.d ? [p.b && U.born + " " + p.b, p.d && U.died + " " + p.d].filter(Boolean).join(", ") : U.dead));
     if (p.town) { d.appendChild(el("dt", "", U.town)); d.appendChild(el("dd", "", p.town)); }
-    a(U.parents, p.parents.map(up).concat(p.roots)); if (p.partner != null) a(U.partner, [up(p.partner)]);
+    a(U.parents, (p.own || p.parents).map(up).concat(p.roots)); (p.step || []).forEach(function (q) { a(U.step[A[q].s], [up(q)]); }); if (p.partner != null) a(U.partner, [up(p.partner)]);
     a(U.siblings, A.map(function (q, j) { return j; }).filter(function (j) { return j !== k && (A[j].parents.some(function (x) { return p.parents.indexOf(x) >= 0; }) || A[j].roots.some(function (x) { return p.roots.indexOf(x) >= 0; })); }).map(up));
-    a(U.children, C.kids[k].map(up)); card.appendChild(d);
+    a(U.children, C.kids[k].filter(function (j) { return (A[j].step || []).indexOf(k) < 0; }).map(up)); A.forEach(function (q, j) { if ((q.step || []).indexOf(k) >= 0) a(U.stepchild[q.s], [up(j)]); }); card.appendChild(d);
   }
   function ancestor(i, p) {
     card.appendChild(el("h2", "", p.n)); var born = p.b ? U.born + " " + (p.ba ? U.about + " " : "") + p.b : U.est.replace("{y}", p.y); card.appendChild(el("div", "", born + (p.d ? ", " + U.died + " " + p.d : "")));

@@ -6,7 +6,7 @@
   var D = window.FAM, M = window.MAP, U = window.UI, P = D.people, K = 1.75, AX, AZ, FOV = 34 * Math.PI / 180;
   var cv = document.getElementById("gl"), ov = document.getElementById("over"), g2 = ov.getContext("2d"), gl = cv.getContext("webgl", { antialias: true, alpha: false });
   if (!gl || !gl.getExtension("OES_element_index_uint")) { document.getElementById("no3d").hidden = false; return; }
-  var A = window.LIVING && window.LIVING.people || [], NP = P.length, NA = A.length; // people have one numbering: first the ancestors, then the people above the ground, then the pieces of wood
+  var A = window.LIVING && window.LIVING.people.map(function (p) { return p.step ? Object.assign({}, p, { own: p.parents, parents: p.parents.concat(p.step) }) : p; }) || [], NP = P.length, NA = A.length; // people have one numbering: first the ancestors, then the people above the ground, then the pieces of wood
   var calm = matchMedia("(prefers-reduced-motion:reduce)").matches, touch = matchMedia("(hover:none)").matches;
   var PEAR = [.95, .83, .30], BARK = [.56, .46, .31], ROOT = [.93, .88, .75];
   function rnd(i) { var s = Math.sin(i * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); }
@@ -365,6 +365,7 @@
       var up = 1 - Math.abs(t); limb((up > .4 ? [[a[0], a[1] + 30 * up]] : []).concat(bez(a, [a[0] + dx * (.1 + .56 * F) * (1 - .45 * up), a[1] + dy * (.34 - .16 * F) - 6 * F - 4 * up], [end[0] + dx * .015, a[1] + dy * (.55 - .41 * F)], end, 26), tail || []), 0, ze, 21 + w * .85 - 3 * up, Math.max(4, w * .92), { trunk: u.m, to: f.k }, .15);
       if (tail) limb(hop(f.k, J[u.id]), z[f.k], jz[u.id], Math.max(4, w * .9), Math.max(4, w * .85), { tail: f.k, at: u.id });
     });
+    function bare(k) { var u = unit[of[k]]; return u.m.length < 2 && kids[k].length > 0 && kids[k].every(function (c) { return nest(c) !== u; }); } // no partner, and the branch of the children begins beside: the own branch ends at the fruit
     function foot(k) { return [footx(k), y[k] + PH + (A[k].gen === 0 ? LH * .3 : -10)]; } // where a branch turns up beside the name
     function under(k, end) { var m = [x[k], y[k] + PH + LH + 24]; return [m].concat(bez(m, [m[0] + (end[0] - m[0]) * .3, m[1] - 7], [end[0], m[1] - 2], end, 8).slice(1)); } // on a phone: up under the name and round it
     function leap(p, k) { return bez(p, [p[0], y[k] - 30], [x[k] - (x[k] - p[0]) * .2, y[k] - 36], [x[k], y[k] - 3], 14).slice(1); } // over the head of the one between
@@ -378,11 +379,11 @@
       if (!above(k)) return; var u = unit[of[k]], f = fams.filter(function (f) { return f[k]; })[0], a = f ? f.p.concat(f.z) : start(k), w = bough(k), two = u.m.length > 1, more = kids[k].length, end = foot(k), pts, j = J[u.id], over = f && f.h < 0 && (f.m.indexOf(k) < f.i || f.m.indexOf(k) > f.i + 1), near = two && more && !over && by.indexOf(k) < 0 && (j[0] - x[k]) * way[k] > 0; // near: it comes up on the side of the joint and goes straight there, the fruit hangs on a spur
       if (f && f.h != null && k !== f.h) end = a.slice(0, 2);
       if (f && f.h != null) pts = k === f.h ? [end = a.slice(0, 2)].concat(under(k, foot(k))) : [end]; else if (hi[k]) { var m1 = [x[k], y[k] + PH + LH + 24]; m1[1] += (a[1] - m1[1]) * .7; pts = rise(a, m1, 10).concat([[x[k], (m1[1] + y[k] + PH + LH + 24) / 2]], under(k, end)); } else pts = rise(a, end, 16);
-      end = pts[pts.length - 1]; if (two || !more) limb(pts.concat(over ? leap(end, k) : near ? bez(end, [end[0], end[1] - (end[1] - j[1]) * .6], [j[0] - (j[0] - end[0]) * .3, j[1] + 12], j, 7).slice(1) : arch(end, k, way[k])), a[2], near ? jz[u.id] : z[k], more ? w * 1.15 : 5.6, more ? w * .9 : 2.8, { kid: k }, f ? .25 : .5).on = f ? null : wood(nest(k)); else limb(pts, a[2], z[k], w * 1.15, w * .95, { kid: k }, f ? .25 : .5).on = f ? null : wood(nest(k));
-      if (near) limb(spur(j, k), jz[u.id], z[k], 5, 3, { kid: k }, .3); else if (two) limb(hop(k, j), z[k], jz[u.id], more ? w * .9 : 3.4, more ? w * .86 : 3, { tail: k, at: u.id }); else if (more) limb(bez(end, [end[0], end[1] - 14], [j[0], j[1] + 14], j, 5), z[k], jz[u.id], w * .95, w * .86, { tail: k, at: u.id });
+      end = pts[pts.length - 1]; if (two || !more || bare(k)) limb(pts.concat(over ? leap(end, k) : near ? bez(end, [end[0], end[1] - (end[1] - j[1]) * .6], [j[0] - (j[0] - end[0]) * .3, j[1] + 12], j, 7).slice(1) : arch(end, k, way[k])), a[2], near ? jz[u.id] : z[k], more ? w * 1.15 : 5.6, more ? w * .9 : 2.8, { kid: k }, f ? .25 : .5).on = f ? null : wood(nest(k)); else limb(pts, a[2], z[k], w * 1.15, w * .95, { kid: k }, f ? .25 : .5).on = f ? null : wood(nest(k));
+      if (near) limb(spur(j, k), jz[u.id], z[k], 5, 3, { kid: k }, .3); else if (two) limb(hop(k, j), z[k], jz[u.id], more ? w * .9 : 3.4, more ? w * .86 : 3, { tail: k, at: u.id }); else if (more && !bare(k)) limb(bez(end, [end[0], end[1] - 14], [j[0], j[1] + 14], j, 5), z[k], jz[u.id], w * .95, w * .86, { tail: k, at: u.id });
     });
     unit.forEach(function (u) { // short spurs for those who do not hang on a branch of their own
-      var j = J[u.id]; u.m.forEach(function (k) { if (u.m.length > 1 ? above(k) || feet.some(function (f) { return f.k === k; }) : above(k) && !kids[k].length) return; limb(spur(j, k), jz[u.id], z[k], 5, 3, { spur: k, at: u.id }, .3); });
+      var j = J[u.id]; u.m.forEach(function (k) { if (u.m.length > 1 ? above(k) || feet.some(function (f) { return f.k === k; }) : above(k) && (!kids[k].length || bare(k))) return; limb(spur(j, k), jz[u.id], z[k], 5, 3, { spur: k, at: u.id }, .3); });
       if (by[u.m[0]] != null) { var h = by[u.m[0]], dx = j[0] - x[h]; limb(bez([x[h], y[h] - 4], [x[h] + dx * .22, y[h] - 27], [j[0] - dx * .3, j[1] - 8], j, 10), z[h], jz[u.id], 5.4, 4.2, { tail: h, at: u.id }); } // from above h over their own branch
       if (u.kids) { var b = bits[knot(j, jz[u.id], (by[u.m[0]] == null ? Math.max.apply(null, u.m.map(bough)) : 5.6) * 1.12)]; b.at = u.id; b.who = by[u.m[0]] == null ? u.m : u.m.concat(by[u.m[0]]); }
     });
@@ -572,7 +573,7 @@
     function hidden(o) { return own.some(function (u) { return u[4] !== o.k && u[5].w < o.w - 4 && Math.abs(u[5].x - o.x) < o.r * FR.w && Math.abs(u[5].y - o.y) < o.r * FR.down; }); } // its pear is behind another one
     if (!night) { var open = Q.filter(function (o) { o.was = drift[o.k] && drift[o.k][2] === shots; return !(fixed && some && !o.on && !o.me || o.far > .6 || !(o.me || o.on) && hidden(o)); }); if (moving) open.forEach(function (o) { fit(o, false, true); }); open.forEach(function (o) { if (!o.b) fit(o); }); if (some) { Q.forEach(function (o) { if (o.b && !o.on && !o.me) used.splice(used.indexOf(o.b), 1); }); Q.forEach(function (o) { if (!o.b && o.on && o.far < .6) fit(o); }); } Q.forEach(function (o) { if (!o.b && o.me) fit(o, true); }); }
     var show1 = Q.filter(function (o) { return o.b && (!some || o.on || o.me); });
-    show1.forEach(function (o) { var p = A[o.k], c = o.at, z = o.z, y = o.b[3], x = c[1]; if (!(p.b || p.d)) return; o.yr = (p.b || "") + "–" + (p.d || ""); g2.font = "400 " + (z - 1.5) + 'px "Clear Sans",sans-serif'; var w = g2.measureText(o.yr).width, l = c[0] === "center" ? x - w / 2 : c[0] === "left" ? x : x - w, b = [l, y, l + w, y + z * .95]; if (hits(b, o.k) || crossed(b)) o.yr = ""; else used.push(b); });
+    show1.forEach(function (o) { var p = A[o.k], c = o.at, z = o.z, y = o.b[3], x = c[1]; if (!(p.b || p.d)) return; o.yr = p.d ? (p.b || "") + "–" + p.d : "* " + p.b; g2.font = "400 " + (z - 1.5) + 'px "Clear Sans",sans-serif'; var w = g2.measureText(o.yr).width, l = c[0] === "center" ? x - w / 2 : c[0] === "left" ? x : x - w, b = [l, y, l + w, y + z * .95]; if (hits(b, o.k) || crossed(b)) o.yr = ""; else used.push(b); });
     var signs = []; marks.forEach(function (m) { // the sign of a town: beside its mark, at the worst a little further down
       if (m.box) return; var q = proj(m.p), z = S + 1, w; if (!q || q[0] < 0 || q[0] > W || q[1] > H || m.p[1] < cam.y - 500) return; g2.font = "700 " + z + 'px "Clear Sans",sans-serif'; w = g2.measureText(m.n).width; var l = -w / 2;
       [[l, 15], [10, 1], [-10 - w, 1], [l, 32], [10, 18], [-10 - w, 18], [l, -15], [l, 49]].some(function (c) { var x = q[0] + c[0], y = q[1] + c[1], b = [x - 4, y - z * .6, x + w + 4, y + z * .6]; if (b[0] < 0 || b[2] > W || hits(b, -1)) return false; used.push(b); signs.push(function () { g2.font = "700 " + z + 'px "Clear Sans",sans-serif'; halo(m.n, x, y, night ? "#F0D248" : "#2E6B2B", 1); }); return true; });
@@ -708,11 +709,11 @@
   function linkUp(k) { var b = el("button", "p", A[k].n), d = el("dd"); b.type = "button"; b.onclick = function () { show(NP + k, true); }; d.appendChild(b); return d; }
   function open(name) { card.hidden = false; card.innerHTML = ""; card.scrollTop = 0; var x = el("button", "x", "×"); x.type = "button"; x.setAttribute("aria-label", U.close); x.onclick = close; card.appendChild(x); card.appendChild(el("h2", "", name)); }
   function showUp(k, go) {
-    sel = NP + k; hover = null; goal.v = 0; var p = A[k], d = el("dl"), folk = p.parents.concat(p.roots.map(function (r) { return -1 - r; })); open(p.n);
+    sel = NP + k; hover = null; goal.v = 0; var p = A[k], d = el("dl"), folk = (p.own || p.parents).concat(p.roots.map(function (r) { return -1 - r; })); open(p.n);
     if (p.born) card.appendChild(el("div", "", U.nee.replace("{s}", p.born))); if (p.dead) card.appendChild(el("div", "", p.b || p.d ? [p.b && U.born + " " + p.b, p.d && U.died + " " + p.d].filter(Boolean).join(", ") : U.dead));
     function row(t, l) { if (!l.length) return; d.appendChild(el("dt", "", t)); l.forEach(function (q) { d.appendChild(q < 0 ? link(-1 - q) : linkUp(q)); }); }
-    if (p.town) { d.appendChild(el("dt", "", U.town)); d.appendChild(el("dd", "", p.town)); } row(U.parents, folk); if (p.partner != null) row(U.partner, [p.partner]);
-    row(U.siblings, A.map(function (_, c) { return c; }).filter(function (c) { return c !== k && (A[c].parents.some(function (q) { return p.parents.indexOf(q) >= 0; }) || A[c].roots.some(function (r) { return p.roots.indexOf(r) >= 0; })); })); var own = kidsOf(k); row(own.length === 1 ? U.child : U.children, own);
+    if (p.town) { d.appendChild(el("dt", "", U.town)); d.appendChild(el("dd", "", p.town)); } row(U.parents, folk); (p.step || []).forEach(function (q) { row(U.step[A[q].s], [q]); }); if (p.partner != null) row(U.partner, [p.partner]);
+    row(U.siblings, A.map(function (_, c) { return c; }).filter(function (c) { return c !== k && (A[c].parents.some(function (q) { return p.parents.indexOf(q) >= 0; }) || A[c].roots.some(function (r) { return p.roots.indexOf(r) >= 0; })); })); var own = kidsOf(k).filter(function (c) { return (A[c].step || []).indexOf(k) < 0; }); row(own.length === 1 ? U.child : U.children, own); A.forEach(function (q, c) { if ((q.step || []).indexOf(k) >= 0) row(U.stepchild[q.s], [c]); });
     card.appendChild(d); light(); wake(); if (go) flyUp(k);
   }
   function show(i, go) {

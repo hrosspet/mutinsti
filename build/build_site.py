@@ -130,7 +130,7 @@ def main():
 <script>window.UI={json_(ui)}</script><script src="assets/family.js"></script><script src="assets/roots.js"></script><script src="assets/home.js"></script>'''
     write("index.html", shell(body, t["title"], f(t["desc"]), "index.html", folk=True))
     # the full tree
-    ui2 = {k: t["p_" + k] for k in "about born est died village trade parents child noparents private unproven unproven2 husband nomaiden partner children town dead nee siblings above".split()} | dict(close=t["close"], noresult=t["noresult"], trades={k: v[0] for k, v in C.TRADES.items()}, fruit=fruit)
+    ui2 = {k: t["p_" + k] for k in "about born est died village trade parents child noparents step stepchild private unproven unproven2 husband nomaiden partner children town dead nee siblings above".split()} | dict(close=t["close"], noresult=t["noresult"], trades={k: v[0] for k, v in C.TRADES.items()}, fruit=fruit)
     tales = {key[s[0]]: [s[2], s[3]] for s in st}
     body = f'''<canvas id="map" tabindex="0" aria-label="{E(t["tree_help"])}"></canvas><h1 class="sr">{E(t["tree_title"])}</h1>
 <div class="bar"><a class="home" href="./" aria-label="{E(t["home"])}">{wm}</a><form class="find" role="search"><label class="sr" for="q">{E(t["search"])}</label><input id="q" type="search" autocomplete="off" placeholder="{E(t["search"])}"><ul id="hits" hidden></ul></form><a href="roots3d.html">{E(t3["nav"])}</a><a class="names-l" href="{namespage}">{E(t["nav_names"])}</a></div>

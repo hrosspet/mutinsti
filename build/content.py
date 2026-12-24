@@ -149,7 +149,7 @@ T = {
  skip="Přeskočit na obsah",
  home="Domů",
  lead="Rodina z jednoho mlýna.",
- intro="V koruně jsou ti, kdo jsou naživu, a ti, kdo zemřeli nedávno. Kořeny tvoří {n} jejich předků. Každý kořen sahá do roku, kdy se ten člověk narodil. Čím níž, tím hlouběji do minulosti.",
+ intro="Rodokmen Mutinských a rodin, ze kterých pocházejí. Je v něm {n} předků od 16. století, hlavně sedláků, chalupníků a mlynářů z českých vesnic. Vychází z matrik, pozemkových knih, sčítání lidu a z toho, co se v rodině vypráví.",
  hero_link="Podívat se, kdo je kdo ve stromu",
  motto="Jablko nepadá daleko od stromu.",
  ground="Tady začínají kořeny, rok {ground}. Všichni předkové v nich se narodili před víc než sto lety a zemřeli před víc než třiceti. Stejně dlouho zůstávají podle českého zákona zavřené matriky narozených a zemřelých. U těch, kdo jsou naživu, neuvádíme data ani adresy.",
@@ -207,6 +207,8 @@ T = {
  p_child="Dítě",
  p_noparents="Zatím nenalezeni. Pokud je znáte, napište nám, prosím.",
  p_partner="Partner",
+ p_step={"M": "Nevlastní otec", "F": "Nevlastní matka"},
+ p_stepchild={"M": "Nevlastní syn", "F": "Nevlastní dcera"},
  p_children="Děti",
  p_town="Město",
  p_dead="Už nežije",
@@ -256,7 +258,7 @@ def sortkey(s):
 SET_BIG = {"lead", "motto", "realm_out", "title", "tree_title", "names_title"}      # set in Latin Modern, whose subset has no such space
 def bind(o):
     """Czech setting: a one-letter word does not stand at the end of a line, and a number stays with "č."."""
-    if isinstance(o, str): return re.sub(r"(?<!\d)\bč\. (?=\d)", "č.\u00a0", re.sub(r"(?<![^\s(„])([ksvzouaiKSVZOUAI]) (?=\S)", "\\1\u00a0", o))
+    if isinstance(o, str): return re.sub(r"(?<!\d)\bč\. (?=\d)|(?<=\d\.) (?=století)", lambda m: m[0][:-1] + "\u00a0", re.sub(r"(?<![^\s(„])([ksvzouaiKSVZOUAI]) (?=\S)", "\\1\u00a0", o))
     if isinstance(o, dict): return {k: v if k in SET_BIG or k.endswith("_h") else bind(v) for k, v in o.items()}
     if isinstance(o, (list, tuple)): return type(o)(bind(v) for v in o)
     return o
