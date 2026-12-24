@@ -16,7 +16,7 @@ The site is the folder `public/`. Open `public/index.html` in a browser to see i
 
 ## Publishing
 
-Nothing is published yet. The domain is not decided, and this folder has no remote repository.
+Nothing is published yet. The domain is mutinsti.cz (registered on 24 Dec 2026 at Wedos), and this folder has no remote repository yet.
 
 `build/publish.sh` builds the site, checks it and prepares the branch `gh-pages` on this computer. It refuses while the domain or the contact address is missing. `build/publish.sh push` also sends the branch to the repository `origin`, once there is one. GitHub Pages can serve it from there.
 
