@@ -18,7 +18,6 @@ OVER = {"MH17": dict(birth_surname="Krajícová"), "MH232": dict(est=1750, nobir
         # places settled later: Štěchovice No. 9 (F114); Jiří lived and died in Panoší Újezd, only his wedding was in Malinová
         "USER_FRANTISKA_ROCNOVA_1887": dict(place="Štěchovice"), "MU_JIRIK_1656": dict(place="Panoší Újezd"),
         "MR_JAKUB_RUZICKA": dict(place="Malinová"), "MU_ANNA_RUZICKOVA": dict(place="Malinová")}      # headman of Malinová, and his daughter
-HOLD = {"MU_FRANTISEK_1914": {"t"}, "MU_ANNA_KUCHTOVA": {"dp"}}      # details not shown for now: trade; place of death
 # Trades that stand only in the notes and reports, not in the field "Occupation" of the graph
 MORE = {
  "farmer": """MU_JAN_1828 MU_MATEJ_1752 MU_JIRIK_1656 KC_JAN_ZANTOVSKY FS_JAN_SVAGR FR_FRANTISEK_SR FZ_VOJTECH_ZEMAN FZ_JAN_ZEMAN FZ_TOMAS_ZEMAN FZ_JAKUB_SOUHRADA FH_FRANTISEK_HLAVAC FP_PAVEL_PANACEK FS_JOSEF_MASOPUST FS_MATEJ_SEBELIK FS_MATOUS_SEBELIK
@@ -148,8 +147,6 @@ def export():
         if dp and dp != pl: rec["dp"] = dp
         t = trades(c, P, cl, G["sexes"][c])
         if t: rec["t"] = t
-        for k in ks:
-            for f in HOLD.get(k, ()): rec.pop(f, None)
         cs = [k for k in kids[c] if k in pubs]
         rec["c"] = [ids[k] for k in cs]
         weak = [k for k in kids[c] if (k, c) in G["hyp"]]
