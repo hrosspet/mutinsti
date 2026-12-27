@@ -928,5 +928,47 @@
   "lon": 13.5561,
   "found": "Žďár, Nalžovské Hory, okres Klatovy, Plzeňský kraj, 341 54, Česko",
   "km_from_guess": 0
+ },
+ "Mokrý Lom": {
+  "lat": 48.8447,
+  "lon": 14.5153,
+  "found": "Mokrý Lom, okres České Budějovice, Jihočeský kraj, Česko",
+  "km_from_guess": 0
+ },
+ "Oselce": {
+  "lat": 49.4372,
+  "lon": 13.6728,
+  "found": "Oselce, okres Plzeň-jih, Plzeňský kraj, 335 46, Česko",
+  "km_from_guess": 0
+ },
+ "Sojovice": {
+  "lat": 50.2153,
+  "lon": 14.7659,
+  "found": "Sojovice, okres Mladá Boleslav, Středočeský kraj, 294 75, Česko",
+  "km_from_guess": 0
+ },
+ "Doubrava": {
+  "lat": 50.1718,
+  "lon": 14.968,
+  "found": "Doubrava, Kostomlátky, okres Nymburk, Středočeský kraj, 289 21, Česko",
+  "km_from_guess": 0
+ },
+ "Nejdek": {
+  "lat": 50.3247,
+  "lon": 12.7332,
+  "found": "Nejdek, okres Karlovy Vary, Karlovarský kraj, Česko",
+  "km_from_guess": 0
+ },
+ "Karlovy Vary": {
+  "lat": 50.2306,
+  "lon": 12.8701,
+  "found": "Karlovy Vary, okres Karlovy Vary, Karlovarský kraj, Česko",
+  "km_from_guess": 0
+ },
+ "Hradištko": {
+  "lat": 50.1445,
+  "lon": 14.919,
+  "found": "Hradištko, okres Nymburk, Středočeský kraj, Česko",
+  "km_from_guess": 0
  }
 }

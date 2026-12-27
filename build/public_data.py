@@ -7,12 +7,13 @@ been born (or be estimated to have been born) at least 110 years ago. Everyone e
 no name, no year, no place, not even an anonymous record. Only the direct ancestors of the root are used, so
 collateral relatives and living cousins never enter this file. Free-text notes are never copied.
 """
-import collections, json, os, re, sys
+import collections, hashlib, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 PRIVATE = json.load(open(os.path.join(HERE, "private.json"), encoding="utf-8"))      # not in git, see README.md
 GRAPH = os.path.join(HERE, PRIVATE["graph"])
 sys.path.insert(0, GRAPH)
 import build_graph as bg
+_f = os.path.join(GRAPH, "sources", "corrections.json"); FIX = json.load(open(_f, encoding="utf-8")) if os.path.exists(_f) else {}          # by the id of a person; made by corrections.py there
 THIS_YEAR = 2026
 OPEN_BEFORE = THIS_YEAR - 100
 
@@ -63,6 +64,10 @@ def build():
     D = {c: year(c, "death", "burial", span=0) for c in dep}
     M = {c: year(c, "marriage", register=False) for c in dep}          # somebody can marry twice: the first one counts
     sexes = {c: next((P[m].get("sex") for m in cl[c] if P[m].get("sex")), None) for c in dep}
+    pid = lambda c: hashlib.sha1(sorted(cl[c])[0].encode()).hexdigest()[:6]
+    fix = {c: FIX.get(pid(c), {}) for c in dep}          # what the check of all sources found (27 Dec 2026)
+    for c in dep:
+        B[c], D[c] = fix[c].get("b", B[c]), fix[c].get("d", D[c])
     est = {}
     def estimate(c):          # children first: an ancestor can be reached by two lines of different length
         if c in est: return est[c]
@@ -70,7 +75,7 @@ def build():
         kb = [y for y in (estimate(k) for k in kids[c]) if y]
         if kb: g.append(min(kb) - (32 if sexes[c] == "M" else 28))
         if M[c]: g.append(M[c] - (27 if sexes[c] == "M" else 23))
-        est[c] = B[c] or (min(g) if g else None)
+        est[c] = B[c] or fix[c].get("est") or (min(g) if g else None)
         return est[c]
     for c in dep: estimate(c)
     def public(c):
@@ -79,7 +84,8 @@ def build():
         return b is not None and b <= (OPEN_BEFORE if D[c] else THIS_YEAR - 110)
     pub = [c for c in dep if public(c)]
     guess = {c for c in dep if B[c] and not any(year_in(e["date"]) == B[c] and not rough(e["date"]) for e in evs(c, "birth", "christening", "baptism") if e.get("date"))}      # birth year only about right
-    return dict(guess=guess, P=P, cl=cl, par=par, dep=dep, kids=kids, B=B, D=D, M=M, est=est, sexes=sexes, pub=pub, root=root, hyp=hyp, evs=evs, cid=cid)
+    guess = {c for c in dep if B[c] and fix[c].get("ba", c in guess)}
+    return dict(fix=fix, guess=guess, P=P, cl=cl, par=par, dep=dep, kids=kids, B=B, D=D, M=M, est=est, sexes=sexes, pub=pub, root=root, hyp=hyp, evs=evs, cid=cid)
 
 if __name__ == "__main__":
     G = build(); P, cl = G["P"], G["cl"]
