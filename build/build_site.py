@@ -2,9 +2,9 @@
 """Builds the site of the Mutinský family into ../public from the private graph. Usage: python3 build_site.py
 Only ../public is meant to be published. Settings are in config.json."""
 import json, os, re, shutil, subprocess, sys, html, collections, datetime
-HERE = os.path.dirname(os.path.abspath(__file__)); PUB = os.path.normpath(os.path.join(HERE, "..", "public"))
+HERE = os.path.dirname(os.path.abspath(__file__)); PUB = os.path.normpath(os.path.join(HERE, "..", "public")); LOCAL = os.path.normpath(os.path.join(HERE, "..", "local"))          # local/: with the pictures of the entries, never published
 sys.path.insert(0, HERE)
-import export as X, content as C, art as A, living as V
+import export as X, content as C, art as A, living as V, sources_page as S
 from fontTools import subset
 E = html.escape
 CFG = json.load(open(os.path.join(HERE, "config.json")))
@@ -108,7 +108,7 @@ def main():
         rows = "".join(f"<dt>{E(a)}</dt><dd>{E(f(b))}</dd>" for a, b in dl if b); first = f'<li class="priv"><span>{E(note)}</span></li>' if note else ""
         line = "".join(f'<li><b>{E(x[0])}</b>' + "".join(f"<span>{E(y)}</span>" for y in x[1:] if y) + "</li>" for x in heads)
         return f'<section class="house" id="{i}"><div>{A.emblem(E(label), sign)}</div><div><h2>{E(h)}</h2>{par(sub, "sub")}<dl>{rows}</dl>\n<h3 class="heads">{E(heads_h)}</h3><ol class="line">{first}{line}</ol></div></section>'
-    nav = "".join(f'<a href="#{i}">{E(x)}</a>' for i, x in t["nav"]); treepage, namespage, fruit = "tree.html", "names.html", CFG["fruit"]
+    nav = "".join(f'<a href="#{i}">{E(x)}</a>' for i, x in t["nav"]); treepage, namespage, sourcepage, fruit = "tree.html", "names.html", "zdroje.html", CFG["fruit"]; w = C.SRC["cs"] | dict(unproven=t["p_unproven"], unproven2=t["p_unproven2"])
     ui = dict(tree=treepage, hud=t["hud"], hud1=t["hud1"], open=t["open"], realm=t["realm_out"], play=f(t["realm_play"]), pause=t["realm_pause"], fruit=fruit)
     contact = f'<a class="btn" href="mailto:{E(mail)}">{E(f(t["contact_btn"]))}</a>' if mail else f'<a class="btn" href="#contact" data-todo="contact">{E(t.get("contact_open", "Napsat nám"))}</a>'      # without an address the button leads nowhere and check_privacy.py says so
     song = f'<figure class="verse"><blockquote lang="cs">{lines(C.SONG)}</blockquote><figcaption>{E(t["song_src"])}</figcaption></figure>'
@@ -118,7 +118,7 @@ def main():
     hero = f'''<div class="hero"><div class="words"><h1>{wm}</h1><p class="lead">{E(t["lead"])}</p><p class="intro">{E(f(t["intro"]))}</p><p class="intro"><a href="{treepage}">{E(t["hero_link"])}</a></p></div>
 <div class="treebox"><a href="{treepage}" tabindex="-1" aria-hidden="true"><svg aria-hidden="true" viewBox="120 0 660 1003">{inner}<g id="drop" data-x="{fall[0]:.0f}" data-y="{fall[1]:.0f}" transform="translate({fall[0]:.0f} {fall[1]:.0f})">{A.fruit_svg(.6)}</g></svg></a><p class="fallen">{E(t["motto"])}</p></div>{A.grass()}</div>'''
     body = f'''<a class="skip" href="#house">{E(t["skip"])}</a>
-<header class="sky"><nav class="top" aria-label="{E(t["home"])}">{nav}<a class="push" href="roots3d.html">{E(t3["nav"])}</a><a href="{treepage}">{E(t["nav_tree"])}</a><a href="{namespage}">{E(t["nav_names"])}</a></nav>
+<header class="sky"><nav class="top" aria-label="{E(t["home"])}">{nav}<a class="push" href="roots3d.html">{E(t3["nav"])}</a><a href="{treepage}">{E(t["nav_tree"])}</a><a href="{namespage}">{E(t["nav_names"])}</a><a href="{sourcepage}">{E(w["nav"])}</a></nav>
 {hero}</header>
 <main><section class="earth" id="roots" aria-label="{E(t["rootslabel"])}"><div class="hud" aria-hidden="true"><b></b><span></span></div><canvas aria-hidden="true"></canvas><div class="over"><div class="groundnote"><p>{E(f(t["ground"]))}</p><p class="hint"><span class="m">{E(t["hint"])}</span><span class="t">{E(t["hint_touch"])}</span></p></div>
 {plates}<div class="bottom"><h2>{E(t["bottom_h"])}</h2>{par(t["bottom"])}<p><a href="{treepage}">{E(t["nav_tree"])}</a></p></div><div class="tip" role="status"></div></div></section>
@@ -129,16 +129,16 @@ def main():
 <section class="realm" id="realm"><div class="head"><div><h2>{E(t["realm_h"])}</h2>{par(t["realm_p"])}</div><output id="realm-out" for="realm-year"></output></div>
 <div class="ctl"><button type="button" id="realm-play">{E(f(t["realm_play"]))}</button><label><span class="sr">{E(t["realm_year"])}</span><input type="range" id="realm-year" min="{first}" max="{GROUND-6}" value="1790"></label></div>
 <svg id="realm-map" viewBox="-6 -6 1012 {mh+12}" role="img" aria-label="{E(t["realm_h"])}">{land}<g class="dots"></g><g pointer-events="none">{towns}</g></svg>{par(t["realm_note"], "fine")}</section>
-<section class="sources" id="sources"><h2>{E(t["src_h"])}</h2><div class="cols">{"".join(par(s) for s in t["src"])}</div></section>
+<section class="sources" id="sources"><h2>{E(t["src_h"])}</h2><div class="cols">{"".join(par(s) for s in t["src"])}</div><p class="all"><a href="{sourcepage}">{E(t["src_all"])}</a></p></section>
 <section class="kin" id="contact"><h2>{E(t["contact_h"])}</h2>{par(t["contact_p"])}{contact}<a class="more" href="{namespage}">{E(f(t["contact_names"]))}</a></section></main>
 <footer>{par(t["foot"])}{par(t["foot_map"])}{par(t["foot_fonts"])}</footer>
 <script>window.UI={json_(ui)}</script><script src="assets/family.js"></script><script src="assets/roots.js"></script><script src="assets/home.js"></script>'''
     write("index.html", shell(body, t["title"], f(t["desc"]), "index.html", folk=True))
     # the full tree
-    ui2 = {k: t["p_" + k] for k in "about born est died village trade parents child noparents step stepchild private unproven unproven2 husband nomaiden partner children town dead nee siblings above".split()} | dict(close=t["close"], noresult=t["noresult"], trades={k: v[0] for k, v in C.TRADES.items()}, fruit=fruit)
+    ui2 = {k: t["p_" + k] for k in "about born est died village trade parents child noparents step stepchild private unproven unproven2 husband nomaiden partner children town dead nee siblings above".split()} | dict(close=t["close"], sources=[sourcepage, w["nav"]], noresult=t["noresult"], trades={k: v[0] for k, v in C.TRADES.items()}, fruit=fruit)
     tales = {key[s[0]]: [s[2], s[3]] for s in st}
     body = f'''<canvas id="map" tabindex="0" aria-label="{E(t["tree_help"])}"></canvas><h1 class="sr">{E(t["tree_title"])}</h1>
-<div class="bar"><a class="home" href="./" aria-label="{E(t["home"])}">{wm}</a><form class="find" role="search"><label class="sr" for="q">{E(t["search"])}</label><input id="q" type="search" autocomplete="off" placeholder="{E(t["search"])}"><ul id="hits" hidden></ul></form><a href="roots3d.html">{E(t3["nav"])}</a><a class="names-l" href="{namespage}">{E(t["nav_names"])}</a></div>
+<div class="bar"><a class="home" href="./" aria-label="{E(t["home"])}">{wm}</a><form class="find" role="search"><label class="sr" for="q">{E(t["search"])}</label><input id="q" type="search" autocomplete="off" placeholder="{E(t["search"])}"><ul id="hits" hidden></ul></form><a href="roots3d.html">{E(t3["nav"])}</a><a class="names-l" href="{namespage}">{E(t["nav_names"])}</a><a class="names-l" href="{sourcepage}">{E(w["nav"])}</a></div>
 <p class="helpline">{E(t["tree_help"])}</p><div class="zoom"><button type="button" id="zout" aria-label="{E(t["zout"])}">−</button><button type="button" id="zin" aria-label="{E(t["zin"])}">+</button><button type="button" id="fit">{E(t["fit"])}</button></div><aside class="card" id="card" hidden aria-live="polite"></aside>
 <script>window.UI={json_(ui2)};window.TALES={json_(tales)}</script><script src="assets/family.js"></script><script src="assets/living.js"></script><script src="assets/roots.js"></script><script src="assets/crown.js"></script><script src="assets/tree.js"></script>'''
     write("tree.html", shell(body, t["tree_title"] + site, f(t["desc"]), "tree.html", cls="full", folk=True))
@@ -147,7 +147,7 @@ def main():
     def always(x): return re.sub(r"\{.*?\}", "", x)
     ui3 = ui2 | dict(hud=t["hud"], hud1=t["hud1"], turn=t3["turn"], stop=t3["stop"])
     body = f'''<canvas id="gl"></canvas><canvas id="over" tabindex="0" aria-label="{E(always(t3["help"]))}"></canvas><h1 class="sr">{E(t3["title"])}</h1>
-<div class="bar"><a class="home" href="./" aria-label="{E(t["home"])}">{wm}</a><span class="intro3">{living(t3["intro"])}</span><a class="names-l" href="{treepage}">{E(t["flat"])}</a></div>
+<div class="bar"><a class="home" href="./" aria-label="{E(t["home"])}">{wm}</a><span class="intro3">{living(t3["intro"])}</span><a class="names-l" href="{treepage}">{E(t["flat"])}</a><a class="names-l" href="{sourcepage}">{E(w["nav"])}</a></div>
 <p id="no3d" class="note3" hidden>{E(t3["no3d"])} <a href="{treepage}">{E(t["nav_tree"])}</a></p>
 <div class="left3"><p class="help3"><span class="m">{living(t3["help"])}</span><span class="t">{E(t3["help_touch"])}</span></p><button type="button" id="prev">{E(t3["prev"])}</button><button type="button" id="next" class="main">{E(t3["next"])}</button></div>
 <div class="hud3"><b></b><span></span><label><span class="sr">{E(t3["year"])}</span><input type="range" id="yr" min="{first}" max="{GROUND}" value="{GROUND}"></label></div>
@@ -158,8 +158,18 @@ def main():
     for s in sorted(surn, key=lambda s: (not s, C.sortkey(s))):
         rs = surn[s]; ys = sorted(r["y"] for r in rs); vs = collections.Counter(r["p"] for r in rs if r.get("p"))
         rows += f'<tr><td>{E(s or t["names_nomaiden"])}</td><td class="num">{len(rs)}</td><td class="num">{ys[0]}{"–" + str(ys[-1]) if ys[-1] != ys[0] else ""}</td><td class="v">{E(", ".join(v for v, _ in vs.most_common(12)))}</td></tr>'
-    body = f'''<div class="plain"><nav class="top"><a href="./">{E(t["home"])}</a><a href="{treepage}">{E(t["nav_tree"])}</a><a href="roots3d.html">{E(t3["nav"])}</a></nav><h1>{E(t["names_title"])}</h1>{par(t["names_p"])}<table class="names"><thead><tr>{"".join(f'<th scope="col"{" class=v" if i == 3 else ""}>{E(c)}</th>' for i, c in enumerate(t["names_cols"]))}</tr></thead><tbody>{rows}</tbody></table></div>'''
+    body = f'''<div class="plain"><nav class="top"><a href="./">{E(t["home"])}</a><a href="{treepage}">{E(t["nav_tree"])}</a><a href="roots3d.html">{E(t3["nav"])}</a><a href="{sourcepage}">{E(w["nav"])}</a></nav><h1>{E(t["names_title"])}</h1>{par(t["names_p"])}<table class="names"><thead><tr>{"".join(f'<th scope="col"{" class=v" if i == 3 else ""}>{E(c)}</th>' for i, c in enumerate(t["names_cols"]))}</tr></thead><tbody>{rows}</tbody></table></div>'''
     write("names.html", shell(body, t["names_title"] + site, f(t["names_p"]), "names.html"))
+    # where every fact comes from
+    src = S.Sources(ppl, "mutinsti")
+    entry = lambda title, ids=(), person=None, parts=(): dict(title=title, ids=[title, *ids], person=person, parts=parts)
+    texts = [(t["src_stories"], [entry(s[2], (s[0],), key[s[0]]) for s in st]),
+             (t["src_texts"], [entry(t["house_h"], ("house", *(x[0] for x in C.HEADS)), parts=("family", "house", "mutinsti")), entry(t["rabas_h"], ("rabas",), parts=("rabas", "rabasove")), entry(t["name_h"], ("name", *(x[0] for x in C.NAMES), *(x[1] for x in C.NAMES)), parts=("names", "name")), entry(t["realm_h"], ("realm",), parts=("realm",)), entry(t["bottom_h"].rstrip("."), ("bottom",), parts=("bottom",))])]
+    trade = lambda k, sex: w["women"].get(k) if sex == "F" and k in w["women"] else w["trades"].get(k) or C.TRADES.get(k, (None,))[0]
+    def sources(cuts):
+        return shell(src.page(w, "cs", nav=f'<a href="./">{E(t["home"])}</a><a href="{treepage}">{E(t["nav_tree"])}</a><a href="roots3d.html">{E(t3["nav"])}</a><a href="{namespage}">{E(t["nav_names"])}</a>', tree=treepage, trade=trade, bind=C.bind, cuts=cuts, texts=texts,
+            groups=[(s, [key[r["_k"][0]] for r in surn[s]]) for s in sorted(surn, key=lambda s: (not s, C.sortkey(s)))]), w["title"] + site, w["desc"], sourcepage, extra='<link rel="stylesheet" href="assets/sources.css">')
+    write(sourcepage, sources(S.Cuts(f"{PUB}/assets/src") if CFG["source_pictures"] else None))
     # the page for wrong addresses is shown under any path, so it links from the root of the site
     write("404.html", shell(f'<div class="plain lost"><h1>{E(t["nf_h"])}</h1><p>{E(t["nf_p"])} <a href="/">{E(t["nf_a"])}</a></p></div>', "404" + site, "404", "404.html", folk=True).replace('="assets/', '="/assets/'))
     write(".nojekyll", ""); write("robots.txt", "User-agent: *\n" + ("Allow: /\n" if CFG["search_engines"] else "Disallow: /\n"))
@@ -185,7 +195,11 @@ def main():
         for c in r["c"]:
             a, b = r.get("p"), ppl[c].get("p")
             if a and b and math.dist(xy[a], xy[b]) > 52: print(f"  long move: {r['n']} {r['y']} {a} -> {ppl[c]['n']} {ppl[c]['y']} {b}")
+    if not CFG["source_pictures"]:          # the copy with pictures for this computer
+        cuts = S.Cuts(f"{LOCAL}/assets/src"); S.local_copy(PUB, LOCAL, {sourcepage: sources(cuts)}); cuts.close()
+    print("sources:", src.count, S.report(src.odd))
     print("surname forms guessed:", sorted(C.GUESSED))
     print(f"{n} people, {nn} surnames, {gmax} generations, {len(xy)} places, {unp} on unproven links, first {first}, {len(st)} stories; tree.js data {os.path.getsize(PUB + '/assets/family.js')//1024} kB")
 
-if __name__ == "__main__": main()
+if __name__ == "__main__":
+    main(); sys.exit(subprocess.run([sys.executable, os.path.join(HERE, "check_privacy.py")]).returncode)          # something private stops the build

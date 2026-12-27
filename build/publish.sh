@@ -9,6 +9,8 @@ print -r -- "$out"; [[ "$out" == *"STILL TO DO"* ]] && { echo "Not publishing: f
 dir=$(git rev-parse --absolute-git-dir); idx=$(mktemp -u)
 (cd public && GIT_INDEX_FILE=$idx git --git-dir="$dir" --work-tree=. add -A -f .)
 tree=$(GIT_INDEX_FILE=$idx git write-tree); rm -f "$idx"
+# the pictures of the entries stay on this computer
+git ls-tree -r --name-only "$tree" | grep -E '(^|/)(local|assets/src)/' && { echo "Not publishing: these files must stay on this computer."; exit 1 }
 commit=$(git commit-tree "$tree" -m "The site, built from $(git rev-parse --short HEAD)")
 git update-ref refs/heads/gh-pages "$commit"; echo "gh-pages is ready: $(git ls-tree -r --name-only gh-pages | wc -l | tr -d ' ') files, one commit"
 if [[ "$1" == push ]]; then

@@ -4,6 +4,10 @@ build/private_words.txt
 # living people: only on the branch gh-pages, never in the history of this one
 build/living.json
 public/assets/living.js
+# the copy of the site with cut-outs of entries: only for this computer, the archives' terms don't allow publishing them
+local/
+public/assets/src/
+build/cuts_cache.json
 # generated or local
 build/og.html
 __pycache__/

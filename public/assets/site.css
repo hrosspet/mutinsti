@@ -105,7 +105,7 @@ a:hover{text-decoration-thickness:2px}
 .fine{font-size:15px;opacity:.85;margin-top:18px}
 
 /* sources, contact */
-.sources{padding:110px var(--gut)}
+.sources{padding:110px var(--gut)}.sources .all{margin:26px 0 0}
 .sources .cols{columns:2 320px;column-gap:56px;max-width:1040px;margin-top:34px}.sources .cols p{break-inside:avoid}
 .kin{background:var(--ochre);padding:100px var(--gut)}
 .kin p{margin:22px 0 30px;font-size:19px}.kin .btn{background:var(--tile);color:#FFFDF8}.kin .btn:hover{background:var(--tile2)}
@@ -139,7 +139,7 @@ footer{background:#0E1433;color:#DCE3F5;padding:34px var(--gut);font-size:15px}f
 .card dl{margin:14px 0 0}.card dt{font:700 16px/1.4 var(--display);margin-top:12px}.card dd{margin:0}
 .card button.p{font:inherit;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:.2em;cursor:pointer;color:inherit;text-align:left}
 .card .warn{background:var(--pear);padding:9px 12px;margin:14px 0 0;font-size:15.5px;line-height:1.45}
-.card .tale{margin:16px 0 0;font-size:16px}.card .tale b{font:700 19px/1.2 var(--display);display:block;margin-bottom:4px}
+.card .src-l{margin:16px 0 0}.card .tale{margin:16px 0 0;font-size:16px}.card .tale b{font:700 19px/1.2 var(--display);display:block;margin-bottom:4px}
 
 /* 3D page */
 #gl,#over{position:fixed;inset:0;width:100%;height:100%;display:block}#over{touch-action:none;cursor:grab}#over:active{cursor:grabbing}#over:focus-visible{outline-offset:-4px}

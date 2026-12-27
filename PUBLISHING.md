@@ -6,7 +6,7 @@ The site is the folder `public/`. Open `public/index.html` in a browser to see i
 
 | | Who | What is shown |
 |---|---|---|
-| **Below the ground line** | Direct ancestors born 100+ years ago who died 30+ years ago (with no death date: born 110+ years ago) | Name, years, village, trade, parents, the stories, the map, the surname list. These are the limits Czech law uses for opening registers. |
+| **Below the ground line** | Direct ancestors born 100+ years ago who died 30+ years ago (with no death date: born 110+ years ago) | Name, years, village, trade, parents, the stories, the map, the surname list, and for every fact its source with a link to the archive. These are the limits Czech law uses for opening registers. |
 | **Above the ground line** | The people listed by hand in `build/living.json` | Name and relationships; for the living the town, for people no longer living the years of birth and death. Never a date of somebody living, an address, a photo or a note. |
 | **Not on the site** | Everybody else in the family graph | Nothing. There is no hidden record of them in the files. |
 

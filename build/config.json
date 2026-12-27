@@ -4,5 +4,6 @@
  "contact_email": "kontakt@mutinsti.cz",
  "search_engines": false,
  "tree_seed": 11,
- "fruit": "apple"
+ "fruit": "apple",
+ "source_pictures": false
 }

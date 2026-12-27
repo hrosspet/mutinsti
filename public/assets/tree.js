@@ -84,7 +84,7 @@
     if (p.p) a(U.village, el("dd", "", p.p)); if (p.t) a(U.trade, el("dd", "", p.t.map(function (k) { return U.trades[k] || k; }).join(", ")));
     d.appendChild(el("dt", "", U.parents)); if (parents[i].length) parents[i].forEach(function (k) { d.appendChild(link(k)); }); else d.appendChild(el("dd", "", U.noparents));
     var c = p.c.concat(above[i].map(function (k) { return k + N; })); d.appendChild(el("dt", "", c.length > 1 ? U.children : U.child)); if (c.length) c.forEach(function (k) { d.appendChild(link(k)); }); else d.appendChild(el("dd", "", U.private));
-    card.appendChild(d);
+    card.appendChild(d); var s = el("p", "src-l"), l = el("a", "", U.sources[1]); l.href = U.sources[0] + "#" + p.i; s.appendChild(l); card.appendChild(s);
   }
   function close() { sel = null; card.hidden = true; history.replaceState(null, "", location.pathname); ask(); cv.focus(); }
   // pointer: drag, pinch, click

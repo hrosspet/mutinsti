@@ -4,6 +4,7 @@ A family tree shown as the roots of an apple tree. Static pages in Czech, no ser
 
 - `public/`: the finished site. This is the only folder to publish.
 - `build/`: Python scripts that make it.
+- `local/`: a copy with pictures of the entries, written by every build. Not in git and never to be published.
 - `PUBLISHING.md`: hosting, and what may be public.
 
 ## Build
@@ -30,6 +31,7 @@ The source branches don't contain `public/assets/living.js` either, so a copy bu
 | `build/export.py` | Turns the public ancestors into positions, places and trades |
 | `build/content.py` | All texts, in Czech |
 | `build/config.json` | Settings: `domain` and `contact_email` (both still empty), `fruit`: `apple` or `pear` |
+| `build/sources_page.py` | Makes the page with the sources |
 | `build/art.py` | Draws the wordmark, tree, fruit and favicon |
 | `build/emblem.svg` | The family sign: a mill wheel and a horseshoe |
 | `build/build_site.py` | Writes `public/` |
@@ -44,3 +46,11 @@ The source branches don't contain `public/assets/living.js` either, so a copy bu
 | `public/assets/site.css`, `folk.css` | Colours and layout |
 | `public/assets/tree.js` | The flat tree page: moving, cards, search |
 | `public/assets/roots3d.js` | Draws the roots in 3D: the map is the real one, down is time |
+
+## The page with the sources
+
+`zdroje.html` lists every fact with its source. `build/sources_page.py` makes it from the files in `sources/out/` of the graph folder (another folder: `SOURCES_DIR=… python3 build_site.py`) and is the same file in all three family sites (hrosso.com, mutinsti.cz and the local one for Honza and Jitka): change it in one and copy it to the others. The texts are `SRC` in `content.py`.
+
+The archives' terms don't allow publishing pictures of the entries, so `public/` has only descriptions and links (`source_pictures` in `config.json` is `false`). Every build also writes a complete copy of the site with cut-outs of the entries into `local/`, which is not in git. `check_privacy.py` and `publish.sh` stop when a cut-out gets into `public/`. In the public folder: `assets/sources.css` and `assets/sources.js` (filter by name or village, opening a person by `#id`, enlarging a picture).
+
+`python3 sources_page.py mutinsti` in `build/` lists what the site shows and the source files don't explain.
