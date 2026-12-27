@@ -58,7 +58,8 @@
   }
   function hidden(i) { var x = (wx(i) - L) * S, y = (wy(i) - T) * S; return W < 861 ? y > H - card.offsetHeight - 60 : x > W - 430 && y < 100 + card.offsetHeight; }        // under the card
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
-  function span(p) { return (p.b ? (p.ba ? U.about + " " : "") + p.b : U.about + " " + p.y) + (p.d ? "–" + p.d : ""); }
+  function span(p) { return (p.b ? (p.ba ? U.about + " " : "") + p.b : U.about + " " + p.y) + (p.d ? "–" + (p.db ? "?" : (p.da ? U.about + " " : "") + p.d) : ""); }
+  function died(p) { return p.d ? ", " + (p.db ? U.diedby.replace("{y}", p.d) : U.died + " " + (p.da ? U.about + " " : "") + p.d) : ""; }          // db: only called dead by then; da: the entry is only probably theirs
   function who(i) { return i < N ? P[i] : A[i - N]; }
   function link(i) { var b = el("button", "p", who(i).n), d = el("dd"); b.type = "button"; b.onclick = function () { open(i, true); }; d.appendChild(b); if (i < N) d.appendChild(document.createTextNode(" (" + span(P[i]) + ")")); return d; }
   function open(i, move) {
@@ -76,7 +77,7 @@
     a(U.children, C.kids[k].filter(function (j) { return (A[j].step || []).indexOf(k) < 0; }).map(up)); A.forEach(function (q, j) { if ((q.step || []).indexOf(k) >= 0) a(U.stepchild[q.s], [up(j)]); }); card.appendChild(d);
   }
   function ancestor(i, p) {
-    card.appendChild(el("h2", "", p.n)); var born = p.b ? U.born + " " + (p.ba ? U.about + " " : "") + p.b : U.est.replace("{y}", p.y); card.appendChild(el("div", "", born + (p.d ? ", " + U.died + " " + p.d : "")));
+    card.appendChild(el("h2", "", p.n + (p.nq ? " (?)" : ""))); var born = p.b ? U.born + " " + (p.ba ? U.about + " " : "") + p.b : U.est.replace("{y}", p.y); card.appendChild(el("div", "", born + died(p)));
     if (p.h) card.appendChild(el("div", "", (p.nm ? U.nomaiden : U.husband).replace("{s}", p.h)));
     if (p.q || p.u) card.appendChild(el("p", "warn", p.q ? U.unproven : U.unproven2));
     if (tales[i]) { var t = el("div", "tale"); t.appendChild(el("b", "", tales[i][0])); t.appendChild(document.createTextNode(tales[i][1])); card.appendChild(t); }

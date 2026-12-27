@@ -119,7 +119,7 @@
     list.forEach(function (i) {
       var p = self.P[i], x = (self.X(p) - v.left) * S, y = (self.Y(p.y) - v.top) * S; if (x < -40 || x > v.w + 20 || y < -10 || y > v.h + 10 || self.Y(p.y) > self.front) return;
       g.font = (p.L ? "700 " : "400 ") + size + 'px "Clear Sans",sans-serif';
-      var t = p.n, yr = (p.b ? "" : "~") + p.y, w = g.measureText(t + "  " + yr).width, gap = 9 + (p.L ? 5 : 0), spots = [[x + gap, y], [x - gap - w, y], [x - w / 2, y + size + 3], [x - w / 2, y - size - 3]];
+      var t = p.n, yr = (p.b && !p.ba ? "" : "~") + p.y, w = g.measureText(t + "  " + yr).width, gap = 9 + (p.L ? 5 : 0), spots = [[x + gap, y], [x - gap - w, y], [x - w / 2, y + size + 3], [x - w / 2, y - size - 3]];
       for (var s = 0; s < 4; s++) {
         var q = [spots[s][0] - 3, spots[s][1] - size * .62, spots[s][0] + w + 3, spots[s][1] + size * .62];
         if (q[2] > v.w - 4 || q[0] < 2) continue;

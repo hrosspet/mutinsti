@@ -529,7 +529,7 @@
     g2.setTransform(dpr, 0, 0, dpr, 0, 0); g2.clearRect(0, 0, W, H); g2.textBaseline = "middle"; g2.lineJoin = "round"; var used = [[0, 0, W, 62]].concat(rows), hi = sel != null ? sel : hover, path = hi != null ? lamp : null, y = year();
     if (!card.hidden) used.push(W < 861 && hi >= NP ? [0, card.getBoundingClientRect().top - 6, W, H] : [W - 380, 60, W, H]);
     function put(t, x, yy, s, bold, col, al, both) { g2.font = (bold ? "700 " : "400 ") + s + 'px "Clear Sans",sans-serif'; var w = g2.measureText(t).width; return [[x + 9, yy], [x - 9 - w, yy], [x - w / 2, yy + s + 4]].slice(0, both ? 3 : 1).some(function (p) { var b = [p[0] - 3, p[1] - s * .62, p[0] + w + 3, p[1] + s * .62]; if (b[0] < 4 || b[2] > W - 4 || b[3] > H || used.some(function (u) { return b[0] < u[2] && b[2] > u[0] && b[1] < u[3] && b[3] > u[1]; })) return false; used.push(b); g2.globalAlpha = al; g2.strokeStyle = "rgba(32,25,20,.8)"; g2.lineWidth = 4; g2.strokeText(t, p[0], p[1]); g2.fillStyle = col; g2.fillText(t, p[0], p[1]); g2.globalAlpha = 1; return true; }); }
-    function person(i, al) { if (pos[i][1] < front) return; var q = proj(pos[i]); if (!q || q[0] < 0 || q[0] > W || q[1] < 60 || q[1] > H) return; put(P[i].n + "  " + (P[i].b ? "" : "~") + P[i].y, q[0], q[1], 14, P[i].L, P[i].L ? "#F0D248" : "#F6EEDA", al, true); }
+    function person(i, al) { if (pos[i][1] < front) return; var q = proj(pos[i]); if (!q || q[0] < 0 || q[0] > W || q[1] < 60 || q[1] > H) return; put(P[i].n + "  " + (P[i].b && !P[i].ba ? "" : "~") + P[i].y, q[0], q[1], 14, P[i].L, P[i].L ? "#F0D248" : "#F6EEDA", al, true); }
     if (NA) upper(used, hi, path);
     if (path) order.forEach(function (i) { if (path[i] > 0) person(i, 1); });
     order.forEach(function (i) { if (P[i].L && !path) person(i, 1); });
@@ -704,7 +704,8 @@
 
   // ---- card and stories
   var card = document.getElementById("card"), tales = window.TALES, at3 = -1, keys = window.TOUR; function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
-  function span(p) { return (p.b ? (p.ba ? U.about + " " : "") + p.b : U.about + " " + p.y) + (p.d ? "–" + p.d : ""); }
+  function span(p) { return (p.b ? (p.ba ? U.about + " " : "") + p.b : U.about + " " + p.y) + (p.d ? "–" + (p.db ? "?" : (p.da ? U.about + " " : "") + p.d) : ""); }
+  function died(p) { return p.d ? ", " + (p.db ? U.diedby.replace("{y}", p.d) : U.died + " " + (p.da ? U.about + " " : "") + p.d) : ""; }          // db: only called dead by then; da: the entry is only probably theirs
   function link(i) { var b = el("button", "p", P[i].n), d = el("dd"); b.type = "button"; b.onclick = function () { show(i, true); }; d.appendChild(b); d.appendChild(document.createTextNode(" (" + span(P[i]) + ")")); return d; }
   function linkUp(k) { var b = el("button", "p", A[k].n), d = el("dd"); b.type = "button"; b.onclick = function () { show(NP + k, true); }; d.appendChild(b); return d; }
   function open(name) { card.hidden = false; card.innerHTML = ""; card.scrollTop = 0; var x = el("button", "x", "×"); x.type = "button"; x.setAttribute("aria-label", U.close); x.onclick = close; card.appendChild(x); card.appendChild(el("h2", "", name)); }
@@ -718,8 +719,8 @@
   }
   function show(i, go) {
     if (i >= NP) { showUp(i - NP, go); return; }
-    sel = i; hover = null; deep = 24; goal.v = 1; var p = P[i], ups = kidsUp[i] || []; open(p.n);
-    card.appendChild(el("div", "", (p.b ? U.born + " " + (p.ba ? U.about + " " : "") + p.b : U.est.replace("{y}", p.y)) + (p.d ? ", " + U.died + " " + p.d : ""))); if (p.h) card.appendChild(el("div", "", (p.nm ? U.nomaiden : U.husband).replace("{s}", p.h)));
+    sel = i; hover = null; deep = 24; goal.v = 1; var p = P[i], ups = kidsUp[i] || []; open(p.n + (p.nq ? " (?)" : ""));
+    card.appendChild(el("div", "", (p.b ? U.born + " " + (p.ba ? U.about + " " : "") + p.b : U.est.replace("{y}", p.y)) + died(p))); if (p.h) card.appendChild(el("div", "", (p.nm ? U.nomaiden : U.husband).replace("{s}", p.h)));
     if (p.q || p.u) card.appendChild(el("p", "warn", p.q ? U.unproven : U.unproven2)); if (tales[i]) { var t = el("div", "tale"); t.appendChild(el("b", "", tales[i][0])); t.appendChild(document.createTextNode(tales[i][1])); card.appendChild(t); if (W < 861) { var nb = el("button", "btn", document.getElementById("next").textContent); nb.type = "button"; nb.onclick = function () { tour(1); }; nb.style.marginTop = "14px"; card.appendChild(nb); } }
     var d = el("dl"), a = function (k, v) { d.appendChild(el("dt", "", k)); d.appendChild(v); }; if (p.p) a(U.village, el("dd", "", p.p)); if (p.t) a(U.trade, el("dd", "", p.t.map(function (k) { return U.trades[k] || k; }).join(", ")));
     d.appendChild(el("dt", "", U.parents)); if (parents[i].length) parents[i].forEach(function (k) { d.appendChild(link(k)); }); else d.appendChild(el("dd", "", U.noparents)); d.appendChild(el("dt", "", ups.length + p.c.length > 1 ? U.children : U.child)); p.c.forEach(function (k) { d.appendChild(link(k)); }); ups.forEach(function (k) { d.appendChild(linkUp(k)); }); if (!p.c.length && !ups.length) d.appendChild(el("dd", "", U.private)); card.appendChild(d); var s = el("p", "src-l"), l = el("a", "", U.sources[1]); l.href = U.sources[0] + "#" + p.i; s.appendChild(l); card.appendChild(s);

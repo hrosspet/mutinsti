@@ -27,6 +27,7 @@ html{scroll-behavior:auto}.src .top{padding-left:0;padding-right:0}.src [hidden]
 #large img{display:block;max-width:none;cursor:zoom-out}#large button{position:fixed;top:12px;right:12px;width:46px;height:46px;border:0;border-radius:4px;background:var(--ink);color:#fff;font-size:26px;line-height:1;cursor:pointer}
 @media (min-width:861px){#large img{max-width:100%;height:auto}}
 
+@media (min-width:861px) and (max-width:1120px){.grp{grid-template-columns:150px minmax(0,1fr);gap:0 24px}.t:not(.kinds):not(.c) th{width:116px}}
 @media (max-width:860px){
  .src h2{margin-top:48px}
  .grp{display:block;padding:12px 0 10px}.grp h3{position:static;padding:0 0 2px}.grp summary{padding-top:7px;padding-bottom:7px}

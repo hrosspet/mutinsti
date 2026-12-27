@@ -50,7 +50,7 @@
     if (i !== R.hi) { R.hi = i; ask(); }
     if (i == null) { tip.style.display = "none"; cv.style.cursor = ""; return null; }
     var p = D.people[i]; tip.innerHTML = ""; var s = document.createElement("b"); s.textContent = p.n; tip.appendChild(s);
-    tip.appendChild(document.createTextNode(" " + (p.b ? (p.ba ? "~" : "") + p.b : "~" + p.y) + (p.d ? "–" + p.d : "") + (p.p ? ", " + p.p : "")));
+    tip.appendChild(document.createTextNode(" " + (p.b ? (p.ba ? "~" : "") + p.b : "~" + p.y) + (p.d ? "–" + (p.db ? "?" : (p.da ? "~" : "") + p.d) : "") + (p.p ? ", " + p.p : "")));
     if (tap) { var a = document.createElement("a"); a.href = U.tree + "#" + p.i; a.textContent = U.open; tip.appendChild(document.createElement("br")); tip.appendChild(a); }
     tip.style.display = "block"; var hw = tip.offsetWidth / 2 + 8; tip.style.left = Math.min(W - hw, Math.max(hw, x)) + "px"; tip.style.top = y + "px"; cv.style.cursor = "pointer"; return i;
   }

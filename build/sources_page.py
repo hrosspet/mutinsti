@@ -20,7 +20,7 @@ HOSTS = {"www.portafontium.eu", "ebadatelna.soapraha.cz", "www.familysearch.org"
 PLACE = {"porta": "porta", "ebad": "ebad", "fs": "fs", "aron": "aron", "paper": "paper", "told": "told", "mh": "tree", "fstree": "tree", "chron": "book", "web": "book", "other": "book"}          # the rows of the table of archives
 ORDER = "name maiden birth baptism parents link betrothal marriage residence village trade death burial deathplace other".split()
 SAME_KIND = {"headman": "trade", "child": "link", "spouse": "marriage"}
-KNOWN = dict(fact="f how src in place date names name with trade why about age at before after uncertain".split(), source="arch code img region ark url book page kind years pic pics note".split(), pic="file box reads box_upright exif_orientation".split(),
+KNOWN = dict(fact="f how src in place date names name with trade why about age at before after uncertain".split(), source="arch code img region ark url book page kind years pic pics note doc".split(), pic="file box reads box_upright exif_orientation".split(),
              arch=set(PLACE), how="entry margin mentioned age index paper told tree inferred".split())          # anything else in the data is reported by the build
 YOUNG = 1880          # no house numbers of people born later
 HOUSE = re.compile(r",?\s*(?:\b(?:v domě|dům|dom|house|in house)\s+)?(?:\b[čc]\.?\s?p\.?\s?|\bč(?:\.|ísl[oae])\s?(?:domu\s|p\.\s?|popisn\w+\s)?|\bs\.\s?č\.\s?|\b(?:No|Nr|Nro|N)\.?\s?|\bhouse\s(?:number\s)?)\d+\w?(?:/\d+)?", re.I)
@@ -98,7 +98,9 @@ class Sources:
         except FileNotFoundError: return {}
         except ValueError: self.odd[f"not readable yet: {os.path.basename(f)}"].add(f); return {}
     def inspect(self, f, d):
-        """Keys and values this file doesn't know are left out of the page and reported."""
+        """Keys and values this file doesn't know are left out of the page and reported. Some sources know the page number of their book themselves."""
+        for s in d.get("sources", {}).values():
+            if s.get("arch") == "porta" and s.get("code") and re.fullmatch(r"\d{8}", str(s.get("doc") or "")): self.books.setdefault(s["code"], str(s["doc"]))
         def odd(what, where): self.odd[f"unknown in the data: {what}"].add((f, where))
         for n, s in d.get("sources", {}).items():
             for k in set(s) - set(KNOWN["source"]): odd(f"key {k} of a source", n)
@@ -155,6 +157,12 @@ class Sources:
     def pics(self, s): return [p for p in (s.get("pics") or ([s["pic"]] if s.get("pic") else [])) if p and p.get("file")]
     def same(self, s): return json.dumps([s.get(k) for k in ("arch", "code", "img", "region", "ark", "url", "book", "page")])          # one entry can be described in several files
 
+    def leaf(self, s):
+        """One page of one book, for counting: several entries can stand on it, and several files can describe it"""
+        if s.get("code") and s.get("img"): return s["arch"], str(s["code"]), str(s["img"])
+        u = str(s.get("url") or "").split("?")[0]
+        return (s.get("arch"), s["ark"]) if s.get("ark") else (s.get("arch"), u, "" if "/iipimage/" in u or "/apu/" in u else flat(s.get("page"))) if u else (s.get("arch"), flat(s.get("book")), flat(s.get("page")))
+
     # -- one fact
     def how(self, x, W, lang, young=False):
         h = x.get("how") or "entry"; t = W["how"][h][0] if h in W["how"] else W["how"]["entry"][0]; more = ""
@@ -184,12 +192,12 @@ class Sources:
                 if j is None: out.append(E(plain(n)))
                 else: left.remove(j); out.append(link(j, n))
             return ", ".join(out)
-        return E(", ".join(t for t in (plain(x.get("with")), *(plain(n) for n in names), when, where) if t) + (f" ({W['uncertain']})" if x.get("uncertain") else ""))
+        return E(", ".join(t for t in (plain(x.get("with")), *(plain(n) for n in names), when, where) if t) + (f" ({W['uncertain']})" if x.get("uncertain") else "") + (f" ({W['perhaps'][r['s'] == 'F']})" if f in ("birth", "baptism") and x.get("how") in ("entry", "margin", "index") and getattr(pd, "FIX", {}).get(r["i"], {}).get("ba") and year(x["date"]) == r.get("b") else ""))
     def before(self, x, r, W):
         """"Called deceased in somebody else's entry": only a limit, never the year of the death"""
         def say(forms, d, day):
             p = [int(n) for n in str(d).split("-")]; return forms[len(p) - 1].format(y=p[0], m=W["months"][day if len(p) == 3 else 2][p[1] - 1] if len(p) > 1 else "", d=p[2] if len(p) > 2 else "")
-        d = x.get("date") if x["before"] is True else x["before"]
+        d = limit(x)
         return ", ".join(([say(W["before"][3 if r["s"] == "F" else 0:], d, 3)] if d else []) + ([say(W["alive"], x["after"], 0)] if x.get("after") else []))
     def facts(self, i, W, lang, trade, young):
         """[(kind, value, [(how, more, source), ...])] in the order of a life. What the site shows and the data don't explain has no source."""
@@ -202,13 +210,14 @@ class Sources:
         return sorted(((k, v, l) for (k, v), l in out.items() if l), key=lambda q: ORDER.index(q[0]))
     def unexplained(self, i, given, W, trade):
         r = self.ppl[i]; of = lambda *k: [x for x in given if x["f"] in k]; ys = lambda *k: [year(x["date"]) for x in of(*k) if x.get("date") and not x.get("before")]; none = E
-        places = [flat(x.get("place"))[:5] for x in given if x.get("place")]; near = lambda p, l: flat(p)[:5] in l
+        near = lambda p, facts: any(town(p) & town(x["place"]) for x in facts if x.get("place"))
         if not r.get("b"):
             if not ys("birth", "baptism"): yield "birth", none(W["est"].replace("{y}", str(r["y"])))
         elif not any(abs(y - r["b"]) <= (5 if r.get("ba") else 0) for y in ys("birth", "baptism")): yield "birth", none((W["about"] + " " if r.get("ba") else "") + str(r["b"]))
-        if r.get("d") and r["d"] not in ys("death", "burial"): yield "death", none(str(r["d"]))
-        if r.get("p") and not near(r["p"], places): yield "village", none(r["p"])
-        if r.get("dp") and not near(r["dp"], [flat(x.get("place"))[:5] for x in of("death", "burial") if x.get("place")]): yield "deathplace", none(r["dp"])
+        by = [year(limit(x)) for x in of("death", "burial") if x.get("before") and limit(x)]          # "dead by then"
+        if r.get("d") and r["d"] not in ys("death", "burial") + (by if r.get("db") else []): yield "death", none(W["before"][3 if r["s"] == "F" else 0].format(y=r["d"]) if r.get("db") else (W["about"] + " " if r.get("da") else "") + str(r["d"]))
+        if r.get("p") and not near(r["p"], given): yield "village", none(r["p"])
+        if r.get("dp") and not near(r["dp"], of("death", "burial")): yield "deathplace", none(r["dp"])
         known = {SAME_TRADE.get(t, t) for x in of("trade", "headman") for t in [x.get("trade") or "headman"]}
         for t in r.get("t", []):
             if SAME_TRADE.get(t, t) not in known: yield "trade", none(trade(t, r["s"]) or t)
@@ -252,10 +261,10 @@ class Sources:
         self.bind = bind; ppl = self.ppl; count = collections.Counter(); hows = collections.Counter(); entries, linked = {}, set(); num = lambda n: f"{n:,}".replace(",", W["thousands"])
         def note(srcs):
             for s in srcs:
-                k = self.same(s); entries[k] = PLACE.get(s.get("arch"), "book")
-                if self.link(s)[0]: linked.add(k)
+                k = self.leaf(s); entries[k] = PLACE.get(s.get("arch"), "book")
+                if self.link(s)[1] == "entry": linked.add(k)
         if cuts: cuts.prepare([p for i in self.people.values() for x in i if x["src"] for p in self.pics(x["src"])] + [p for t in self.texts for c in t["claims"] for s in c["src"] for p in self.pics(s)])
-        span = lambda r: (("" if r.get("b") and not r.get("ba") else W["about"] + " ") + str(r.get("b") or r["y"])) + (f"–{r['d']}" if r.get("d") else "")
+        span = lambda r: (("" if r.get("b") and not r.get("ba") else W["about"] + " ") + str(r.get("b") or r["y"])) + ("–" + ("?" if r.get("db") else W["about"] + " " + str(r["d"]) if r.get("da") else str(r["d"])) if r.get("d") else "")          # as on the cards
         def person(i):
             r = ppl[i]; young = (r.get("b") or r["y"]) > YOUNG; sub = ", ".join(x for x in (span(r), r.get("p"), whose(r)) if x); notes = ""
             if r["i"] in self.people:
@@ -271,7 +280,7 @@ class Sources:
                     for x in self.people.get(ppl[c]["i"], []):
                         if x["f"] == "parents" and x.get("how") == "inferred" and self.how(x, W, lang, young)[1]: notes += f' <a href="#{ppl[c]["i"]}">{E(ppl[c]["n"])}</a>: {E(self.how(x, W, lang, young)[1])}'; break
                 notes = f'<p class="note">{notes}</p>'
-            return f'<details><summary><b>{E(r["n"])}</b> {E(sub)}{"<i hidden>" + E(r["h"]) + "</i>" if r.get("h") else ""}</summary><div class="in" id="{r["i"]}">{notes}{body}<p class="back"><a href="{tree}#{r["i"]}">{E(W["back"])}</a></p></div></details>'
+            return f'<details><summary><b>{E(r["n"] + (" (?)" if r.get("nq") else ""))}</b> {E(sub)}{"<i hidden>" + E(r["h"]) + "</i>" if r.get("h") else ""}</summary><div class="in" id="{r["i"]}">{notes}{body}<p class="back"><a href="{tree}#{r["i"]}">{E(W["back"])}</a></p></div></details>'
         # people by surname, the surnames by letter
         letters, people = [], ""
         for s, idx in groups:
@@ -282,7 +291,7 @@ class Sources:
         told = self.stories(W, lang, texts, tree, bind, cuts, root, note, hows)
         fill = {"n": num(len(ppl)), "facts": num(count["facts"]), "entries": num(len(entries)), "links": num(len(linked)), "none": num(hows[W["how"]["none"][0]])}
         f = lambda t: E(bind(re.sub(r"\{(\w+)\}", lambda m: fill.get(m[1], m[0]), t))); per = collections.Counter(entries.values())
-        arch = "".join(f'<tr><th scope="row">{E(a)}</th><td>{E(bind(b))}</td><td class="num">{num(per[k])}</td></tr>' for k, (a, b) in W["arch"].items() if per[k])
+        arch = "".join(f'<tr><th scope="row">{E(a)}</th><td>{E(bind(b))}</td><td class="num">{num(per[k]) if k != "told" else ""}</td></tr>' for k, (a, b) in W["arch"].items() if per[k])
         ways = "".join(f'<tr><th scope="row">{E(a)}</th><td>{E(bind(b))}</td><td class="num">{num(hows[a])}</td></tr>' for a, b in W["how"].values() if hows[a])
         table = lambda cols, rows: f'<table class="t kinds"><thead><tr>{"".join(f"""<th scope="col"{" class=num" if i == 2 else ""}>{E(c)}</th>""" for i, c in enumerate(cols))}</tr></thead><tbody>{rows}</tbody></table>'
         self.count = dict(count, sources=len(entries), linked=len(linked), none=hows[W["how"]["none"][0]], people=len(ppl))
@@ -313,6 +322,13 @@ class Sources:
             if inner: out += f'<section class="grp"><h3>{E(title)}</h3><div>{inner}</div></section>'
         return f'<h2 id="texts">{E(W["texts_h"])}</h2>{out}' if out else ""
 
+def limit(x):
+    """The date by which somebody was dead: "before" itself, or "date" when that says more"""
+    b, d = "" if x["before"] is True else str(x["before"]), str(x.get("date") or ""); return d if not b or d and len(d) >= len(b) and d < b else b
+def town(p):
+    """What two names of a village must share: Krchleby and Skrchleby, Lažany and Defurovy Lažany, but not Dolní Bělá and Dolní Hradiště"""
+    w = re.findall(r"\w+", re.sub(r"\b(?:nad|pod|u|pri|na|v) \w+", "", re.sub(r"\(.*?\)", "", flat(p)))); w = [q for q in w if not re.fullmatch(r"(?:doln|horn|velk|mal|nov|star|prv|druh)\w{1,2}", q)] or w
+    return {re.sub("^skr", "kr", q)[:5] for q in w}
 SAME_TRADE = {"lodger": "labourer", "herdsman": "shepherd", "varnisher": "upholsterer", "hostess": "innkeeper"}          # the three sites don't use the same words
 def stem(w):
     """A name without its Czech or Slovak ending: Hájka, Hájkovi, Hájková -> hajk; Marie, Marii -> mar"""
@@ -350,13 +366,18 @@ def local_copy(pub, local, pages):
 
 # ---- what check_privacy.py asks
 
-MASC = re.compile(r"\b(?:syna|vnuka|pravnuka|bratra|otce|manzela|deda|synovce|zeta|zete|svagra|tchana|kmotra|svedka|sedlaka|mlynare|matkou|otcem|manzelkou|vdovou)(?: \w+){0,2}? (?:pavla|daniela|michaela)\b|\b(?:otca|synom|synem|sedliaka|svedkom)(?: \w+){0,2}? (?:pavla|daniela|michaela)\b|\b(?:pavla|daniela|michaela),? (?:sedlaka|sedliaka)\b|\b(?:synu|bratru)(?:,? \w+){0,5}? (?:pavla|daniela|michaela)\b")          # "křest syna Pavla": a declined Pavel, Daniel or Michael, not the names of women on the list
+def men(words):
+    """A woman's name from the private list can be the genitive of a man's name (syn Jana: Jan). Two patterns for such places: by the surname, in the text as it is, and by the word before the name, in flat text."""
+    n = "|".join(re.escape(w) for w in words if w.endswith("a") and " " not in w) or "(?!)"; f = "|".join(re.escape(flat(w)) for w in words if w.endswith("a") and " " not in w) or "(?!)"
+    kin = "syna|synem|synom|vnuka|pravnuka|bratra|otce|otca|otcem|matkou|manzela|manzelkou|vdovou|deda|synovce|zeta|zete|svagra|tchana|kmotra|svedka|svedkom|sedlaka|sedliaka|mlynare"
+    return re.compile(rf"\b(?:{n}) [A-ZÀ-Ž]\w*(?:[^\Wáé]a|ého)\b"), re.compile(rf"\b(?:{kin})(?: \w+){{0,2}}? (?:{f})\b|\b(?:{f}),? (?:sedlaka|sedliaka)\b|\b(?:synu|bratru)(?:,? \w+){{0,5}}? (?:{f})\b")
 
 def check(folder, people, private, public_names, words, pictures):
     """Problems of the sources pages in one folder. people: those in family.js; private: names that must not be there, also declined; words: from private_words.txt; pictures: whether this folder may have any."""
     bad = []; by = {p["i"]: p for p in people}; src = os.path.join(folder, "assets", "src"); have = set(os.listdir(src)) if os.path.isdir(src) else set()
     if have and not pictures: bad.append(f"{len(have)} pictures of entries in {folder}/assets/src: they may not be published")
     bad += [f"odd file in assets/src: {f}" for f in have if not re.fullmatch(r"[0-9a-f]{14}\.webp", f)]
+    by_surname, by_kin = men(words)
     pair = lambda n: tuple(stem(w) for w in (n.split()[0], n.split()[-1])); never = {pair(n) for n in private} - {pair(n) for n in public_names}
     for n in sorted(PAGES):
         p = os.path.join(folder, n)
@@ -373,7 +394,7 @@ def check(folder, people, private, public_names, words, pictures):
             i = re.search(r'id="([0-9a-f]{6})"', part); i = i and i[1]; at = f"{n}#{i}" if i else n
             if i: seen.add(i)
             if i and i not in by: bad.append(f"somebody who is not public: {at}"); continue
-            words_ = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", re.sub(r'<img[^>]*alt="([^"]*)"[^>]*>', r" \1 ", part)))); f = MASC.sub("", flat(words_))
+            words_ = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", re.sub(r'<img[^>]*alt="([^"]*)"[^>]*>', r" \1 ", part)))); f = by_kin.sub("", flat(by_surname.sub("", words_)))
             head = re.search(r"<summary><b>(.*?)</b>", part); at += f" ({html.unescape(head[1])})" if head else ""
             for w in words:
                 m = re.search(r"\b" + re.escape(flat(w)), f)
