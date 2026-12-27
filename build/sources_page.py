@@ -232,7 +232,7 @@ class Sources:
             for p in self.pics(s):
                 c = cuts.get(p)
                 if not c: self.odd["picture not found"].add(p.get("file")); continue
-                alt = W["alt"].format(what=", ".join(labels), who=who, src=self.name(s, W, young)); reads = plain(p.get("reads"), young)
+                alt = W["alt"].format(what=", ".join(dict.fromkeys(labels)), who=who, src=self.name(s, W, young)); reads = plain(p.get("reads"), young)
                 cap = "".join((f"<b>{E(self.name(s, W, young))}</b> " if len(todo) > 1 else "", f"<q>{E(reads)}</q>" if reads else ""))
                 out += f'<figure><a class="cut" href="{root}assets/src/{c[0]}.webp"><img src="{root}assets/src/{c[0]}.webp" width="{c[1]}" height="{c[2]}" loading="lazy" alt="{Q(alt)}"></a>{f"<figcaption>{cap}</figcaption>" if cap else ""}</figure>'
         return f'<tr class="pic"><td colspan="{cols}">{out}</td></tr>' if out else ""
