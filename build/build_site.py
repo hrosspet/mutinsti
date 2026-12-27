@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds the site of the Mutinský family into ../public from the private graph. Usage: python3 build_site.py
 Only ../public is meant to be published. Settings are in config.json."""
-import json, os, re, shutil, subprocess, sys, html, collections, datetime
+import json, os, re, shutil, subprocess, sys, html, collections, datetime, hashlib
 HERE = os.path.dirname(os.path.abspath(__file__)); PUB = os.path.normpath(os.path.join(HERE, "..", "public")); LOCAL = os.path.normpath(os.path.join(HERE, "..", "local"))          # local/: with the pictures of the entries, never published
 sys.path.insert(0, HERE)
 import export as X, content as C, art as A, living as V, sources_page as S
@@ -196,6 +196,10 @@ def main():
         for c in r["c"]:
             a, b = r.get("p"), ppl[c].get("p")
             if a and b and math.dist(xy[a], xy[b]) > 52: print(f"  long move: {r['n']} {r['y']} {a} -> {ppl[c]['n']} {ppl[c]['y']} {b}")
+    ver = lambda m: f'{m[1]}?v={hashlib.sha256(open(f"{PUB}/assets/{m[2]}", "rb").read()).hexdigest()[:8]}"'          # a changed script or style gets a new address, so a browser cannot put an old one under a new page
+    for f_ in sorted(os.listdir(PUB)):
+        if f_.endswith(".html"):
+            p_ = f"{PUB}/{f_}"; h_ = open(p_, encoding="utf-8").read(); open(p_, "w", encoding="utf-8").write(re.sub(r'((?:src|href)="/?assets/([\w.-]+\.(?:js|css)))"', ver, h_))
     if not CFG["source_pictures"]:          # the copy with pictures for this computer
         cuts = S.Cuts(f"{LOCAL}/assets/src"); S.local_copy(PUB, LOCAL, {sourcepage: sources(cuts)}); cuts.close()
     print("sources:", src.count, S.report(src.odd))
