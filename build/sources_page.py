@@ -16,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); DATA = os.environ.get("SOURCE
 E = lambda s: html.escape(s, quote=False); Q = html.escape
 PAGES = {"zdroje.html", "sources.html", "cs/zdroje.html", "sk/zdroje.html"}
 # hosts a reader may be sent to
-HOSTS = {"www.portafontium.eu", "ebadatelna.soapraha.cz", "www.familysearch.org", "aron.vychodoceskearchivy.cz", "www.pametnaroda.cz", "pametnaroda.cz", "www.vodnimlyny.cz", "vodnimlyny.cz", "kostomlaty-obec.cz", "www.nacr.cz", "adatbazisokonline.mnl.gov.hu"}
+HOSTS = {"www.portafontium.eu", "ebadatelna.soapraha.cz", "www.familysearch.org", "aron.vychodoceskearchivy.cz", "www.pametnaroda.cz", "pametnaroda.cz", "www.vodnimlyny.cz", "vodnimlyny.cz", "kostomlaty-obec.cz", "www.nacr.cz", "adatbazisokonline.mnl.gov.hu", "cs.wikipedia.org"}
 PLACE = {"porta": "porta", "ebad": "ebad", "fs": "fs", "aron": "aron", "paper": "paper", "told": "told", "mh": "tree", "fstree": "tree", "chron": "book", "web": "book", "other": "book"}          # the rows of the table of archives
 ORDER = "name maiden birth baptism parents link betrothal marriage residence village trade death burial deathplace other".split()
 SAME_KIND = {"headman": "trade", "child": "link", "spouse": "marriage"}

@@ -136,7 +136,8 @@ def main():
     write("index.html", shell(body, t["title"], f(t["desc"]), "index.html", folk=True))
     # the full tree
     ui2 = {k: t["p_" + k] for k in "about born est died diedby village trade parents child noparents step stepchild private unproven unproven2 husband nomaiden partner children town dead nee siblings above".split()} | dict(close=t["close"], sources=[sourcepage, w["nav"]], noresult=t["noresult"], trades={k: v[0] for k, v in C.TRADES.items()}, fruit=fruit)
-    tales = {key[s[0]]: [s[2], s[3]] for s in st}
+    tales = {}
+    for s in reversed(st): tales.setdefault(key[s[0]], []).extend(s[2:4])          # title, text; a person can have more than one story
     body = f'''<canvas id="map" tabindex="0" aria-label="{E(t["tree_help"])}"></canvas><h1 class="sr">{E(t["tree_title"])}</h1>
 <div class="bar"><a class="home" href="./" aria-label="{E(t["home"])}">{wm}</a><form class="find" role="search"><label class="sr" for="q">{E(t["search"])}</label><input id="q" type="search" autocomplete="off" placeholder="{E(t["search"])}"><ul id="hits" hidden></ul></form><a href="roots3d.html">{E(t3["nav"])}</a><a class="names-l" href="{namespage}">{E(t["nav_names"])}</a><a class="names-l" href="{sourcepage}">{E(w["nav"])}</a></div>
 <p class="helpline">{E(t["tree_help"])}</p><div class="zoom"><button type="button" id="zout" aria-label="{E(t["zout"])}">−</button><button type="button" id="zin" aria-label="{E(t["zin"])}">+</button><button type="button" id="fit">{E(t["fit"])}</button></div><aside class="card" id="card" hidden aria-live="polite"></aside>
@@ -152,7 +153,7 @@ def main():
 <div class="left3"><p class="help3"><span class="m">{living(t3["help"])}</span><span class="t">{E(t3["help_touch"])}</span></p><button type="button" id="prev">{E(t3["prev"])}</button><button type="button" id="next" class="main">{E(t3["next"])}</button></div>
 <div class="hud3"><b></b><span></span><label><span class="sr">{E(t3["year"])}</span><input type="range" id="yr" min="{first}" max="{GROUND}" value="{GROUND}"></label></div>
 <div class="zoom z3"><button type="button" id="turn"></button><button type="button" id="side">{E(t3["side"])}</button><button type="button" id="above">{E(t3["above"])}</button><button type="button" id="zout" aria-label="{E(t["zout"])}">−</button><button type="button" id="zin" aria-label="{E(t["zin"])}">+</button></div><aside class="card" id="card" hidden aria-live="polite"></aside>
-<script>window.UI={json_(ui3)};window.TALES={json_(tales)};window.TOUR={json_([key[s[0]] for s in st])}</script><script src="assets/family.js"></script><script src="assets/living.js"></script><script src="assets/map.js"></script><script src="assets/roots3d.js"></script>'''
+<script>window.UI={json_(ui3)};window.TALES={json_(tales)};window.TOUR={json_(list(dict.fromkeys(key[s[0]] for s in st)))}</script><script src="assets/family.js"></script><script src="assets/living.js"></script><script src="assets/map.js"></script><script src="assets/roots3d.js"></script>'''
     write("roots3d.html", shell(body, t3["title"] + site, always(t3["intro"]), "roots3d.html", cls="full"))
     rows = ""
     for s in sorted(surn, key=lambda s: (not s, C.sortkey(s))):
@@ -163,7 +164,7 @@ def main():
     # where every fact comes from
     src = S.Sources(ppl, "mutinsti")
     entry = lambda title, ids=(), person=None, parts=(): dict(title=title, ids=[title, *ids], person=person, parts=parts)
-    texts = [(t["src_stories"], [entry(s[2], (s[0],), key[s[0]]) for s in st]),
+    texts = [(t["src_stories"], [entry(s[2], (s[0],) if [x[0] for x in st].count(s[0]) == 1 else (), key[s[0]]) for s in st]),
              (t["src_texts"], [entry(t["house_h"], ("house", *(x[0] for x in C.HEADS)), parts=("family", "house", "mutinsti")), entry(t["rabas_h"], ("rabas",), parts=("rabas", "rabasove")), entry(t["name_h"], ("name", *(x[0] for x in C.NAMES), *(x[1] for x in C.NAMES)), parts=("names", "name")), entry(t["realm_h"], ("realm",), parts=("realm",)), entry(t["bottom_h"].rstrip("."), ("bottom",), parts=("bottom",))])]
     trade = lambda k, sex: w["women"].get(k) if sex == "F" and k in w["women"] else w["trades"].get(k) or C.TRADES.get(k, (None,))[0]
     def sources(cuts):
