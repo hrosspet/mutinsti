@@ -133,25 +133,32 @@ def export():
                 if q == "Chlum": q = next((n for pre, n in CHLUM if any(k.startswith(pre) for k in ks)), q)
                 if q and q in PLACES and PLACES[q]: where.setdefault(kind, q)
         pl = next((OVER[k]["place"] for k in ks if "place" in OVER.get(k, {})), None) or where.get("b") or where.get("r") or where.get("m") or where.get("d")
-        approx = c in G["guess"]
+        approx = c in G["guess"]; fx = G["fix"][c]
+        if "p" in fx: pl = fx["p"]
+        if "s" in fx: born, sur = (fx["s"], sur) if G["sexes"][c] == "F" else (born, fx["s"])
+        if "s" in fx or "n" in fx: unknown_maiden = False
+        name = fx.get("n", name); sur = fx.get("h", sur)
         name = name.replace("Mutínsk", "Mutinsk").replace("Joannis ", "Joannes "); sur = sur.replace("Mutínsk", "Mutinsk")
         rec = dict(i=hashlib.sha1(ks[0].encode()).hexdigest()[:6], n=name, s=G["sexes"][c], y=G["est"][c], x=round((x[c] - lo) / (hi - lo), 4), g=dep[c], w=size.get(c) or sz(c))
         if G["B"][c]: rec["b"] = G["B"][c]
         if approx: rec["ba"] = 1
         if G["D"][c]: rec["d"] = G["D"][c]
+        rec.update({k: 1 for k in ("db", "da", "nq") if fx.get(k) and (k == "nq" or G["D"][c])})      # db: dead by that year; da: the entry is only probably theirs; nq: the reading of the surname is not certain
         rec["_s"] = "" if unknown_maiden else (born or sur).replace("Mutínsk", "Mutinsk")
         if unknown_maiden and sur: rec["h"] = sur; rec["nm"] = 1           # known only by her husband's name
         elif sur and born and G["sexes"][c] == "F" and sur != born: rec["h"] = sur
         if pl: rec["p"] = pl
-        dp = where.get("d")
+        dp = fx.get("dp", where.get("d"))
         if dp and dp != pl: rec["dp"] = dp
         t = trades(c, P, cl, G["sexes"][c])
+        t = [q for q in t + [q for q in fx.get("t+", []) if q not in t] if q not in fx.get("t-", [])]
         if t: rec["t"] = t
         cs = [k for k in kids[c] if k in pubs]
         rec["c"] = [ids[k] for k in cs]
         weak = [k for k in kids[c] if (k, c) in G["hyp"]]
         if (weak and len(weak) == len(kids[c])) or set(ks) & UNPROVEN: rec["q"] = 1      # no proven link to anybody
         elif weak: rec["qc"] = [ids[k] for k in weak if k in ids]      # proven through one child, not through these
+        if "q" in fx: rec.pop("q", 0); rec.pop("qc", 0); rec.update({"q": 1} if fx["q"] else {})
         rec["_k"] = ks
         people.append(rec)
     # the proven part: everything on the path below an unproven link is unproven too
