@@ -28,9 +28,9 @@ STORIES = [
 ("FG_KATERINA_GILKOVA", 1790, "Vdova, která si nechala statek",
  "Pavel Gilek z Výhně zemřel v květnu 1790 na souchotiny. Jeho vdově Kateřině bylo čtyřicet a měla doma děti. Když se v říjnu znovu vdávala, matrika ji zapsala jako selku a nový muž se přistěhoval na její statek. O rok později se její dcera Marie vdala za sousedova syna Floriána. Z nich pocházíme."),
 ("KC_JAN_PESIK_SR", 1782, "Evangelíci s povolením",
- "Pešíkovi, Ježkovi a Němečkovi patřili k reformované církvi. To bylo v Čechách zakázané až do roku 1781, kdy ji povolil císař Josef II. Čeští faráři už žádní nebyli, a tak naši rodinu oddávali a křtili kazatelé z Uher."),
+ "Pešíkovi a Němečkovi patřili k reformované církvi a u Ježků k ní patřili muži. To bylo v Čechách zakázané až do roku 1781, kdy ji povolil císař Josef II. Čeští faráři už žádní nebyli, a tak naši rodinu oddávali a křtili kazatelé z Uher."),
 ("KC_VACLAV_ZANTOVSKY", 1774, "Rychtářův dům",
- "V roce 1772, po dvou letech hladu, zemřeli v domě rychtáře v Jizerním Vtelně od března do června čtyři lidé: dvě malé děti, jejich babička a sám rychtář Jan Žantovský, kterému bylo 76. Za rok se tam narodil chlapec. Dostal jméno Václav po mrtvém bratrovi a je to náš předek."),
+ "V roce 1772, po dvou letech hladu, zemřeli v domě rychtáře v Jizerním Vtelně od března do června čtyři lidé: dvě malé děti, jejich babička a sám rychtář Jan Žantovský, kterému bylo podle matriky 73. Za rok se tam narodil chlapec. Dostal jméno Václav po mrtvém bratrovi a je to náš předek."),
 ("LS_JIRI_VINKLAR", 1772, "Třicet dní po pohřbu",
  "Ve farnosti Libštát umíralo v běžném roce kolem padesáti lidí. V roce 1772, v době hladu, jich farář napočítal 562. V červenci pohřbil sedlák Jiří Vinklář během jednoho týdne ženu Alžbětu, třináctiletého chlapce ze svého domu a malého syna. Třicet dní po pohřbu ženy se oženil s Annou Křížovou, které bylo sedmnáct. Jejich první dcera je naše předkyně."),
 ("RB_JAN_PAVEL_1730", 1761, "Vepřík pro opata",
@@ -48,13 +48,13 @@ STORIES = [
 ("RB_ROZINA_HLUSIKOVA", 1728, "Rozina předává mlýn",
  "3. května 1728 řekla Rozina Rabasová úředníkům v Plasích, že je už moc stará na to, aby vedla Spálený mlýn. Dala ho nejmladšímu synovi Adamovi a s ním dva voly, tři krávy, dvě telata a dvě prasata. Pro sebe nechtěla žádné peníze. Písař zapsal, že jí má Adam prokazovat všechno dobré a dávat jí jídlo a šaty. Žila ještě tři roky."),
 ("RB_MAGDALENA_KONDELOVA", 1722, "Stavitel v rodině",
- "Mlynářka Magdalena měla bratra, který stavěl klášter. Matěj Ondřej Kondel byl sedlákův syn z Kaznějova. V roce 1718 ho farář nazývá zednickým mistrem a o osm let později architektem. Pracoval na velkém konventu v Plasích."),
+ "Mlynářka Magdalena měla bratra, který stavěl klášter. Matěj Ondřej Kondel, po rodinném gruntu zvaný také Kučera, byl sedlákův syn z Kaznějova. V roce 1718 ho farář nazývá zednickým mistrem a o osm let později architektem. Pro klášter v Plasích stavěl mnoho let."),
 ("RB_JAKUB_VODRAZKA", 1718, "Soupis všech lidí",
  "V roce 1718 dal pán na Manětíně sepsat úplně každého člověka ve svých vesnicích, i nemluvňata. Písaři zapisovali také, kde kdo je: koho vzali na vojnu, kdo chodí žebrat a kdo utekl. Ve mlýně ve Spankově našli tříletého Jakuba Vodrážku. Je to náš předek."),
 ("RB_JAN_1675", 1706, "Dvojčata Adam a Eva",
  "V červnu 1710 se v Pobudově mlýně narodila dvojčata, chlapec a holčička. Mlynář Jan a jeho žena Judita je dali pokřtít Adam a Eva."),
 ("KD_JIRIK_JARES", 1688, "Svatba 29. února",
- "Jiřík Jareš a Magdalena Baštářová ze Semic měli svatbu 29. února 1688. O dva týdny dřív se ve stejné vsi vzali Jakub Kašička a Dorota Čepičková. Oběma nevěstám bylo osmnáct. V roce 1716 se syn prvního páru oženil s dcerou druhého."),
+ "Jiřík Jareš a Magdalena Baštářová ze Semic měli svatbu 29. února 1688. O dva týdny dřív se vzal jiný pár ze stejné vsi, Jakub Kašička a Dorota Čepičková. Oběma nevěstám bylo osmnáct. V roce 1716 se syn prvního páru oženil s dcerou druhého."),
 ("RB_JAKUB_1634", 1672, "Jeden muž, tři jména",
  "Na svatbě v roce 1671 je to Jakub Rabas. Při křtu v roce 1673 Feyffar. V roce 1675 jen „mlynář ze Spáleného mlýna“ a na pohřbu v roce 1714 Rabbas. Lidem se často říkalo podle mlýna nebo statku, kde žili."),
 ("MS_JAN_RABAS_DOLNI", 1665, "Dva bratři, dva mlýny",
@@ -62,17 +62,17 @@ STORIES = [
 ("RB_VAVRINEC_KABAT", 1660, "Místo u stolu",
  "Když si bratři Kabátové z Horní Břízy v roce 1676 dělili statek, dali podíl i postiženému bratru Bartovi a slepé neteři Kateřině. Jejich matka Eva si měla nechat krávu a tele a do smrti jíst s nimi u stolu."),
 ("MR_JAKUB_RUZICKA", 1655, "Starosta Malinové",
- "Jakub Růžička byl v roce 1657 rychtářem ve vsi Malinová. Ve velké matrice v Rakovníku jsou křty sedmi jeho dětí. Osmé dítě, Anna, je naše předkyně a její křest se zatím nenašel."),
+ "Jakub Růžička byl v roce 1657 rychtářem ve vsi Malinová. Ve velké matrice v Rakovníku jsou křty sedmi jeho dětí. Další dítě, Anna, je naše předkyně a její křest se zatím nenašel."),
 ("RB_MATOUS_1609", 1634, "Klášterní mlynář",
- "Kolem roku 1650 vedl Matouš Pfeyfar mlýn plaského kláštera. Soupis z roku 1651 ho uvádí mezi opatovými lidmi, vedle kuchařů, pekařů, varhaníka a sládka."),
+ "Kolem roku 1650 byl Matouš Pfeyfar mlynářem v Plasích, nejspíš přímo v klášterním mlýně. Soupis z roku 1651 ho uvádí hned vedle opatových lidí: kuchařů, pekařů, varhaníka a sládka."),
 ("RB_ZUZANA_1611", 1626, "Eva na svátek Adama a Evy",
  "Na Štědrý den roku 1651 pokřtili v Kralovicích holčičku ze mlýna pod Bučkem. Ten den mají svátek Adam a Eva a ona dostala jméno Eva. Je to jeden z prvních pěti křtů v nejstarší kralovické matrice. Otce zapsal farář jako Matěje, ale mlynář se jmenoval Matouš. Eva tedy byla nejspíš dcera našeho Matouše a jeho ženy Zuzany."),
 ("RW_STEPAN_KRISTAL", 1642, "Markéta a vojáci",
  "Za třicetileté války odešla Markéta Křístalová z Obory z domova. Když si bratři v roce 1642 dělili statek, písař zapsal, že šla mezi vojáky z vlastní vůle, a tak o svůj podíl přišla. Víc o ní nevíme. Její bratr Štěpán na statku zůstal a my jsme nejspíš jeho potomci."),
 ("RB_HAVEL", 1600, "Tři bratři a jeden mlýn",
- "V roce 1610 zdědili mlýn tři bratři. Havel si ho nechal a ostatním vyplácel po 45 kopách grošů, deset ročně. Pozemková kniha má odškrtnutou každou splátku až do roku 1623. Jejich ovdovělá matka si vzala Řehoře Rabase a jeho jméno zůstalo mlýnu a potom i rodině."),
+ "V roce 1610 se tři bratři dohodli o mlýně, který zdědili. Havel si ho nechal a matce a bratrům vyplácel po 45 kopách grošů, dohromady deset kop ročně. Pozemková kniha zapisuje splátky až do roku 1623. Jejich ovdovělá matka si vzala Řehoře Rabase a jeho jméno zůstalo mlýnu a potom i rodině."),
 ("RB_VAVRINEC", 1552, "Nejhlubší kořeny",
- "Úplně dole stojí tři muži. Brykcí Brejcha splácel statek v Lomničce už před rokem 1564. Jíra Matějovec je zapsaný v Horní Bříze v roce 1571. Vávra Pfeyfar postavil v roce 1587 Dolní mlýn u Bučku. Všichni se narodili nejspíš před rokem 1560. Poslední vazby k nim jsou pravděpodobné, ne dokázané, a kdo byli jejich rodiče, nevíme."),
+ "Úplně dole stojí tři muži. Brykcí Brejcha měl statek v Lomničce už před rokem 1564. Jíra Matějovec je zapsaný v Horní Bříze v roce 1571. Vávra Pfeyfar postavil Dolní mlýn u Bučku, nejspíš v roce 1587. Všichni se narodili nejspíš před rokem 1560. Poslední vazby k nim jsou pravděpodobné, ne dokázané, a kdo byli jejich rodiče, nevíme."),
 ]
 
 TRADES = {  # key: (one, 2-4, many)
@@ -110,7 +110,7 @@ TRADES = {  # key: (one, 2-4, many)
  "varnisher": ("lakýrník", "lakýrníci", "lakýrníků"),
 }
 
-HEADS = [  # the Mutinský line, youngest first: name, years, text. Checked against hrosso_graf; years of death of Jan I., Matěj, both Františeks are from online trees
+HEADS = [  # the Mutinský line, youngest first: name, years, text. Checked against hrosso_graf; years of death of Jan I., Matěj and František II. are from online trees, that of František I. from his death certificate
  ("František II.", "1914–1984", "Narozen v Lysé nad Labem. Jediný ze tří dětí, který přežil únor 1920."),
  ("František I.", "1888–1958", "Syn kováře z Hvozdu, strojní zámečník v továrně v Lysé nad Labem. V roce 1913 si tam vzal Antonii Strnadovou, dceru tesaře."),
  ("Celestýn", "narozen 1851", "Kovář ve Hvozdu č. 27, první řemeslník mezi Mutinskými, o kterém víme. Jeho žena Paulina byla dcera cihláře ze Zhoře. Kdy zemřel, nevíme."),
@@ -119,27 +119,27 @@ HEADS = [  # the Mutinský line, youngest first: name, years, text. Checked agai
  ("Matěj", "1752–1825", "Sedlák ve Hvozdu č. 9. To číslo domu je poprvé zapsané u jeho svatby v roce 1774."),
  ("Martin", "1715–1783", "Narozen a zemřel ve Hvozdu. Při pohřbu mu farář napsal sedmdesát let, ale bylo mu šedesát sedm."),
  ("Ondřej", "1684–1741", "Pokřtěn v Panoším Újezdě, kmotrem mu byl kněz Ondřej. V roce 1706 se oženil ve Hvozdu a Mutinští tam pak žili dvě stě let."),
- ("Jiří", "asi 1656–1712", "Sedlák v Panoším Újezdě. V roce 1681 si vzal Annu Růžičkovou, dceru rychtáře z Malinové. Nejstarší Mutinský, kterého známe z matriky."),
+ ("Jiří", "asi 1656–1712", "Soused, tedy hospodář, v Panoším Újezdě. V roce 1681 si vzal Annu Růžičkovou, dceru rychtáře z Malinové. Nejstarší Mutinský, kterého známe z matriky."),
 ]
 
-RABAS = [  # the Rabas line, youngest first, like HEADS. Registers F98 and land books F102 up to Matouš; Matouš son of Havel is not proven (I72). From online trees: František 1813 and 1900, his eleven children, the wedding of 1800, Matouš 1667. The fire of 1904: Jitka's table of the mills (F147)
+RABAS = [  # the Rabas line, youngest first, like HEADS. Registers F98 and land books F102 up to Matouš; Matouš son of Havel is not proven (I72). From online trees: František 1813 and 1900, his eleven children, Antonín II. 1842, the guild in 1729, Matouš 1667. The fire of 1904: Jitka's table of the mills (F147)
  ("Anna", "1902–1986", "Narozena v Dolním zámeckém mlýně pod Prohoří u Žlutic. V roce 1927 se vdala za Josefa Hájka."),
  ("Karel", "1854–1923", "Nájemce Dolního zámeckého mlýna. Podle rodinných záznamů mlýn v roce 1904 vyhořel."),
  ("František", "1813–1900", "Mlynářský mistr v Horním zámeckém mlýně u Prohoře. S Terezií Scharfovou měli jedenáct dětí."),
  ("Antonín II.", "1766–1842", "Narozen v Mozolíně na Kralovicku. V roce 1800 se oženil v Komárově u Prohoře a mlel v Horním zámeckém mlýně."),
  ("Jan Pavel", "narozen 1730", "V roce 1761 koupil mlýn Mozolín od plaského kláštera. Pro syna Jana pak získal ještě Podhrázský mlýn u Mladotic."),
- ("Antonín I.", "1707–1758", "Mlynář v Mozolíně. V roce 1729 ho cech v Kralovicích přijal za mistra a v témže roce si vzal vdovu Magdalenu, rozenou Kondelovou."),
+ ("Antonín I.", "1707–1758", "Mlynář v Mozolíně. V roce 1729 si vzal vdovu Magdalenu, rozenou Kondelovou. Podle internetového rodokmenu ho v témže roce přijal cech v Kralovicích za mistra."),
  ("Jan", "1675–1761", "Mlynář v Pobudově mlýně pod Řemešínem. Zemřel v osmdesáti šesti letech, farář mu jich napsal skoro devadesát devět."),
  ("Jakub", "asi 1634–1714", "V roce 1665 koupil Spálený mlýn nad Bučkem. V matrikách je jednou Rabas a jednou Fejfar."),
- ("Matouš", "asi 1609–1667", "Mlynář plaského kláštera, potom v Dolním mlýně pod Bučkem. Jeho synové Jan a Jakub jsou oba naši předkové."),
- ("Havel", "v zápisech 1609–1631", "V roce 1610 převzal Dolní mlýn po otci Vávrovi a vyplatil oba bratry. Že byl Matouš jeho syn, je pravděpodobné, ale zápis o tom nemáme."),
- ("Vávra Pfeyfar", "zemřel nejpozději 1609", "V roce 1587 postavil Dolní mlýn pod Bučkem. Měl dvě kola. Starší předky v této linii neznáme."),
+ ("Matouš", "asi 1609–1667", "Mlynář v Plasích, potom v Dolním mlýně pod Bučkem. Jeho synové Jan a Jakub jsou oba naši předkové."),
+ ("Havel", "v zápisech 1609–1631", "V roce 1610 převzal Dolní mlýn po otci Vávrovi a vyplácel matku a bratry. Že byl Matouš jeho syn, je pravděpodobné, ale zápis o tom nemáme."),
+ ("Vávra Pfeyfar", "zemřel nejpozději 1609", "Nejspíš v roce 1587 postavil Dolní mlýn pod Bučkem. Měl dvě kola. Starší předky v této linii neznáme."),
 ]
 
 # one family, two names: people were called after the farm or the mill they lived on. Every pair stands in the registers or land books; what is only our reading is said in the text
 # (name before, name after, where, year or years, one or two sentences)
 NAMES = [
- ("Fejfar", "Rabas", "Dolní mlýn pod Bučkem", "od roku 1609", "Ovdovělá mlynářka Regina se znovu vdala za mlynáře Řehoře Rabase. Jejím dětem a vnukům se pak říkalo Rabas, nejspíš po něm. Faráři psali ještě v roce 1677 jednou Rabas a podruhé Fejfar."),
+ ("Fejfar", "Rabas", "Dolní mlýn pod Bučkem", "od roku 1609", "Ovdovělá mlynářka Regina se znovu vdala za mlynáře Řehoře Rabase. Jejím dětem a vnukům se pak říkalo Rabas, nejspíš po něm. Faráři psali ještě v roce 1679 jednou Rabas a podruhé Fejfar."),
  ("Rabas", "Pobuda", "Pobudův mlýn pod Řemešínem", "1701–1761", "Jan Rabas si vzal Juditu, vdovu po mlynáři Pobudovi, a za šest let je zapsaný jako Jan Pobuda. Při pohřbu dostal obě jména. Jeho syn Antonín je zase Rabas."),
  ("Kondel", "Kučera", "Kaznějov", "od roku 1677", "Jan Kondel koupil Kučerův statek a jeho děti jsou pokřtěné jako Kučerovy. Jeho otec se původně jmenoval Juha a Kondelem se stal, když v roce 1649 koupil Kondelův statek v Bílově."),
  ("Seidl", "Motl", "Hadačka č. 9", "1708–1764", "Jakub Seidl si vzal Kateřinu Motlovou a začalo se mu říkat Motl. V roce 1744 je v matrice „Seidl řečený Motl“. Že se přistěhoval do chalupy Motlových, je náš závěr."),
@@ -184,7 +184,7 @@ T = {
  arms_label="Znamení Mutinských: podkova",
  rabas_h="Rabasové od Bučku",
  rabas_sub="Předkové Anny Rabasové. Byli to mlynáři, nejdřív na Kralovicku a potom u Žlutic.",
- rabas_dl=[('Domov', 'Dolní mlýn pod Bučkem a další mlýny kolem Kralovic a Plas. Od začátku 19. století Prohoř u Žlutic.'), ('Řemeslo', 'Deset generací mlynářů za sebou, od roku 1587 do začátku 20. století.'), ('Jméno', 'Původně Fejfar. Rabas je nejspíš po Řehoři Rabasovi, druhém muži ovdovělé mlynářky Reginy.'), ('Dvě větve', 'Od bratrů Jakuba a Jana vedou k Dolnímu mlýnu dvě větve rodiny. Od Jakuba pochází Anna Rabasová, od Jana Paulina, žena kováře Celestýna Mutinského.')],
+ rabas_dl=[('Domov', 'Dolní mlýn pod Bučkem a další mlýny kolem Kralovic a Plas. Od začátku 19. století Prohoř u Žlutic.'), ('Řemeslo', 'Nejspíš deset generací mlynářů za sebou, od konce 16. do začátku 20. století.'), ('Jméno', 'Původně Fejfar. Rabas je nejspíš po Řehoři Rabasovi, druhém muži ovdovělé mlynářky Reginy.'), ('Dvě větve', 'Od bratrů Jakuba a Jana vedou k Dolnímu mlýnu dvě větve rodiny. Od Jakuba pochází Anna Rabasová, od Jana Paulina, žena kováře Celestýna Mutinského.')],
  rabas_heads_h="Rabasové jeden po druhém",
  rabas_note="Annini potomci jsou v koruně stromu.",
  rabas_arms="Znamení Rabasů: mlýnské kolo",
@@ -196,7 +196,7 @@ T = {
  name_p1="Kdo koupil cizí statek nebo se přiženil do mlýna, tomu se začalo říkat po něm. Faráři to zapisovali, jak zrovna slyšeli, a tak má leckterý předek dvě příjmení.",
  name_p2="",
  realm_h="Kraj",
- realm_p="Posouvejte rok a uvidíte, kde předkové žili. Skoro všichni byli z vesnic: na Rakovnicku a Kralovicku, v Polabí, v Podkrkonoší a na jihu Čech. Kolem Žlutic a u Nových Hradů se v nich mluvilo i německy. Mezi předky je {court}. Většina těch rodin se nikdy nepotkala.",
+ realm_p="Posouvejte rok a uvidíte, kde předkové žili. Skoro všichni byli z vesnic: na Rakovnicku a Kralovicku, v Polabí, v Podkrkonoší a na jihu Čech. Kolem Žlutic se v nich mluvilo i německy. Mezi předky je {court}. Většina těch rodin se nikdy nepotkala.",
  realm_out="V roce {y} žilo {n} předků, asi v {v} obcích.",
  realm_play="Přehrát od roku {first}",
  realm_pause="Zastavit",
