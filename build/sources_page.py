@@ -244,7 +244,7 @@ class Sources:
             for m, (h, more, srcs) in enumerate(lines):
                 more = self.bind(more)
                 first = f'<th scope="row"{span}>{head}</th>' + (f"<td{span}>{value}</td>" if value is not None else "") if m == 0 else ""
-                out += f'<tr{"" if m == 0 else " class=m"}>{first}<td>{E(h) + (": " if more and h else "") + E(more)}</td><td>{"<br>".join(self.cell(s, W, young) for s in srcs)}</td></tr>'
+                out += f'<tr{"" if m == 0 else " class=m"}>{first}<td>{E(h) + (": " if more and h else "") + E(more)}</td><td>{"<br>".join(self.cell(s, W, young) for s in srcs if not (s.get("arch") == "told" and h == W["how"]["told"][0]))}</td></tr>'
             if not cuts: continue
             here = [s for _, _, ss in lines for s in ss if self.pics(s)]
             for s in here:
