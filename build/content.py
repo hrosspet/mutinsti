@@ -42,7 +42,7 @@ STORIES = [
 ("SB_ROZINA_BENDOVA", 1757, "Nevěsta ve čtrnácti",
  "Rozina Bendová z Ločenic byla pokřtěná v březnu 1743. V listopadu 1757 se vdala za Lukáše Šachtu a bylo jí čtrnáct. Proč tak brzy, matrika nepíše. Její otec už nežil a na statku asi chyběl hospodář. Lukáš se tam přistěhoval a lidé mu začali říkat Benda."),
 ("SB_MATEJ_PIBERKA", 1744, "Tři zlaté svatby",
- "V neděli 9. února 1744 slavily ve velešínském kostele zlatou svatbu tři páry najednou. Dva z nich se brali ve stejný den, 9. listopadu 1692. Do kostela šli v průvodu s hudbou a farář zapsal, že se tam lidé skoro nevešli. Třetí nevěsta, Dorota, byla teta našeho předka Matěje Piberky."),
+ "V neděli 9. února 1744 slavily ve velešínském kostele zlatou svatbu tři páry najednou. Dva z nich se braly ve stejný den, 9. listopadu 1692. Do kostela šli v průvodu s hudbou a farář zapsal, že se tam lidé skoro nevešli. Třetí nevěsta, Dorota, byla teta našeho předka Matěje Piberky."),
 ("SC_ROZINA_KAMARYTOVA", 1737, "Dívka ze mlýna",
  "Rozina Šeberová byla dcera měšťana z Kaplice, ale od dětství žila ve velešínském mlýně. Napsal to farář, který ji v únoru 1737 oddával s Pavlem Kamarýtem. Proč vyrůstala tam, nenapsal. Zemřela nejpozději v roce 1745. Její syn František si potom vzal pravnučku mlynáře z Velešína."),
 ("MS_KAREL_RABAS", 1731, "Bratr, kterého nešlo mít doma",
