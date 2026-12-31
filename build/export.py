@@ -2,6 +2,7 @@
 """Public data + root layout -> ../public/data/family.json   (run by build_site.py)"""
 import collections, hashlib, json, math, os, re, sys
 import public_data as pd
+MAIDEN_PROBABLE = {"MS_ANNA_RABASOVA_BUCEK"}          # the maiden name is very probable, not proven: the card says so (mn). Wedding of 18 Nov 1668, hrosso_graf/agent_reports/rabas_1668_plana.md
 HERE = os.path.dirname(os.path.abspath(__file__))
 PLACES = json.load(open(os.path.join(HERE, "places.json"), encoding="utf-8"))
 
@@ -144,6 +145,7 @@ def export():
         if approx: rec["ba"] = 1
         if G["D"][c]: rec["d"] = G["D"][c]
         rec.update({k: 1 for k in ("db", "da", "nq") if fx.get(k) and (k == "nq" or G["D"][c])})      # db: dead by that year; da: the entry is only probably theirs; nq: the reading of the surname is not certain
+        if set(ks) & MAIDEN_PROBABLE: rec["mn"] = 1
         rec["_s"] = "" if unknown_maiden else (born or sur).replace("Mutínsk", "Mutinsk")
         if unknown_maiden and sur: rec["h"] = sur; rec["nm"] = 1           # known only by her husband's name
         elif sur and born and G["sexes"][c] == "F" and sur != born: rec["h"] = sur

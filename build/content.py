@@ -243,6 +243,7 @@ T = {
  p_above="V koruně",
  flat="Ve 2D",
  p_private="Potomek, který tu není jmenovaný",
+ p_mn="Rodné příjmení je velmi pravděpodobné, ale ne dokázané.",
  p_unproven="Vazba na mladší generaci je pravděpodobná nebo možná, ne dokázaná.",
  p_unproven2="Některá vazba výš na tomto kořeni není dokázaná, takže sem tento člověk možná nepatří.",
  p_husband="provdaná {s}",

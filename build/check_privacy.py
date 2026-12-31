@@ -21,7 +21,7 @@ for p in D["people"]:
     if b and b > Y - 100 or p["y"] > Y - 100: bad.append(f"born less than 100 years ago: {p['n']} {b or p['y']}")
     if d and d > Y - 30: bad.append(f"died less than 30 years ago: {p['n']} {d}")
     if not d and p["y"] > Y - 110: bad.append(f"no death date and younger than 110 years: {p['n']} {p['y']}")
-    extra = set(p) - set("i n s y x g w b ba d h nm p dp t c q qc u L db da nq".split())      # qc: which of the links in c are not proven
+    extra = set(p) - set("i n s y x g w b ba d h nm p dp t c q qc u L db da nq mn".split())      # qc: which of the links in c are not proven; mn: the maiden name is only very probable
     if extra: bad.append(f"unexpected field {extra} for {p['n']}")
 # 1b. above the ground line: only the people of living.json, never an address or a note, and years only for people no longer living
 for p in LIV["people"]:

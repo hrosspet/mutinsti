@@ -135,7 +135,7 @@ def main():
 <script>window.UI={json_(ui)}</script><script src="assets/family.js"></script><script src="assets/roots.js"></script><script src="assets/home.js"></script>'''
     write("index.html", shell(body, t["title"], f(t["desc"]), "index.html", folk=True))
     # the full tree
-    ui2 = {k: t["p_" + k] for k in "about born est died diedby village trade parents child noparents step stepchild private unproven unproven2 husband nomaiden partner children town dead nee siblings above".split()} | dict(close=t["close"], sources=[sourcepage, w["nav"]], noresult=t["noresult"], trades={k: v[0] for k, v in C.TRADES.items()}, fruit=fruit)
+    ui2 = {k: t["p_" + k] for k in "mn about born est died diedby village trade parents child noparents step stepchild private unproven unproven2 husband nomaiden partner children town dead nee siblings above".split()} | dict(close=t["close"], sources=[sourcepage, w["nav"]], noresult=t["noresult"], trades={k: v[0] for k, v in C.TRADES.items()}, fruit=fruit)
     tales = {}
     for s in reversed(st): tales.setdefault(key[s[0]], []).extend(s[2:4])          # title, text; a person can have more than one story
     body = f'''<canvas id="map" tabindex="0" aria-label="{E(t["tree_help"])}"></canvas><h1 class="sr">{E(t["tree_title"])}</h1>

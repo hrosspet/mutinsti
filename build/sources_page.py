@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The page "Zdroje" / "Sources": where every fact shown about an ancestor was found. The same file in all three family sites.
+"""The page "Zdroje" / "Sources": where every fact shown about an ancestor was found. The same file in all family sites.
 
 build_site.py calls it; the texts are SRC in the content files. The data are made by hand in <graph>/sources/out (rules: BRIEF.md
 there): p*.json, the facts and sources of the ancestors, and texts_<site>.json, those of the stories. Only the fields named in this
@@ -20,6 +20,10 @@ HOSTS = {"www.portafontium.eu", "ebadatelna.soapraha.cz", "www.familysearch.org"
 PLACE = {"porta": "porta", "ebad": "ebad", "fs": "fs", "aron": "aron", "paper": "paper", "told": "told", "mh": "tree", "fstree": "tree", "chron": "book", "web": "book", "other": "book"}          # the rows of the table of archives
 ORDER = "name maiden birth baptism parents link betrothal marriage residence village trade death burial deathplace other".split()
 SAME_KIND = {"headman": "trade", "child": "link", "spouse": "marriage"}
+# a limit that is no date: "before" and "after" of a wedding, a birth, a residence. With a year, a month, a day. A death has words of its own in the texts of the site ("zemřel před ...")
+LIMITS = {"cs": (("nejpozději v roce {y}", "nejpozději v {m} {y}", "nejpozději {d}. {m} {y}"), ("nejdřív v roce {y}", "nejdřív v {m} {y}", "nejdřív {d}. {m} {y}")),
+          "sk": (("najneskôr v roku {y}", "najneskôr v {m} {y}", "najneskôr {d}. {m} {y}"), ("najskôr v roku {y}", "najskôr v {m} {y}", "najskôr {d}. {m} {y}")),
+          "en": (("by {y}", "by {m} {y}", "by {d} {m} {y}"), ("not before {y}", "not before {m} {y}", "not before {d} {m} {y}"))}
 KNOWN = dict(fact="f how src in place date names name with trade why about age at before after uncertain".split(), source="arch code img region ark url book page kind years pic pics note doc".split(), pic="file box reads box_upright exif_orientation".split(),
              arch=set(PLACE), how="entry margin mentioned age index paper told tree inferred".split())          # anything else in the data is reported by the build
 YOUNG = 1880          # no house numbers of people born later
@@ -175,14 +179,14 @@ class Sources:
         p = [int(x) for x in str(d).split("-")]; t = str(p[0])
         if len(p) > 1: t = (W["date"] if len(p) > 2 else W["month"]).format(d=p[2] if len(p) > 2 else "", m=W["months"][0 if len(p) > 2 else 1][p[1] - 1], y=p[0])
         return (W["about"] + " " if about else "") + t
-    def value(self, i, x, W, trade, young):
+    def value(self, i, x, W, lang, trade, young):
         """The fact as HTML; names of parents lead to their own place on the page."""
         f = x.get("f"); r = self.ppl[i]; where = plain(re.sub(r"\s+\d+$", "", x.get("place") or ""), True)
         if f in ("trade", "headman"):
             w = trade(x.get("trade") or "headman", r["s"])
             if not w: self.odd[f"trade without a word on the site: {x.get('trade')} ({r['s']})"].add(r["i"])
             return E(w or "")
-        when = self.before(x, r, W) if x.get("before") else self.date(x.get("date"), x.get("about"), W); link = lambda j, n: f'<a href="#{self.ppl[j]["i"]}">{E(plain(n))}</a>'
+        when = self.before(x, r, W, lang) if x.get("before") or x.get("after") and not x.get("date") else self.date(x.get("date"), x.get("about"), W); link = lambda j, n: f'<a href="#{self.ppl[j]["i"]}">{E(plain(n))}</a>'
         names = x.get("names") or [n for n in (x.get("name"), x.get("surname"), x.get("value")) if n]; names = [names] if isinstance(names, str) else names or ([r["n"]] if f == "name" else [])
         if f == "link" and not names: return ", ".join(link(c, self.ppl[c]["n"]) for c in r["c"]) or E(W["descendant"])
         if f in ("parents", "link", "child"):
@@ -192,12 +196,13 @@ class Sources:
                 if j is None: out.append(E(plain(n)))
                 else: left.remove(j); out.append(link(j, n))
             return ", ".join(out)
-        return E(", ".join(t for t in (plain(x.get("with")), *(plain(n) for n in names), when, where) if t) + (f" ({W['uncertain']})" if x.get("uncertain") else "") + (f" ({W['perhaps'][r['s'] == 'F']})" if f in ("birth", "baptism") and x.get("how") in ("entry", "margin", "index") and getattr(pd, "FIX", {}).get(r["i"], {}).get("ba") and year(x["date"]) == r.get("b") else ""))
-    def before(self, x, r, W):
-        """"Called deceased in somebody else's entry": only a limit, never the year of the death"""
+        return E(", ".join(t for t in (plain(x.get("with")), *(plain(n) for n in names), when, where) if t) + (f" ({W['uncertain']})" if x.get("uncertain") else "") + (f" ({W['perhaps'][r['s'] == 'F']})" if f in ("birth", "baptism") and x.get("how") in ("entry", "margin", "index") and getattr(pd, "FIX", {}).get(r["i"], {}).get("ba") and x.get("date") and year(x["date"]) == r.get("b") else ""))
+    def before(self, x, r, W, lang):
+        """Only a limit, never the date itself. Of a death: "called deceased in somebody else's entry"; of a wedding and the like: it was so by then"""
         def say(forms, d, day):
             p = [int(n) for n in str(d).split("-")]; return forms[len(p) - 1].format(y=p[0], m=W["months"][day if len(p) == 3 else 2][p[1] - 1] if len(p) > 1 else "", d=p[2] if len(p) > 2 else "")
-        d = limit(x)
+        d = limit(x) if x.get("before") else ""
+        if x["f"] != "death": by, since = LIMITS[lang]; return ", ".join(([say(since, x["after"], 0)] if x.get("after") else []) + ([say(by, d, 0)] if d else []))
         return ", ".join(([say(W["before"][3 if r["s"] == "F" else 0:], d, 3)] if d else []) + ([say(W["alive"], x["after"], 0)] if x.get("after") else []))
     def facts(self, i, W, lang, trade, young):
         """[(kind, value, [(how, more, source), ...])] in the order of a life. What the site shows and the data don't explain has no source."""
@@ -205,7 +210,7 @@ class Sources:
         def add(kind, value, *line):
             if value and line not in out.setdefault((kind, value), []): out[kind, value].append(line)
         for x in given:
-            k = SAME_KIND.get(x["f"], x["f"]); add(k if k in ORDER else "other", self.value(i, x, W, trade, young), *self.how(x, W, lang, young), x["src"])
+            k = SAME_KIND.get(x["f"], x["f"]); add(k if k in ORDER else "other", self.value(i, x, W, lang, trade, young), *self.how(x, W, lang, young), x["src"])
         for k, v in self.unexplained(i, given, W, trade): add(k, v, W["how"]["estimate" if k == "birth" and not r.get("b") else "none"][0], "", None)
         return sorted(((k, v, l) for (k, v), l in out.items() if l), key=lambda q: ORDER.index(q[0]))
     def unexplained(self, i, given, W, trade):
@@ -323,7 +328,7 @@ class Sources:
         return f'<h2 id="texts">{E(W["texts_h"])}</h2>{out}' if out else ""
 
 def limit(x):
-    """The date by which somebody was dead: "before" itself, or "date" when that says more"""
+    """The date by which something was so (somebody dead or married): "before" itself, or "date" when that says more"""
     b, d = "" if x["before"] is True else str(x["before"]), str(x.get("date") or ""); return d if not b or d and len(d) >= len(b) and d < b else b
 def town(p):
     """What two names of a village must share: Krchleby and Skrchleby, Lažany and Defurovy Lažany, but not Dolní Bělá and Dolní Hradiště"""
